@@ -31,3 +31,15 @@ Each entry: the choice, what else was considered, and why.
 
 ## D10. No digits in slide text, only references
 **Considered:** letting text carry numbers and checking them afterwards. **Why:** refusing typed numbers up front means a model can later reword the prose without being able to introduce a figure. The writer raises before any deck is written.
+
+## D11. Any OpenAI-compatible model, recorded and replayed
+**Considered:** one vendor's SDK. **Why:** the same three settings reach a local model or a hosted one, which is what makes the model comparison a one-line change. Every answer is recorded, so CI replays exactly what the model said and a prompt change shows up as a diff.
+
+## D12. A model writes words; the workbook supplies numbers
+**Considered:** letting the model write finished sentences. **Why:** the narrative and outreach agents write with placeholders. A typed number is sent back once with the reason, then the template is used. Wording can improve without any risk to the figures.
+
+## D13. The dependency graph is read from the workbook's formulas
+**Considered:** a hand-written list of what affects what. **Why:** a hand list goes stale the first time a template changes. Parsing the formulas means "change the ask" marks exactly the cells and slides downstream, and nothing else.
+
+## D14. Friction is measured on behavior, with near misses in the test set
+**Considered:** counting thumbs-downs. **Why:** brokers rarely complain; they regenerate, type over numbers, or fix it in Excel. The first detector version read praise containing "why" as a complaint; the simulated test set now includes satisfied-but-busy users and a held-out set of phrasings.
