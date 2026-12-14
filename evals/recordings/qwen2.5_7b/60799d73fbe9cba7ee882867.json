@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"units\": 23, \"occupied\": 22, \"vacant\": 1, \"in_place_monthly\": 52525, \"occupancy\": 0.956521739130435, \"market_monthly\": 78203, \"gpr\": 680756, \"egi\": 626896, \"opex\": 223701, \"noi\": 403195, \"asking_price\": 8000000, \"units_pf\": 23, \"noi_pf\": 403195, \"cap_rate\": 0.050399375, \"price_per_unit\": 347826.086956522, \"expense_ratio\": 0.356839092927695, \"grm\": 11.7516408228499, \"ltv\": 0.65, \"loan\": 5200000, \"rate\": 0.065, \"amort_years\": 30, \"annual_debt_service\": 394410.446659609, \"dscr\": 1.02227261832132, \"debt_yield\": 0.0775375, \"value_at_450bp\": 8959888.88888889, \"cap_450bp\": 0.045, \"value_at_475bp\": 8488315.78947369, \"cap_475bp\": 0.0475, \"value_at_500bp\": 8063900, \"cap_500bp\": 0.05, \"value_at_525bp\": 7679904.76190476, \"cap_525bp\": 0.0525, \"value_at_550bp\": 7330818.18181818, \"cap_550bp\": 0.055, \"value_at_575bp\": 7012086.95652174, \"cap_575bp\": 0.0575, \"value_at_600bp\": 6719916.66666667, \"cap_600bp\": 0.06, \"value_at_625bp\": 6451120, \"cap_625bp\": 0.0625, \"value_at_650bp\": 6203000, \"cap_650bp\": 0.065, \"comp_1_units\": 22, \"comp_1_price\": 1840000, \"comp_1_ppu\": 83636.3636363636, \"comp_2_units\": 23, \"comp_2_price\": 1500000, \"comp_2_ppu\": 65217.3913043478, \"comp_3_units\": 23, \"comp_3_price\": 1868339, \"comp_3_ppu\": 81232.1304347826, \"comp_4_units\": 21, \"comp_4_price\": 2500000, \"comp_4_ppu\": 119047.619047619, \"comp_5_units\": 20, \"comp_5_price\": 1500000, \"comp_5_ppu\": 75000, \"comp_6_units\": 20, \"comp_6_price\": 4400000, \"comp_6_ppu\": 220000, \"comps_median_ppu\": 82434.2470355731, \"comps_implied_value\": 1895987.68181818, \"ask_vs_comps\": 3.21943669609092, \"year_built\": 1926, \"res_area_sqft\": 26142, \"floors\": 4}, \"context\": {\"address\": \"2026 Pacific Street\", \"borough\": \"Brooklyn\"}, \"text\": \"2026 Pacific Street, Brooklyn - Prewar gem\\nVery high occupancy, typical expenses\\nAbove median price per home, prewar construction\\nTight financing, strong NOI and DSCR\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"supported\": 3, \"clarity\": 4, \"specific\": 2, \"tone\": 4}, \"reasons\": {\"supported\": \"Some financial claims lack supporting data.\", \"clarity\": \"Readers can understand the text quickly.\", \"specific\": \"Claims are somewhat generic, lacking unique building strengths.\", \"tone\": \"Professional tone, but could be more specific.\"}}",
+  "usage": {
+    "prompt_tokens": 1317,
+    "prompt_tokens_details": {
+      "cached_tokens": 3
+    },
+    "completion_tokens": 85,
+    "total_tokens": 1402
+  },
+  "seconds": 16.622
+}

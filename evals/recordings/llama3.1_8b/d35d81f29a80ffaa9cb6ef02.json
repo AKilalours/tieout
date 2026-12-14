@@ -1,0 +1,23 @@
+{
+  "agent": "outreach",
+  "messages": [
+    {
+      "role": "system",
+      "content": "(prompt v2) You draft a short first-touch email from a commercial real estate broker to\none buyer. This is the first contact about this deal: do not claim past conversations.\nTo mention a figure, copy a token from \"tokens\" exactly, braces included. Never write other\ndigits or number words. Facts about the buyer you may repeat as given.\nPersonalize with the buyer's style and history. One clear ask: a call or the full package.\nUnder 120 words, no pressure. Both keys are required and the body must not be empty.\nReply with JSON only: {\"subject\": \"...\", \"body\": \"...\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\"buyer\": {\"name\": \"Rafael Orrin\", \"company\": \"Bluestone Capital\", \"style\": \"first-time multifamily buyer, needs hand-holding\", \"last_deal_note\": \"asked to see more stabilized buildings\"}, \"deal\": {\"address\": \"527 Linwood Street\", \"borough\": \"Brooklyn\"}, \"signature\": \"Firm\", \"tokens\": {\"homes\": \"{units|count}\", \"occupancy\": \"{occupancy|pct}\", \"vacant homes\": \"{vacant|count}\", \"net operating income\": \"{noi|usd}\", \"asking price\": \"{asking_price|usd}\", \"price per home\": \"{price_per_unit|usd}\", \"cap rate\": \"{cap_rate|pct}\", \"expense ratio\": \"{expense_ratio|pct}\", \"year built\": \"{year_built|year}\", \"median price per home of recorded nearby sales\": \"{comps_median_ppu|usd}\", \"debt service coverage\": \"{dscr|mult}\"}, \"how it looks\": {\"occupancy\": \"full\", \"expenses\": \"typical\", \"price vs recorded sales\": \"below the median\", \"age\": \"newer construction\", \"financing\": \"comfortable\"}}"
+    }
+  ],
+  "content": "{\"subject\": \"Opportunity at 527 Linwood Street, Brooklyn\", \"body\": \"Dear Rafael, I came across a multifamily property at 527 Linwood Street in Brooklyn that may interest you. The building has {units|count} units, with {occupancy|pct} occupancy and {vacant|count} vacant homes. The asking price is {asking_price|usd}, which translates to {price_per_unit|usd} per unit. I'd be happy to send over the full package if you'd like to take a closer look. Alternatively, I'd appreciate the opportunity to discuss this further over the phone. Best regards, [Firm]\"}",
+  "usage": {
+    "prompt_tokens": 403,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens": 140,
+    "total_tokens": 543
+  },
+  "seconds": 17.773
+}

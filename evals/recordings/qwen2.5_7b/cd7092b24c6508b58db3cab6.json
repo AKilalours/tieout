@@ -1,0 +1,23 @@
+{
+  "agent": "outreach",
+  "messages": [
+    {
+      "role": "system",
+      "content": "(prompt v2) You draft a short first-touch email from a commercial real estate broker to\none buyer. This is the first contact about this deal: do not claim past conversations.\nTo mention a figure, copy a token from \"tokens\" exactly, braces included. Never write other\ndigits or number words. Facts about the buyer you may repeat as given.\nPersonalize with the buyer's style and history. One clear ask: a call or the full package.\nUnder 120 words, no pressure. Both keys are required and the body must not be empty.\nReply with JSON only: {\"subject\": \"...\", \"body\": \"...\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\"buyer\": {\"name\": \"Rafael Orrin\", \"company\": \"Bluestone Capital\", \"style\": \"first-time multifamily buyer, needs hand-holding\", \"last_deal_note\": \"asked to see more stabilized buildings\"}, \"deal\": {\"address\": \"3031 Brighton 14 Street\", \"borough\": \"Brooklyn\"}, \"signature\": \"Firm\", \"tokens\": {\"homes\": \"{units|count}\", \"occupancy\": \"{occupancy|pct}\", \"vacant homes\": \"{vacant|count}\", \"net operating income\": \"{noi|usd}\", \"asking price\": \"{asking_price|usd}\", \"price per home\": \"{price_per_unit|usd}\", \"cap rate\": \"{cap_rate|pct}\", \"expense ratio\": \"{expense_ratio|pct}\", \"year built\": \"{year_built|year}\", \"median price per home of recorded nearby sales\": \"{comps_median_ppu|usd}\", \"debt service coverage\": \"{dscr|mult}\"}, \"how it looks\": {\"occupancy\": \"healthy\", \"expenses\": \"typical\", \"price vs recorded sales\": \"above the median\", \"age\": \"prewar\", \"financing\": \"tight at the assumed loan\"}}"
+    }
+  ],
+  "content": "{\"subject\": \"Stabilized Multifamily Opportunity in Brooklyn - 3031 Brighton 14 Street\", \"body\": \"Rafael, as a first-time multifamily buyer, I understand you need hand-holding. 3031 Brighton 14 Street in Brooklyn offers a healthy {occupancy|pct} occupancy, typical expenses, and is above the median price per home of recorded nearby sales. Let's discuss the full package or schedule a call to explore this further. Best, Firm\"}",
+  "usage": {
+    "prompt_tokens": 410,
+    "prompt_tokens_details": {
+      "cached_tokens": 146
+    },
+    "completion_tokens": 109,
+    "total_tokens": 519
+  },
+  "seconds": 12.343
+}

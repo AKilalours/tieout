@@ -64,6 +64,17 @@ Measured by `python -m evals.run` on <!--claim:latest.deals-->40<!--/claim--> de
 | Scanned PDFs read correctly (the hard case) | <!--claim:latest.extraction_accuracy.scanned_pdf-->86.1%<!--/claim--> |
 | Friction detector on simulated sessions, held out | precision <!--claim:friction.held_out.precision-->100.0%<!--/claim-->, recall <!--claim:friction.held_out.recall-->100.0%<!--/claim--> |
 
+### Models: the same deals, measured, then improved
+
+Prompt v1 showed the model the figures and told it not to type them; both local models typed them anyway, so every draft fell back to the template. Prompt v2 gives the model tokens to copy (`{noi|usd}`) and describes the deal in words, never in figures.
+
+| Model | Drafts valid on first try, v1 | v2 | Judge quality, v2 (1 to 5) | Seconds per answer |
+|---|---|---|---|---|
+| llama 3.1 8B (local) | <!--claim:models_v1.rows.0.first_try_valid-->0.0%<!--/claim--> | <!--claim:models.rows.0.first_try_valid-->100.0%<!--/claim--> | <!--claim:models.rows.0.judge_quality_mean-->3.56<!--/claim--> | <!--claim:models.rows.0.seconds_per_call-->14.08<!--/claim--> |
+| qwen 2.5 7B (local) | <!--claim:models_v1.rows.1.first_try_valid-->0.0%<!--/claim--> | <!--claim:models.rows.1.first_try_valid-->68.8%<!--/claim--> | <!--claim:models.rows.1.judge_quality_mean-->3.86<!--/claim--> | <!--claim:models.rows.1.seconds_per_call-->8.11<!--/claim--> |
+
+Every answer is recorded in `evals/recordings/`, so CI replays exactly what each model said. The judge here is qwen itself, which favors its own writing; quality is only compared across models once an independent judge and the human labels are in.
+
 Every number above is filled from `evals/results/` by `python -m evals.claims --write`, and CI fails if they ever disagree.
 
 ## Run it
@@ -89,5 +100,6 @@ python -m evals.compare --deals 8  # same deals, several models: quality, rule-b
 - Rent rolls, operating statements and seller emails are generated on real buildings, because real ones are private. Each has an answer key, which is what makes the scores exact.
 - The friction detector is measured on simulated sessions. Real usage is shown live in the app and kept separate.
 - The judge is only trusted once it agrees with human labels; until then the app says so.
+- With prompt v2, llama's copy is valid but leans on the prompt's worked example ("Prewar walk-up with … homes"). Next: rotate examples and score the judge's "specific" criterion against human labels.
 
 Design choices and why: [docs/decisions.md](docs/decisions.md) · Real estate rules: [docs/cre-rules.md](docs/cre-rules.md)

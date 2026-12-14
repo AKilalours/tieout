@@ -79,7 +79,9 @@ class LLM:
         key = self._key(messages, json_mode)
         rec = RECORDINGS / self.config.model.replace("/", "_").replace(":", "_") / f"{key}.json"
         t0 = time.time()
-        if self.mode == "replay":
+        # record mode reuses what it already saved, so an interrupted run resumes instead of
+        # paying for every call again.
+        if self.mode == "replay" or (self.mode == "record" and rec.exists()):
             if not rec.exists():
                 raise LLMError(f"no recording for {agent} ({rec.name}); run with TIEOUT_LLM_MODE=record")
             data = json.loads(rec.read_text())

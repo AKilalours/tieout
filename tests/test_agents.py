@@ -21,6 +21,25 @@ def test_guard():
     assert problems("{noi|euro}", ok) == ["unknown format |euro"]
 
 
+def test_numbers_written_as_words_are_caught():
+    """R9 (Dec 14 2026): llama wrote "Eighty-nine units"; with no digit, the old guard let a
+    figure reach a slide without a cell behind it."""
+    ok = {"units"}
+    assert problems("Eighty-nine units", ok)[0].startswith("contains a number written as a word")
+    assert problems("A ten percent discount", ok)
+    assert problems("{units|count} homes, well located, someone's favourite", ok) == []
+
+
+def test_address_digits_are_a_name_not_a_figure():
+    """R7 (Dec 14 2026): llama wrote "632 Sterling Place offers {units|count} homes" and the guard
+    rejected the street number as a typed figure, penalising every model for naming the building."""
+    ok = {"units"}
+    assert problems("632 Sterling Place offers {units|count} homes", ok, ["632 Sterling Place"]) == []
+    assert problems("632 Sterling Place offers 10 homes", ok, ["632 Sterling Place"]) == [
+        "contains a typed number; use a placeholder"]
+    assert problems("Offers {units} homes", ok) == ["placeholder without a format: {units}"]
+
+
 def test_narrative_sends_back_typed_numbers_then_falls_back():
     calls = []
 
@@ -124,3 +143,57 @@ def test_judge_agreement_math():
 
     assert quadratic_kappa([1, 2, 3, 4, 5], [1, 2, 3, 4, 5]) == 1.0
     assert quadratic_kappa([1, 2, 3, 4, 5], [5, 4, 3, 2, 1]) < 0
+
+
+def test_record_mode_resumes_from_saved_answers(tmp_path, monkeypatch):
+    """R8 (Dec 14 2026): a recording run died after 16 answers; rerunning must not redo them."""
+    import tieout.llm.client as c
+
+    monkeypatch.setattr(c, "RECORDINGS", tmp_path)
+    llm = c.LLM(c.ModelConfig("http://127.0.0.1:9", "m"), mode="record")
+    msgs = [{"role": "user", "content": "hi"}]
+    rec = tmp_path / "m" / f"{llm._key(msgs, False)}.json"
+    rec.parent.mkdir(parents=True)
+    rec.write_text('{"content": "saved", "usage": {}, "seconds": 1.0}')
+    assert llm.chat("x", msgs) == "saved"  # the dead endpoint is never called
+    with pytest.raises(c.LLMError):
+        llm.chat("x", [{"role": "user", "content": "new"}])  # missing: really calls, and fails
+
+
+def test_prompt_v2_never_shows_a_figure():
+    """The cause of 0/32 in v1: the prompt held the very figures the model was told not to type."""
+    import json as _json
+    import re as _re
+
+    seen = []
+    vals = {**VALUES, "year_built": 1931.0, "expense_ratio": 0.4}
+    narrative.write("highlights", vals, {"address": "1 A St"},
+                    FakeLLM(lambda a, m: seen.append(m) or {"lines": ["{units|count} homes"]}))
+    payload = _json.loads(seen[0][1]["content"])
+    assert not _re.search(r"\d", _json.dumps(payload["how it looks"]))
+    assert all(_re.fullmatch(r"\{[a-z_]+\|[a-z0-9]+\}", t) for t in payload["tokens"].values())
+
+
+def test_echoing_a_given_buyer_fact_is_allowed():
+    note = "bought a 24-unit walk-up last spring"
+    ok = {"units"}
+    assert problems("Since you bought a 24-unit walk-up, {units|count} homes may fit", ok, [note]) == []
+    assert problems("Rents grow 24 percent", {"units"}, [note])  # the word still counts as a figure
+
+
+@pytest.mark.skipif(not (shutil.which("soffice") or shutil.which("libreoffice")), reason="needs LibreOffice")
+def test_recorded_model_answers_replay_exactly(tmp_path):
+    """The committed recordings must reproduce model-written copy on any machine, with no model."""
+    from pathlib import Path
+
+    from tieout.llm import LLM, ModelConfig
+    from tieout.pipeline import run_deal
+
+    rec = Path("evals/recordings/llama3.1_8b")
+    if not rec.exists() or not Path("data/deals/deal_01").exists():
+        pytest.skip("recordings or deals not present")
+    llm = LLM(ModelConfig("http://localhost:11434/v1", "llama3.1:8b"), mode="replay")
+    r = run_deal(Path("data/deals/deal_01"), tmp_path, llm=llm, with_emails=False)
+    lines = r["run"]["narrative"]["highlights"]
+    assert lines and all("{" in x or not any(c.isdigit() for c in x) for x in lines)
+    assert llm.usage()["calls"] >= 1 and all(c.replayed for c in llm.trace)

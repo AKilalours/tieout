@@ -1,0 +1,23 @@
+{
+  "agent": "narrative",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You write offering memorandum copy for a commercial real estate brokerage.\nRules:\n- Never type a digit. Refer to every number with a placeholder {metric|format}, using only the\n  metrics listed. Formats: usd, pct, pct2, mult, count, year.\n- Say only what the values support. No superlatives you cannot back up.\n- Plain, confident broker language. Short lines; each line under 14 words.\nReply as JSON: {\"lines\": [\"...\", \"...\"]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"slide\": \"highlights\", \"brief\": \"Four investment highlights for this building.\", \"firm_tone\": \"\", \"property\": {\"address\": \"545 Ocean Parkway\", \"borough\": \"Brooklyn\"}, \"metrics_you_may_use\": {\"units\": \"89\", \"occupied\": \"85\", \"vacant\": \"4\", \"in_place_monthly\": \"224,814\", \"occupancy\": \"95.5%\", \"market_monthly\": \"306,995\", \"gpr\": \"2,864,665\", \"egi\": \"$2,696,825\", \"opex\": \"$1,060,281\", \"noi\": \"$1,636,544\", \"asking_price\": \"$34,950,000\", \"units_pf\": \"89\", \"noi_pf\": \"1,636,544\", \"cap_rate\": \"4.7%\", \"price_per_unit\": \"$392,697\", \"expense_ratio\": \"39.3%\", \"grm\": \"12\", \"ltv\": \"1\", \"loan\": \"22,717,500\", \"rate\": \"0\", \"amort_years\": \"30\", \"annual_debt_service\": \"1,723,081\", \"dscr\": \"1\", \"debt_yield\": \"7.2%\", \"value_at_450bp\": \"36,367,644\", \"cap_450bp\": \"0\", \"value_at_475bp\": \"34,453,558\", \"cap_475bp\": \"0\", \"value_at_500bp\": \"32,730,880\", \"cap_500bp\": \"0\", \"value_at_525bp\": \"31,172,267\", \"cap_525bp\": \"0\", \"value_at_550bp\": \"29,755,345\", \"cap_550bp\": \"0\", \"value_at_575bp\": \"28,461,635\", \"cap_575bp\": \"0\", \"value_at_600bp\": \"27,275,733\", \"cap_600bp\": \"0\", \"value_at_625bp\": \"26,184,704\", \"cap_625bp\": \"0\", \"value_at_650bp\": \"25,177,600\", \"cap_650bp\": \"0\", \"comp_1_units\": \"85\", \"comp_1_price\": \"$6,732,782\", \"comp_1_ppu\": \"79,209\", \"comp_2_units\": \"100\", \"comp_2_price\": \"$10,777,375\", \"comp_2_ppu\": \"107,774\", \"comp_3_units\": \"75\", \"comp_3_price\": \"$5,520,848\", \"comp_3_ppu\": \"73,611\", \"comp_4_units\": \"110\", \"comp_4_price\": \"$10,340,122\", \"comp_4_ppu\": \"94,001\", \"comp_5_units\": \"62\", \"comp_5_price\": \"$5,316,204\", \"comp_5_ppu\": \"85,745\", \"comp_6_units\": \"89\", \"comp_6_price\": \"$6,568,812\", \"comp_6_ppu\": \"73,807\", \"comps_median_ppu\": \"82,477\", \"comps_implied_value\": \"7,340,472\", \"ask_vs_comps\": \"4\", \"year_built\": \"1,963\", \"res_area_sqft\": \"86,000\", \"floors\": \"6\"}}"
+    }
+  ],
+  "content": "{\"lines\": [\n\"Located at 545 Ocean Parkway in Brooklyn.\",\n\"Eighty-nine units with 85% occupancy rate.\",\n\"Average monthly income of {market_monthly|usd}.\",\n\"Price per unit of {price_per_unit|usd}.\",\n\"Cap rate of {cap_rate|pct}.\",\n\"Expense ratio of {expense_ratio|pct}.\",\n\"Net operating income of {noi|usd}.\",\n\"List price of {asking_price|usd}.\",\n\"Comparable properties in the area.\",\n\"Median price per unit of {comps_median_ppu|usd}.\",\n\"Implied value of {comps_implied_value|usd}.\",\n\"Four units above the median price per unit.\",\n\"Built in {year_built|year}.\",\n\"Residential area of {res_area_sqft|mult} square feet.\",\n\"Six floors in the building.\"]}",
+  "usage": {
+    "prompt_tokens": 858,
+    "prompt_tokens_details": {
+      "cached_tokens": 857
+    },
+    "completion_tokens": 189,
+    "total_tokens": 1047
+  },
+  "seconds": 10.987
+}

@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"units\": 48, \"occupied\": 45, \"vacant\": 3, \"in_place_monthly\": 119375, \"occupancy\": 0.9375, \"market_monthly\": 166874, \"gpr\": 1496834, \"egi\": 1380968, \"opex\": 529392, \"noi\": 851576, \"asking_price\": 14550000, \"units_pf\": 48, \"noi_pf\": 851576, \"cap_rate\": 0.058527560137457, \"price_per_unit\": 303125, \"expense_ratio\": 0.383348491782576, \"grm\": 9.72051677073076, \"ltv\": 0.65, \"loan\": 9457500, \"rate\": 0.065, \"amort_years\": 30, \"annual_debt_service\": 717333.999862165, \"dscr\": 1.18714016087852, \"debt_yield\": 0.0900424002114724, \"value_at_450bp\": 18923911.1111111, \"cap_450bp\": 0.045, \"value_at_475bp\": 17927915.7894737, \"cap_475bp\": 0.0475, \"value_at_500bp\": 17031520, \"cap_500bp\": 0.05, \"value_at_525bp\": 16220495.2380952, \"cap_525bp\": 0.0525, \"value_at_550bp\": 15483200, \"cap_550bp\": 0.055, \"value_at_575bp\": 14810017.3913043, \"cap_575bp\": 0.0575, \"value_at_600bp\": 14192933.3333333, \"cap_600bp\": 0.06, \"value_at_625bp\": 13625216, \"cap_625bp\": 0.0625, \"value_at_650bp\": 13101169.2307692, \"cap_650bp\": 0.065, \"comp_1_units\": 46, \"comp_1_price\": 4995000, \"comp_1_ppu\": 108586.956521739, \"comp_2_units\": 48, \"comp_2_price\": 4825000, \"comp_2_ppu\": 100520.833333333, \"comp_3_units\": 47, \"comp_3_price\": 8905820, \"comp_3_ppu\": 189485.531914894, \"comp_4_units\": 49, \"comp_4_price\": 13500000, \"comp_4_ppu\": 275510.204081633, \"comp_5_units\": 51, \"comp_5_price\": 30000000, \"comp_5_ppu\": 588235.294117647, \"comp_6_units\": 48, \"comp_6_price\": 3617352, \"comp_6_ppu\": 75361.5, \"comps_median_ppu\": 149036.244218316, \"comps_implied_value\": 7153739.72247919, \"ask_vs_comps\": 1.03390122711336, \"year_built\": 1932, \"res_area_sqft\": 40000, \"floors\": 6}, \"context\": {\"address\": \"3031 Brighton 14 Street\", \"borough\": \"Brooklyn\"}, \"text\": \"{asking_price|usd} asking price, tight {dscr|mult} coverage\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"supported\": 4, \"clarity\": 5, \"specific\": 3, \"tone\": 5}, \"reasons\": {\"supported\": \"Doesn't provide specific financial backing.\", \"clarity\": \"Clear and concise.\", \"specific\": \"Lacks specific building strengths.\", \"tone\": \"Professional and appropriate.\"}}",
+  "usage": {
+    "prompt_tokens": 1313,
+    "prompt_tokens_details": {
+      "cached_tokens": 3
+    },
+    "completion_tokens": 73,
+    "total_tokens": 1386
+  },
+  "seconds": 15.612
+}

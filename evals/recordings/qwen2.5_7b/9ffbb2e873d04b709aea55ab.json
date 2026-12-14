@@ -1,0 +1,23 @@
+{
+  "agent": "narrative",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You write offering memorandum copy for a commercial real estate brokerage.\nRules:\n- Never type a digit. Refer to every number with a placeholder {metric|format}, using only the\n  metrics listed. Formats: usd, pct, pct2, mult, count, year.\n- Say only what the values support. No superlatives you cannot back up.\n- Plain, confident broker language. Short lines; each line under 14 words.\nReply as JSON: {\"lines\": [\"...\", \"...\"]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"slide\": \"highlights\", \"brief\": \"Four investment highlights for this building.\", \"firm_tone\": \"\", \"property\": {\"address\": \"69 Hope Street\", \"borough\": \"Brooklyn\"}, \"metrics_you_may_use\": {\"units\": \"18\", \"occupied\": \"17\", \"vacant\": \"1\", \"in_place_monthly\": \"57,359\", \"occupancy\": \"94.4%\", \"market_monthly\": \"63,313\", \"gpr\": \"723,270\", \"egi\": \"$684,709\", \"opex\": \"$232,486\", \"noi\": \"$452,223\", \"asking_price\": \"$7,600,000\", \"units_pf\": \"18\", \"noi_pf\": \"452,223\", \"cap_rate\": \"6.0%\", \"price_per_unit\": \"$422,222\", \"expense_ratio\": \"34.0%\", \"grm\": \"11\", \"ltv\": \"1\", \"loan\": \"4,940,000\", \"rate\": \"0\", \"amort_years\": \"30\", \"annual_debt_service\": \"374,690\", \"dscr\": \"1\", \"debt_yield\": \"9.2%\", \"value_at_450bp\": \"10,049,400\", \"cap_450bp\": \"0\", \"value_at_475bp\": \"9,520,484\", \"cap_475bp\": \"0\", \"value_at_500bp\": \"9,044,460\", \"cap_500bp\": \"0\", \"value_at_525bp\": \"8,613,771\", \"cap_525bp\": \"0\", \"value_at_550bp\": \"8,222,236\", \"cap_550bp\": \"0\", \"value_at_575bp\": \"7,864,748\", \"cap_575bp\": \"0\", \"value_at_600bp\": \"7,537,050\", \"cap_600bp\": \"0\", \"value_at_625bp\": \"7,235,568\", \"cap_625bp\": \"0\", \"value_at_650bp\": \"6,957,277\", \"cap_650bp\": \"0\", \"comp_1_units\": \"19\", \"comp_1_price\": \"$7,700,000\", \"comp_1_ppu\": \"405,263\", \"comp_2_units\": \"15\", \"comp_2_price\": \"$6,410,108\", \"comp_2_ppu\": \"427,341\", \"comp_3_units\": \"13\", \"comp_3_price\": \"$3,623,105\", \"comp_3_ppu\": \"278,700\", \"comp_4_units\": \"14\", \"comp_4_price\": \"$6,650,000\", \"comp_4_ppu\": \"475,000\", \"comp_5_units\": \"18\", \"comp_5_price\": \"$5,000,000\", \"comp_5_ppu\": \"277,778\", \"comp_6_units\": \"19\", \"comp_6_price\": \"$3,000,000\", \"comp_6_ppu\": \"157,895\", \"comps_median_ppu\": \"341,982\", \"comps_implied_value\": \"6,155,672\", \"ask_vs_comps\": \"0\", \"year_built\": \"2,025\", \"res_area_sqft\": \"18,867\", \"floors\": \"6\"}}"
+    }
+  ],
+  "content": "{\"lines\": [\"69 Hope Street in Brooklyn boasts 18 units, 17 occupied.\"], \n \"lines\": [\"Occupancy stands at 94.4%, with in-place monthly rent of {57,359|usd}.\"], \n \"lines\": [\"Expected NOI is {452,223|usd}, offering a cap rate of 6.0%.\"], \n \"lines\": [\"Comparable properties sell for {341,982|usd} per unit, supporting the asking price.\"]}",
+  "usage": {
+    "prompt_tokens": 1035,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "completion_tokens": 119,
+    "total_tokens": 1154
+  },
+  "seconds": 13.719
+}

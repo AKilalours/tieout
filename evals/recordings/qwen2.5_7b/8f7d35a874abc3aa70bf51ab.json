@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"units\": 12, \"occupied\": 12, \"vacant\": 0, \"in_place_monthly\": 38530, \"occupancy\": 1, \"market_monthly\": 40834, \"gpr\": 458269, \"egi\": 457500, \"opex\": 168168, \"noi\": 289332, \"asking_price\": 4450000, \"units_pf\": 12, \"noi_pf\": 289332, \"cap_rate\": 0.0650184269662921, \"price_per_unit\": 370833.333333333, \"expense_ratio\": 0.367580327868853, \"grm\": 9.71045390371158, \"ltv\": 0.65, \"loan\": 2892500, \"rate\": 0.065, \"amort_years\": 30, \"annual_debt_service\": 219390.810954408, \"dscr\": 1.318797258378, \"debt_yield\": 0.100028349178911, \"value_at_450bp\": 6429600, \"cap_450bp\": 0.045, \"value_at_475bp\": 6091200, \"cap_475bp\": 0.0475, \"value_at_500bp\": 5786640, \"cap_500bp\": 0.05, \"value_at_525bp\": 5511085.71428572, \"cap_525bp\": 0.0525, \"value_at_550bp\": 5260581.81818182, \"cap_550bp\": 0.055, \"value_at_575bp\": 5031860.86956522, \"cap_575bp\": 0.0575, \"value_at_600bp\": 4822200, \"cap_600bp\": 0.06, \"value_at_625bp\": 4629312, \"cap_625bp\": 0.0625, \"value_at_650bp\": 4451261.53846154, \"cap_650bp\": 0.065, \"comp_1_units\": 13, \"comp_1_price\": 3623105, \"comp_1_ppu\": 278700.384615385, \"comp_2_units\": 10, \"comp_2_price\": 4200000, \"comp_2_ppu\": 420000, \"comp_3_units\": 13, \"comp_3_price\": 3800000, \"comp_3_ppu\": 292307.692307692, \"comp_4_units\": 14, \"comp_4_price\": 6650000, \"comp_4_ppu\": 475000, \"comp_5_units\": 8, \"comp_5_price\": 4650000, \"comp_5_ppu\": 581250, \"comp_6_units\": 8, \"comp_6_price\": 5500000, \"comp_6_ppu\": 687500, \"comps_median_ppu\": 447500, \"comps_implied_value\": 5370000, \"ask_vs_comps\": -0.171322160148976, \"year_built\": 2013, \"res_area_sqft\": 13764, \"floors\": 3}, \"context\": {\"buyer\": \"first-time multifamily buyer, needs hand-holding\"}, \"text\": \"Dear Rafael, I came across a multifamily property at 527 Linwood Street in Brooklyn that may interest you. The building has 12 units, with 100.0% occupancy and 0 vacant homes. The asking price is $4,450,000, which translates to $370,833 per unit. I'd be happy to send over the full package if you'd like to take a closer look. Alternatively, I'd appreciate the opportunity to discuss this further over the phone. Best regards, [Firm]\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"personal\": 2, \"supported\": 4, \"ask\": 3, \"respectful\": 5}, \"reasons\": {\"personal\": \"Does not address the buyer's needs for hand-holding.\", \"supported\": \"Lacks specific values to support the asking price.\", \"ask\": \"Suggests a phone call but does not provide a clear next step.\", \"respectful\": \"Uses polite language and does not pressure the reader.\"}}",
+  "usage": {
+    "prompt_tokens": 1326,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens": 98,
+    "total_tokens": 1424
+  },
+  "seconds": 22.552
+}

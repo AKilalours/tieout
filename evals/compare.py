@@ -89,7 +89,10 @@ def main(n_deals: int, mode: str) -> dict:
                      "judge_quality_mean": round(mean(quality), 2) if quality else None,
                      "seconds_per_call": round(u["seconds"] / u["calls"], 2) if u["calls"] else None,
                      "tokens": u["prompt_tokens"] + u["completion_tokens"], "usd": u["usd"]})
-    res = {"deals": len(deals), "judge": jcfg.model if jcfg else None, "rows": rows}
+    from tieout.agents.narrative import PROMPT_VERSION
+
+    res = {"deals": len(deals), "prompt_version": PROMPT_VERSION,
+           "judge": jcfg.model if jcfg else None, "rows": rows}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "models.json").write_text(json.dumps(res, indent=2))
     print(json.dumps(res, indent=2))
