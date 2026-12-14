@@ -23,4 +23,8 @@ def pct2(v: float) -> str:
     return pct(v, 2)
 
 
-FORMATS = {"usd": usd, "pct": pct, "pct2": pct2, "mult": mult, "count": count}
+def year(v: float) -> str:
+    return str(round(v))
+
+
+FORMATS = {"usd": usd, "pct": pct, "pct2": pct2, "mult": mult, "count": count, "year": year}

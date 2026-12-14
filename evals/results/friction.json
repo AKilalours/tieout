@@ -1,0 +1,73 @@
+{
+  "tuning_set": {
+    "sessions": 300,
+    "precision": 1.0,
+    "recall": 1.0,
+    "per_signal": {
+      "negative_feedback": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "heavy_rewrite": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "regenerate_loop": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "abandoned": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "number_override": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "excel_round_trip": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "email_rejections": {
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    }
+  },
+  "held_out": {
+    "sessions": 300,
+    "precision": 1.0,
+    "recall": 1.0,
+    "per_signal": {
+      "negative_feedback": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "heavy_rewrite": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "regenerate_loop": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "abandoned": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "number_override": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "excel_round_trip": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "email_rejections": {
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    }
+  },
+  "note": "simulated sessions; real usage is reported separately"
+}

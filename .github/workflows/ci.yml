@@ -16,7 +16,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Spreadsheet engine and OCR
-        run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends libreoffice-calc tesseract-ocr fonts-dejavu-core
+        run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends libreoffice-calc libreoffice-impress tesseract-ocr fonts-dejavu-core
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: pytest -q
+      - name: README numbers match measured results
+        run: python -m evals.claims --check

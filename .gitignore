@@ -11,3 +11,4 @@ out/
 *.duckdb
 *.duckdb.wal
 .DS_Store
+data/events/
