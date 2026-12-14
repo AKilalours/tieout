@@ -1,0 +1,96 @@
+{
+  "deal_id": "deal_33",
+  "firm": "hudson_ridge",
+  "layout": "merged_headers_subtotals",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "2032180011",
+    "address": "2280 Andrews Avenue North",
+    "borough": "BX",
+    "units": 53,
+    "year_built": 1931,
+    "res_area_sqft": 69552,
+    "floors": 6
+  },
+  "documented": {
+    "unit_count": 53,
+    "occupied_count": 52,
+    "vacant_count": 1,
+    "monthly_in_place_total": 86172,
+    "monthly_market_total": 115338,
+    "t12_lines": {
+      "Gross Potential Rent": 1053882,
+      "Vacancy Loss": -28447,
+      "Credit Loss": -12949,
+      "Other Income": 19234,
+      "Real Estate Taxes": 223744,
+      "Insurance": 46254,
+      "Utilities": 77940,
+      "Repairs and Maintenance": 42339,
+      "Payroll": 26640,
+      "Other": 20619,
+      "Management Fee": 46013
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 1031720,
+    "t12_total_opex": 483549,
+    "t12_noi": 548171,
+    "asking_price": 8450000,
+    "closing_days": 90,
+    "stated_occupancy": "0.98",
+    "stated_avg_rent": 1657
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.xlsx",
+      "sheet": "Rent Roll",
+      "rows": "A3:I60",
+      "total_in_place_cell": "H61",
+      "total_market_cell": "I61"
+    },
+    "t12": {
+      "file": "t12.xlsx",
+      "sheet": "Operating Statement",
+      "total_cells": {
+        "Gross Potential Rent": "N6",
+        "Vacancy Loss": "N7",
+        "Credit Loss": "N8",
+        "Other Income": "N9",
+        "Effective Gross Income": "N10",
+        "Real Estate Taxes": "N12",
+        "Insurance": "N13",
+        "Utilities": "N14",
+        "Repairs and Maintenance": "N15",
+        "Payroll": "N16",
+        "Other": "N17",
+        "Management Fee": "N18",
+        "Total Operating Expenses": "N19",
+        "Net Operating Income": "N20"
+      }
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $8,450,000",
+        "closing_days": "within 90 days",
+        "stated_occupancy": "Occupancy is 98% today.",
+        "stated_avg_rent": "$1,657 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

@@ -1,0 +1,96 @@
+{
+  "deal_id": "deal_32",
+  "firm": "kestrel_vine",
+  "layout": "renamed_columns",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "2022880036",
+    "address": "462 East 144 Street",
+    "borough": "BX",
+    "units": 60,
+    "year_built": 2013,
+    "res_area_sqft": 41501,
+    "floors": 6
+  },
+  "documented": {
+    "unit_count": 60,
+    "occupied_count": 57,
+    "vacant_count": 3,
+    "monthly_in_place_total": 112435,
+    "monthly_market_total": 127299,
+    "t12_lines": {
+      "Gross Potential Rent": 1416016,
+      "Vacancy Loss": -79944,
+      "Credit Loss": -23478,
+      "Other Income": 20265,
+      "Real Estate Taxes": 268614,
+      "Insurance": 61169,
+      "Utilities": 69177,
+      "Repairs and Maintenance": 46038,
+      "Payroll": 49009,
+      "Other": 22408,
+      "Management Fee": 62545
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 1332859,
+    "t12_total_opex": 578960,
+    "t12_noi": 753899,
+    "asking_price": 12900000,
+    "closing_days": 90,
+    "stated_occupancy": "0.95",
+    "stated_avg_rent": 1973
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.xlsx",
+      "sheet": "Rent Roll",
+      "rows": "A2:I61",
+      "total_in_place_cell": "H62",
+      "total_market_cell": "I62"
+    },
+    "t12": {
+      "file": "t12.xlsx",
+      "sheet": "T12",
+      "total_cells": {
+        "Gross Potential Rent": "N3",
+        "Vacancy Loss": "N4",
+        "Credit Loss": "N5",
+        "Other Income": "N6",
+        "Effective Gross Income": "N7",
+        "Real Estate Taxes": "N9",
+        "Insurance": "N10",
+        "Utilities": "N11",
+        "Repairs and Maintenance": "N12",
+        "Payroll": "N13",
+        "Other": "N14",
+        "Management Fee": "N15",
+        "Total Operating Expenses": "N16",
+        "Net Operating Income": "N17"
+      }
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $12,900,000",
+        "closing_days": "within 90 days",
+        "stated_occupancy": "Occupancy is 95% today.",
+        "stated_avg_rent": "$1,973 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

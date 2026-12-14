@@ -1,0 +1,96 @@
+{
+  "deal_id": "deal_01",
+  "firm": "hudson_ridge",
+  "layout": "clean",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "3011750047",
+    "address": "632 Sterling Place",
+    "borough": "BK",
+    "units": 10,
+    "year_built": 1906,
+    "res_area_sqft": 7217,
+    "floors": 3
+  },
+  "documented": {
+    "unit_count": 10,
+    "occupied_count": 10,
+    "vacant_count": 0,
+    "monthly_in_place_total": 25333,
+    "monthly_market_total": 34119,
+    "t12_lines": {
+      "Gross Potential Rent": 301429,
+      "Vacancy Loss": 0,
+      "Credit Loss": -2759,
+      "Other Income": 3158,
+      "Real Estate Taxes": 62985,
+      "Insurance": 9583,
+      "Utilities": 12507,
+      "Repairs and Maintenance": 7628,
+      "Payroll": 8230,
+      "Other": 2554,
+      "Management Fee": 9660
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 301828,
+    "t12_total_opex": 113147,
+    "t12_noi": 188681,
+    "asking_price": 3250000,
+    "closing_days": 30,
+    "stated_occupancy": "1",
+    "stated_avg_rent": 2533
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.xlsx",
+      "sheet": "Rent Roll",
+      "rows": "A2:I11",
+      "total_in_place_cell": "H12",
+      "total_market_cell": "I12"
+    },
+    "t12": {
+      "file": "t12.xlsx",
+      "sheet": "T12",
+      "total_cells": {
+        "Gross Potential Rent": "N3",
+        "Vacancy Loss": "N4",
+        "Credit Loss": "N5",
+        "Other Income": "N6",
+        "Effective Gross Income": "N7",
+        "Real Estate Taxes": "N9",
+        "Insurance": "N10",
+        "Utilities": "N11",
+        "Repairs and Maintenance": "N12",
+        "Payroll": "N13",
+        "Other": "N14",
+        "Management Fee": "N15",
+        "Total Operating Expenses": "N16",
+        "Net Operating Income": "N17"
+      }
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $3,250,000",
+        "closing_days": "within 30 days",
+        "stated_occupancy": "The building is fully occupied.",
+        "stated_avg_rent": "$2,533 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

@@ -1,0 +1,84 @@
+{
+  "deal_id": "deal_35",
+  "firm": "hudson_ridge",
+  "layout": "text_pdf",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "2031250005",
+    "address": "2110 Honeywell Avenue",
+    "borough": "BX",
+    "units": 10,
+    "year_built": 1911,
+    "res_area_sqft": 12659,
+    "floors": 5
+  },
+  "documented": {
+    "unit_count": 10,
+    "occupied_count": 9,
+    "vacant_count": 1,
+    "monthly_in_place_total": 13591,
+    "monthly_market_total": 20458,
+    "t12_lines": {
+      "Gross Potential Rent": 190952,
+      "Vacancy Loss": -28334,
+      "Credit Loss": -3142,
+      "Other Income": 3379,
+      "Real Estate Taxes": 29698,
+      "Insurance": 10244,
+      "Utilities": 12116,
+      "Repairs and Maintenance": 8466,
+      "Payroll": 6477,
+      "Other": 2237,
+      "Management Fee": 4903
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 162855,
+    "t12_total_opex": 74141,
+    "t12_noi": 88714,
+    "asking_price": 1600000,
+    "closing_days": 45,
+    "stated_occupancy": "0.9",
+    "stated_avg_rent": 1510
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.pdf",
+      "page_range": [
+        1,
+        1
+      ],
+      "total_on_last_page": true
+    },
+    "t12": {
+      "file": "t12.pdf",
+      "page_range": [
+        1,
+        1
+      ]
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $1,600,000",
+        "closing_days": "within 45 days",
+        "stated_occupancy": "Occupancy is 90% today.",
+        "stated_avg_rent": "$1,510 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

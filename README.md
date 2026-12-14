@@ -9,9 +9,15 @@ Every number on every slide traced back to the cell it came from.</b></p>
 <img src="https://img.shields.io/badge/data-NYC%20sales%20%2B%20building%20records-C8A24A" alt="data">
 </p>
 
+<p align="center"><a href="https://akilalours.github.io/tieout/"><b>▶ Open the live demo</b></a> · seven real NYC buildings, click any number</p>
+
+<p align="center"><img src="docs/img/trace.png" width="92%" alt="Click a number on the slide; lines draw to its workbook cell and to the document rows it was read from"></p>
+
 <p align="center">
 <img src="docs/img/slide_1.png" width="32%"> <img src="docs/img/slide_2.png" width="32%"> <img src="docs/img/slide_7.png" width="32%">
 </p>
+
+<p align="center"><img src="docs/img/today.png" width="46%"> <img src="docs/img/ripple.png" width="46%"></p>
 
 ## What it does
 
@@ -45,15 +51,17 @@ flowchart LR
 
 ## Results
 
-Measured by `python -m evals.run` on <!--claim:latest.deals-->not yet measured<!--/claim--> deal packs built on real NYC buildings, in six layouts from clean Excel to scanned PDF.
+Measured by `python -m evals.run` on <!--claim:latest.deals-->40<!--/claim--> deal packs built on real NYC buildings, in six layouts from clean Excel to scanned PDF.
 
 | Measure | Result |
 |---|---|
-| Fields read correctly | <!--claim:latest.extraction_accuracy_all-->not yet measured<!--/claim--> |
-| Workbook math matching the tested formulas | <!--claim:latest.math_correct-->not yet measured<!--/claim--> of <!--claim:latest.math_checks-->not yet measured<!--/claim--> |
-| Decks with every number traced | <!--claim:latest.decks_tie_out_clean-->not yet measured<!--/claim--> |
-| Planted errors caught | <!--claim:latest.planted_caught-->not yet measured<!--/claim--> of <!--claim:latest.planted_errors-->not yet measured<!--/claim--> |
-| False alarms | <!--claim:latest.false_alarms-->not yet measured<!--/claim--> |
+| Fields read correctly | <!--claim:latest.extraction_accuracy_all-->97.9%<!--/claim--> |
+| Workbook math matching the tested formulas | <!--claim:latest.math_correct-->240<!--/claim--> of <!--claim:latest.math_checks-->240<!--/claim--> |
+| Decks with every number traced | <!--claim:latest.decks_tie_out_clean-->40<!--/claim--> |
+| Planted errors caught | <!--claim:latest.planted_caught-->8<!--/claim--> of <!--claim:latest.planted_errors-->8<!--/claim--> |
+| False alarms | <!--claim:latest.false_alarms-->0<!--/claim--> |
+| **Deals with a wrong value and nothing flagged** | **<!--claim:latest.silent_wrong_numbers-->0<!--/claim-->** |
+| Scanned PDFs read correctly (the hard case) | <!--claim:latest.extraction_accuracy.scanned_pdf-->86.1%<!--/claim--> |
 | Friction detector on simulated sessions, held out | precision <!--claim:friction.held_out.precision-->100.0%<!--/claim-->, recall <!--claim:friction.held_out.recall-->100.0%<!--/claim--> |
 
 Every number above is filled from `evals/results/` by `python -m evals.claims --write`, and CI fails if they ever disagree.
@@ -77,6 +85,7 @@ python -m evals.compare --deals 8  # same deals, several models: quality, rule-b
 
 ## Honest limits
 
+- Scanned rent rolls are the weak spot. OCR reads each page three ways and votes; what it still cannot read is checked against the document's own TOTAL row and sent to review, never guessed.
 - Rent rolls, operating statements and seller emails are generated on real buildings, because real ones are private. Each has an answer key, which is what makes the scores exact.
 - The friction detector is measured on simulated sessions. Real usage is shown live in the app and kept separate.
 - The judge is only trusted once it agrees with human labels; until then the app says so.

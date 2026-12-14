@@ -1,0 +1,85 @@
+{
+  "deal_id": "deal_18",
+  "firm": "kestrel_vine",
+  "layout": "scanned_pdf",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "1020360024",
+    "address": "271 West 150 Street",
+    "borough": "MN",
+    "units": 11,
+    "year_built": 1920,
+    "res_area_sqft": 12575,
+    "floors": 5
+  },
+  "documented": {
+    "unit_count": 11,
+    "occupied_count": 10,
+    "vacant_count": 1,
+    "monthly_in_place_total": 30214,
+    "monthly_market_total": 43872,
+    "t12_lines": {
+      "Gross Potential Rent": 404969,
+      "Vacancy Loss": -47745,
+      "Credit Loss": -6563,
+      "Other Income": 3736,
+      "Real Estate Taxes": 66388,
+      "Insurance": 11684,
+      "Utilities": 16477,
+      "Repairs and Maintenance": 9439,
+      "Payroll": 7492,
+      "Other": 3781,
+      "Management Fee": 15901
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 354397,
+    "t12_total_opex": 131162,
+    "t12_noi": 223235,
+    "asking_price": 3700000,
+    "closing_days": 60,
+    "stated_occupancy": "0.91",
+    "stated_avg_rent": 3021
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.pdf",
+      "page_range": [
+        1,
+        1
+      ],
+      "image_only": true,
+      "total_on_last_page": true
+    },
+    "t12": {
+      "file": "t12.pdf",
+      "page_range": [
+        1,
+        1
+      ]
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $3,700,000",
+        "closing_days": "within 60 days",
+        "stated_occupancy": "Occupancy is 91% today.",
+        "stated_avg_rent": "$3,021 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

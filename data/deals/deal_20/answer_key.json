@@ -1,0 +1,102 @@
+{
+  "deal_id": "deal_20",
+  "firm": "kestrel_vine",
+  "layout": "renamed_columns",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "1015520046",
+    "address": "306 East 90 Street",
+    "borough": "MN",
+    "units": 10,
+    "year_built": 1930,
+    "res_area_sqft": 8695,
+    "floors": 5
+  },
+  "documented": {
+    "unit_count": 8,
+    "occupied_count": 8,
+    "vacant_count": 0,
+    "monthly_in_place_total": 25936,
+    "monthly_market_total": 32993,
+    "t12_lines": {
+      "Gross Potential Rent": 399283,
+      "Vacancy Loss": 0,
+      "Credit Loss": -7351,
+      "Other Income": 3689,
+      "Real Estate Taxes": 68673,
+      "Insurance": 7628,
+      "Utilities": 11048,
+      "Repairs and Maintenance": 8006,
+      "Payroll": 8480,
+      "Other": 2597,
+      "Management Fee": 18395
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 395621,
+    "t12_total_opex": 124827,
+    "t12_noi": 270794,
+    "asking_price": 5950000,
+    "closing_days": 30,
+    "stated_occupancy": "1",
+    "stated_avg_rent": 3351
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.xlsx",
+      "sheet": "Rent Roll",
+      "rows": "A2:I9",
+      "total_in_place_cell": "H10",
+      "total_market_cell": "I10"
+    },
+    "t12": {
+      "file": "t12.xlsx",
+      "sheet": "T12",
+      "total_cells": {
+        "Gross Potential Rent": "N3",
+        "Vacancy Loss": "N4",
+        "Credit Loss": "N5",
+        "Other Income": "N6",
+        "Effective Gross Income": "N7",
+        "Real Estate Taxes": "N9",
+        "Insurance": "N10",
+        "Utilities": "N11",
+        "Repairs and Maintenance": "N12",
+        "Payroll": "N13",
+        "Other": "N14",
+        "Management Fee": "N15",
+        "Total Operating Expenses": "N16",
+        "Net Operating Income": "N17"
+      }
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $5,950,000",
+        "closing_days": "within 30 days",
+        "stated_occupancy": "The building is fully occupied.",
+        "stated_avg_rent": "$3,351 a month"
+      }
+    }
+  },
+  "planted_errors": [
+    {
+      "type": "missing_units",
+      "where": "rent_roll",
+      "detail": "units 3A, 3B missing; building record has 10 homes"
+    }
+  ]
+}

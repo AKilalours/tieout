@@ -1,0 +1,84 @@
+{
+  "deal_id": "deal_23",
+  "firm": "hudson_ridge",
+  "layout": "text_pdf",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "4120510020",
+    "address": "125-30 Sutphin Boulevard",
+    "borough": "QN",
+    "units": 148,
+    "year_built": 1981,
+    "res_area_sqft": 195000,
+    "floors": 8
+  },
+  "documented": {
+    "unit_count": 148,
+    "occupied_count": 137,
+    "vacant_count": 11,
+    "monthly_in_place_total": 363023,
+    "monthly_market_total": 417106,
+    "t12_lines": {
+      "Gross Potential Rent": 4699817,
+      "Vacancy Loss": -360627,
+      "Credit Loss": -68087,
+      "Other Income": 49424,
+      "Real Estate Taxes": 992135,
+      "Insurance": 128027,
+      "Utilities": 168949,
+      "Repairs and Maintenance": 142759,
+      "Payroll": 129087,
+      "Other": 33940,
+      "Management Fee": 163052
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 4320527,
+    "t12_total_opex": 1757949,
+    "t12_noi": 2562578,
+    "asking_price": 45950000,
+    "closing_days": 60,
+    "stated_occupancy": "0.93",
+    "stated_avg_rent": 2650
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.pdf",
+      "page_range": [
+        1,
+        4
+      ],
+      "total_on_last_page": true
+    },
+    "t12": {
+      "file": "t12.pdf",
+      "page_range": [
+        1,
+        1
+      ]
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $45,950,000",
+        "closing_days": "within 60 days",
+        "stated_occupancy": "Occupancy is 93% today.",
+        "stated_avg_rent": "$2,650 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

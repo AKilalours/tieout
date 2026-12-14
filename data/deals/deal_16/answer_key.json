@@ -1,0 +1,102 @@
+{
+  "deal_id": "deal_16",
+  "firm": "kestrel_vine",
+  "layout": "extra_tabs_offset",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "1011280015",
+    "address": "33 West 75 Street",
+    "borough": "MN",
+    "units": 10,
+    "year_built": 1891,
+    "res_area_sqft": 7045,
+    "floors": 5
+  },
+  "documented": {
+    "unit_count": 11,
+    "occupied_count": 10,
+    "vacant_count": 1,
+    "monthly_in_place_total": 34761,
+    "monthly_market_total": 47627,
+    "t12_lines": {
+      "Gross Potential Rent": 431067,
+      "Vacancy Loss": -48036,
+      "Credit Loss": -5562,
+      "Other Income": 3167,
+      "Real Estate Taxes": 77653,
+      "Insurance": 7318,
+      "Utilities": 13752,
+      "Repairs and Maintenance": 9387,
+      "Payroll": 8275,
+      "Other": 2995,
+      "Management Fee": 13941
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 380636,
+    "t12_total_opex": 133321,
+    "t12_noi": 247315,
+    "asking_price": 4300000,
+    "closing_days": 30,
+    "stated_occupancy": "0.9",
+    "stated_avg_rent": 3579
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.xlsx",
+      "sheet": "RR 11-2026",
+      "rows": "A7:I17",
+      "total_in_place_cell": "H18",
+      "total_market_cell": "I18"
+    },
+    "t12": {
+      "file": "t12.xlsx",
+      "sheet": "Operating Statement",
+      "total_cells": {
+        "Gross Potential Rent": "N6",
+        "Vacancy Loss": "N7",
+        "Credit Loss": "N8",
+        "Other Income": "N9",
+        "Effective Gross Income": "N10",
+        "Real Estate Taxes": "N12",
+        "Insurance": "N13",
+        "Utilities": "N14",
+        "Repairs and Maintenance": "N15",
+        "Payroll": "N16",
+        "Other": "N17",
+        "Management Fee": "N18",
+        "Total Operating Expenses": "N19",
+        "Net Operating Income": "N20"
+      }
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $4,300,000",
+        "closing_days": "within 30 days",
+        "stated_occupancy": "Occupancy is 90% today.",
+        "stated_avg_rent": "$3,579 a month"
+      }
+    }
+  },
+  "planted_errors": [
+    {
+      "type": "duplicate_unit",
+      "where": "rent_roll",
+      "detail": "unit 4B listed twice"
+    }
+  ]
+}

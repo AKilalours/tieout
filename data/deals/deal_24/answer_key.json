@@ -1,0 +1,85 @@
+{
+  "deal_id": "deal_24",
+  "firm": "kestrel_vine",
+  "layout": "scanned_pdf",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "4066300030",
+    "address": "77-30 Main Street",
+    "borough": "QN",
+    "units": 45,
+    "year_built": 1949,
+    "res_area_sqft": 34329,
+    "floors": 3
+  },
+  "documented": {
+    "unit_count": 45,
+    "occupied_count": 42,
+    "vacant_count": 3,
+    "monthly_in_place_total": 87130,
+    "monthly_market_total": 123883,
+    "t12_lines": {
+      "Gross Potential Rent": 1136165,
+      "Vacancy Loss": -97185,
+      "Credit Loss": -19774,
+      "Other Income": 14212,
+      "Real Estate Taxes": 168565,
+      "Insurance": 40728,
+      "Utilities": 42754,
+      "Repairs and Maintenance": 47984,
+      "Payroll": 38699,
+      "Other": 9357,
+      "Management Fee": 34412
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 1033418,
+    "t12_total_opex": 382499,
+    "t12_noi": 650919,
+    "asking_price": 10600000,
+    "closing_days": 30,
+    "stated_occupancy": "0.93",
+    "stated_avg_rent": 2075
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.pdf",
+      "page_range": [
+        1,
+        2
+      ],
+      "image_only": true,
+      "total_on_last_page": true
+    },
+    "t12": {
+      "file": "t12.pdf",
+      "page_range": [
+        1,
+        1
+      ]
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $10,600,000",
+        "closing_days": "within 30 days",
+        "stated_occupancy": "Occupancy is 93% today.",
+        "stated_avg_rent": "$2,075 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

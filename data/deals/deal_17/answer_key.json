@@ -1,0 +1,84 @@
+{
+  "deal_id": "deal_17",
+  "firm": "hudson_ridge",
+  "layout": "text_pdf",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "1011170052",
+    "address": "46 West 65 Street",
+    "borough": "MN",
+    "units": 20,
+    "year_built": 1910,
+    "res_area_sqft": 11440,
+    "floors": 5
+  },
+  "documented": {
+    "unit_count": 20,
+    "occupied_count": 19,
+    "vacant_count": 1,
+    "monthly_in_place_total": 68908,
+    "monthly_market_total": 96048,
+    "t12_lines": {
+      "Gross Potential Rent": 875073,
+      "Vacancy Loss": -54770,
+      "Credit Loss": -12109,
+      "Other Income": 6095,
+      "Real Estate Taxes": 149937,
+      "Insurance": 19606,
+      "Utilities": 18509,
+      "Repairs and Maintenance": 14044,
+      "Payroll": 17838,
+      "Other": 5133,
+      "Management Fee": 24830
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 814289,
+    "t12_total_opex": 249897,
+    "t12_noi": 564392,
+    "asking_price": 9100000,
+    "closing_days": 45,
+    "stated_occupancy": "0.95",
+    "stated_avg_rent": 3627
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.pdf",
+      "page_range": [
+        1,
+        1
+      ],
+      "total_on_last_page": true
+    },
+    "t12": {
+      "file": "t12.pdf",
+      "page_range": [
+        1,
+        1
+      ]
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $9,100,000",
+        "closing_days": "within 45 days",
+        "stated_occupancy": "Occupancy is 95% today.",
+        "stated_avg_rent": "$3,627 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}
