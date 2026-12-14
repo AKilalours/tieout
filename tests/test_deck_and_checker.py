@@ -14,6 +14,15 @@ import pytest
 from tieout.deck.writer import FreeDigitsError, no_free_digits, slide_specs, validate
 
 
+def test_years_print_without_commas():
+    """R5 (Dec 14 2026): year built went through the count format and printed as 1,931."""
+    from tieout.deck.fmt import FORMATS
+
+    assert FORMATS["year"](1931) == "1931"
+    specs = slide_specs({"address": "1 A St", "borough": "BK"}, "Firm")
+    assert "{year_built|year}" in " ".join(specs["property"]["lines"])
+
+
 def test_placeholders_are_the_only_digits():
     assert no_free_digits("Value at {cap_500bp|pct2} cap")
     assert not no_free_digits("Value at 5.00% cap")

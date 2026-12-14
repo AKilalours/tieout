@@ -34,8 +34,11 @@ def _ref(sheet: str, cell: str) -> str:
     return f"'{sheet}'!{cell}"
 
 
-def build(facts: list[Fact], firm: str, address: str, path: Path) -> dict[str, str]:
+def build(facts: list[Fact], firm: str, address: str, path: Path, comps: list | None = None,
+          overrides: dict | None = None) -> dict[str, str]:
+    """overrides: broker-changed inputs (asking_price, ltv, rate, amort_years)."""
     f = {x.key: x for x in facts}
+    ov = overrides or {}
     tabs = FIRMS[firm]["workbook_tabs"]
     summary, rr_t, t12_t, pf_t, sens_t = tabs
     color = FIRMS[firm]["colors"]["primary"]
@@ -110,7 +113,7 @@ def build(facts: list[Fact], firm: str, address: str, path: Path) -> dict[str, s
     # Pro forma tab: pricing and debt, all formulas off the cells above.
     ws = wb[pf_t]
     header(ws, 1, ["Metric", "Value", "How"])
-    asking = int(f["asking_price"].value) if "asking_price" in f else 0
+    asking = int(ov.get("asking_price") or (f["asking_price"].value if "asking_price" in f else 0))
     spec = [
         ("asking_price", "Asking price", asking, "seller email"),
         ("units_pf", "Units", f"={cells['units']}", "rent roll"),
@@ -119,10 +122,11 @@ def build(facts: list[Fact], firm: str, address: str, path: Path) -> dict[str, s
         ("price_per_unit", "Price per unit", "=B2/B3", "price / units"),
         ("expense_ratio", "Expense ratio", f"={cells['opex']}/{cells['egi']}", "opex / EGI"),
         ("grm", "Gross rent multiplier", f"=B2/{cells['gpr']}", "price / GPR"),
-        ("ltv", "Loan to value (assumption)", float(ASSUMPTIONS["ltv"]), "input"),
+        ("ltv", "Loan to value (assumption)", float(ov.get("ltv", ASSUMPTIONS["ltv"])), "input"),
         ("loan", "Loan amount", "=B2*B9", "price x LTV"),
-        ("rate", "Interest rate (assumption)", float(ASSUMPTIONS["rate"]), "input"),
-        ("amort_years", "Amortization years (assumption)", ASSUMPTIONS["amort_years"], "input"),
+        ("rate", "Interest rate (assumption)", float(ov.get("rate", ASSUMPTIONS["rate"])), "input"),
+        ("amort_years", "Amortization years (assumption)",
+         int(ov.get("amort_years", ASSUMPTIONS["amort_years"])), "input"),
         ("annual_debt_service", "Annual debt service", "=-PMT(B11/12,B12*12,B10)*12",
          "12 monthly payments"),
         ("dscr", "Debt service coverage", "=B4/B13", "NOI / debt service"),
@@ -145,6 +149,33 @@ def build(facts: list[Fact], firm: str, address: str, path: Path) -> dict[str, s
         ws.cell(i, 3, f"=B{i}/{cells['units']}")
         cells[f"value_at_{int(cap * 10000)}bp"] = _ref(sens_t, f"B{i}")
         cells[f"cap_{int(cap * 10000)}bp"] = _ref(sens_t, f"A{i}")
+
+    # Comps tab: recorded sales from NYC Department of Finance, typed with their source.
+    if comps:
+        ws = wb.create_sheet("Comps")
+        header(ws, 1, ["Address", "Neighborhood", "Homes", "Sale date", "Sale price", "Price per home",
+                       "Source"])
+        for i, c in enumerate(comps, 2):
+            ws.cell(i, 1, c.address)
+            ws.cell(i, 2, c.neighborhood)
+            ws.cell(i, 3, c.units).font = INPUT
+            ws.cell(i, 4, c.sale_date)
+            ws.cell(i, 5, c.sale_price).font = INPUT
+            ws.cell(i, 6, f"=E{i}/C{i}")
+            ws.cell(i, 7, "NYC Dept. of Finance rolling sales")
+            cells[f"comp_{i - 1}_units"] = _ref("Comps", f"C{i}")
+            cells[f"comp_{i - 1}_price"] = _ref("Comps", f"E{i}")
+            cells[f"comp_{i - 1}_ppu"] = _ref("Comps", f"F{i}")
+        n = len(comps) + 1
+        ws.cell(n + 2, 1, "Median price per home").font = Font(bold=True)
+        ws.cell(n + 2, 6, f"=MEDIAN(F2:F{n})")
+        cells["comps_median_ppu"] = _ref("Comps", f"F{n + 2}")
+        ws.cell(n + 3, 1, "Subject value at comps median").font = Font(bold=True)
+        ws.cell(n + 3, 6, f"=F{n + 2}*{cells['units']}")
+        cells["comps_implied_value"] = _ref("Comps", f"F{n + 3}")
+        ws.cell(n + 4, 1, "Asking price vs comps median per home").font = Font(bold=True)
+        ws.cell(n + 4, 6, f"={cells['price_per_unit']}/F{n + 2}-1")
+        cells["ask_vs_comps"] = _ref("Comps", f"F{n + 4}")
 
     # Summary tab: the headline numbers, each a reference.
     ws = wb[summary]

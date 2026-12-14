@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.5"]
+dev = ["pytest>=8", "ruff>=0.5", "streamlit>=1.40"]
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -32,6 +32,10 @@ target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"streamlit_app.py" = ["E501"]
+"tieout/app/*" = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

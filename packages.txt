@@ -1,0 +1,4 @@
+libreoffice-calc
+libreoffice-impress
+tesseract-ocr
+fonts-dejavu-core
