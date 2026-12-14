@@ -1,0 +1,66 @@
+"""Regression tests for the deck writer and the checker.
+
+R2 (Dec 14 2026): table labels were not filled, so "{cap_500bp|pct2}" would reach the client's
+slide. The checker now blocks any template text left on a slide.
+
+R1 (Dec 14 2026): the pricing slide labels typed "5.00%" by hand; the checker rightly flagged
+them as untraced. The writer must now refuse typed numbers before a deck is written.
+"""
+
+import shutil
+
+import pytest
+
+from tieout.deck.writer import FreeDigitsError, no_free_digits, slide_specs, validate
+
+
+def test_placeholders_are_the_only_digits():
+    assert no_free_digits("Value at {cap_500bp|pct2} cap")
+    assert not no_free_digits("Value at 5.00% cap")
+
+
+def test_writer_refuses_typed_numbers():
+    specs = slide_specs({"address": "12 Test Street", "borough": "BK"}, "Hudson Ridge Advisors")
+    validate(specs, allowed_literals=["12 Test Street"])  # the real specs pass
+    specs["pricing"]["table"].append(("Value at 5.00% cap", "{value_at_500bp|usd}"))
+    with pytest.raises(FreeDigitsError):
+        validate(specs, allowed_literals=["12 Test Street"])
+
+
+needs_office = pytest.mark.skipif(not (shutil.which("soffice") or shutil.which("libreoffice")),
+                                  reason="LibreOffice recalculates the workbook")
+
+
+@needs_office
+def test_end_to_end_catches_every_planted_error(tmp_path):
+    from tests.test_data_build import FIXTURE
+    from tieout.data.build import build_all
+    from tieout.data.errors import ERROR_TYPES
+    from tieout.pipeline import run_deal
+
+    idx = build_all(FIXTURE, tmp_path / "deals", n_errors=len(ERROR_TYPES))
+    for d in idx:
+        r = run_deal(tmp_path / "deals" / d["deal_id"], tmp_path / "out" / d["deal_id"])
+        found = {i["rule"] for i in r["review"]["items"]}
+        assert not any(i["category"] == "tie_out" for i in r["review"]["items"]), d
+        for planted in d["planted_errors"]:
+            expected = {"stale_month": "t12_not_consecutive",
+                        "missing_units": "unit_count_mismatch"}.get(planted, planted)
+            assert expected in found, (d["deal_id"], planted, found)
+
+
+@needs_office
+def test_stale_deck_is_caught(tmp_path):
+    """Change the workbook after the deck is written: every changed number must be flagged."""
+    from tests.test_data_build import FIXTURE
+    from tieout.checker.tieout import check_deck
+    from tieout.data.build import build_all
+    from tieout.pipeline import run_deal
+
+    build_all(FIXTURE[:1], tmp_path / "deals", n_errors=0)
+    r = run_deal(tmp_path / "deals" / "deal_01", tmp_path / "out")
+    values = dict(r["values"])
+    values["asking_price"] = values["asking_price"] * 0.95
+    items = check_deck(tmp_path / "out" / "offering_memo.pptx", values, r["manifest"],
+                       exclude=["100 Test Street"])
+    assert any(i.rule == "stale_number" and i.evidence["metric"] == "asking_price" for i in items)
