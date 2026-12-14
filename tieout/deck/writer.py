@@ -167,8 +167,11 @@ def write(values: dict[str, float], cells: dict[str, str], prop: dict, firm: str
                 box(s, x, y, Inches(0.08), Inches(1.35), accent)
                 text(s, x + Inches(0.25), y + Inches(0.15), w - Inches(0.3), Inches(0.4),
                      fill(label, n, f"kpi label {i + 1}"), 12, ink)
-                text(s, x + Inches(0.25), y + Inches(0.5), w - Inches(0.3), Inches(0.8),
-                     fill(val, n, f"kpi {i + 1}"), 28, primary, True)
+                shown = fill(val, n, f"kpi {i + 1}")
+                # Long figures shrink to stay on one line inside the tile.
+                size = 28 if len(shown) <= 9 else 24 if len(shown) <= 11 else 20
+                text(s, x + Inches(0.25), y + Inches(0.5), w - Inches(0.3), Inches(0.8), shown, size,
+                     primary, True)
             y += Inches(1.7)
         if "lines" in spec:
             tf = s.shapes.add_textbox(Inches(0.6), y, Inches(12), Inches(3.5)).text_frame

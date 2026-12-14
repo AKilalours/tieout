@@ -90,7 +90,28 @@ def build(r: dict, deal_dir: Path, out_dir: Path) -> dict:
         "impacts": {k: {**x, "label": LABEL.get(k, k)} for k, x in impacts.items()},
         "comps": [{"address": c.address, "units": c.units, "ppu": fmt("price_per_unit", c.price_per_unit),
                    "date": c.sale_date, "why": c.why} for c in r["comps"]],
-        "emails": [{k: e[k] for k in ("buyer", "company", "subject", "status", "by")} for e in r["emails"]],
+        "emails": [{k: e[k] for k in ("buyer", "company", "subject", "body", "status", "by")}
+                   for e in r["emails"]],
+        "docs": _docs(r, deal_dir),
+        "narrative": r["run"]["narrative"],
+    }
+
+
+def _docs(r: dict, deal_dir: Path) -> dict:
+    """A glimpse of each document as it arrived, for the opening scene."""
+    facts = r["facts"]
+    units = [x for x in facts if x.key.startswith("unit_")][:4]
+    rr = units[0].citation if units else None
+    ask = next((x for x in facts if x.key == "asking_price"), None)
+    layout = r["report"]["rent_roll_method"].split(":")[-1].replace("_", " ")
+    return {
+        "rent_roll": {"file": rr.file if rr else "", "how": layout,
+                      "rows": [f"{x.key[5:-14].upper()}  ${int(x.value):,}" for x in units]},
+        "t12": {"file": next((x.citation.file for x in facts if x.key.startswith("t12_")
+                              and x.citation.kind != "computed"), ""),
+                "months": len(r["report"]["t12_months"])},
+        "email": {"quote": ask.citation.quote if ask else ""},
+        "facts": len(facts),
     }
 
 
@@ -148,8 +169,37 @@ def dump(data: dict) -> str:
 TEMPLATE = Path(__file__).parent / "web" / "view.html"
 
 
-def page(data: dict, view: str = "all") -> str:
-    """The interactive page with this run's data inlined. view: comma list of sections, or all."""
+def page(data, view: str = "all", glob: dict | None = None) -> str:
+    """The interactive page with run data inlined. view: comma list of scene ids, or all."""
     html = TEMPLATE.read_text()
-    blob = dump(data).replace("</", "<\\/")
-    return html.replace("/*DATA*/null", blob).replace('(/*VIEW*/"all")', json.dumps(view))
+    safe = lambda x: dump(x).replace("</", "<\\/")  # noqa: E731
+    return (html.replace("/*DATA*/null", safe(data)).replace("/*GLOBAL*/null", safe(glob))
+            .replace('(/*VIEW*/"all")', json.dumps(view)))
+
+
+def global_view(deals_dir: Path = Path("data/deals"), out_dir: Path = Path("out")) -> dict:
+    """Portfolio-wide proof: every deal's status, each planted error and whether it was caught."""
+    from evals.run import CONSEQUENCES, EXPECTED_RULE  # noqa: F401
+
+    res = Path("evals/results")
+    evals = json.loads((res / "latest.json").read_text()) if (res / "latest.json").exists() else None
+    deals = []
+    index = deals_dir / "index.json"
+    for d in json.loads(index.read_text()) if index.exists() else []:
+        sheet = out_dir / d["deal_id"] / "review_sheet.json"
+        if not sheet.exists():
+            continue
+        rv = json.loads(sheet.read_text())
+        rules = {i["rule"] for i in rv["items"]}
+        caught = all(EXPECTED_RULE.get(p, p) in rules for p in d["planted_errors"])
+        deals.append({"address": d["address"], "layout": d["layout"].replace("_", " "),
+                      "status": rv["status"], "planted": d["planted_errors"], "caught": caught})
+    models = []
+    for name, version in (("models_v1", "prompt v1"), ("models", "prompt v2")):
+        p = res / f"{name}.json"
+        if p.exists():
+            for r in json.loads(p.read_text())["rows"]:
+                if r.get("first_try_valid") is not None:
+                    models.append({"model": r["model_id"], "version": version, "valid": r["first_try_valid"]})
+    return {"evals": evals if evals and "deals" in evals else None, "deals": deals,
+            "models": models or None}

@@ -25,9 +25,6 @@ def test_every_step_renders(tmp_path, monkeypatch):
     monkeypatch.setenv("TIEOUT_LLM_MODE", "off")
     monkeypatch.chdir(Path(__file__).parent.parent)
     at = AppTest.from_file(str(Path("streamlit_app.py").resolve()), default_timeout=240).run()
-    assert not at.exception
-    for step in range(1, 7):
-        at.session_state["step"] = step
-        at.run()
-        assert not at.exception, (step, at.exception)
+    assert not at.exception, at.exception
     assert json.loads((tmp_path / "work" / "deal_01" / "review_sheet.json").read_text())["status"]
+    assert at.tabs and len(at.tabs) == 3

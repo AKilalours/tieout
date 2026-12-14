@@ -11,13 +11,15 @@ Every number on every slide traced back to the cell it came from.</b></p>
 
 <p align="center"><a href="https://akilalours.github.io/tieout/"><b>▶ Open the live demo</b></a> · seven real NYC buildings, click any number</p>
 
-<p align="center"><img src="docs/img/trace.png" width="92%" alt="Click a number on the slide; lines draw to its workbook cell and to the document rows it was read from"></p>
+<p align="center"><img src="docs/img/story_trace.png" width="92%" alt="Click a number on the slide; lines draw to its workbook cell and to the document rows it was read from"></p>
+
+<p align="center"><img src="docs/img/story_move.png" width="46%" alt="Sliders choose among real recalculated workbooks; changed slides light up"> <img src="docs/img/story_catch.png" width="46%" alt="Every deal's status, planted errors marked caught"></p>
 
 <p align="center">
 <img src="docs/img/slide_1.png" width="32%"> <img src="docs/img/slide_2.png" width="32%"> <img src="docs/img/slide_7.png" width="32%">
 </p>
 
-<p align="center"><img src="docs/img/today.png" width="46%"> <img src="docs/img/ripple.png" width="46%"></p>
+<p align="center"><img src="docs/img/story_in.png" width="46%"> <img src="docs/img/story_proof.png" width="46%"></p>
 
 ## What it does
 

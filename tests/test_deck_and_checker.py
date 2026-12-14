@@ -73,3 +73,21 @@ def test_stale_deck_is_caught(tmp_path):
     items = check_deck(tmp_path / "out" / "offering_memo.pptx", values, r["manifest"],
                        exclude=["100 Test Street"])
     assert any(i.rule == "stale_number" and i.evidence["metric"] == "asking_price" for i in items)
+
+
+def test_long_kpi_values_shrink_to_fit(tmp_path):
+    """R10 (Dec 14 2026): "$1,143,741" wrapped onto two lines inside the NOI tile on a real deal."""
+    from pptx import Presentation
+
+    from tieout.deck.writer import write
+
+    vals = {"units": 60.0, "occupancy": 0.95, "noi": 1143741.0, "cap_rate": 0.046, "vacant": 3.0,
+            "expense_ratio": 0.35, "dscr": 0.94, "year_built": 1940.0, "res_area_sqft": 50000.0,
+            "floors": 5.0, "in_place_monthly": 1.0, "market_monthly": 1.0, "occupied": 57.0, "egi": 1.0,
+            "opex": 1.0, "asking_price": 24800000.0, "price_per_unit": 413333.0, "grm": 13.1,
+            "value_at_500bp": 1.0, "value_at_550bp": 1.0, "cap_500bp": 0.05, "cap_550bp": 0.055}
+    write(vals, {}, {"address": "225 Park Place", "borough": "BK"}, "hudson_ridge", tmp_path / "d.pptx")
+    sizes = {p.text: p.font.size.pt for sl in Presentation(tmp_path / "d.pptx").slides
+             for sh in sl.shapes if sh.has_text_frame for p in sh.text_frame.paragraphs
+             if p.font.size and p.text in ("$1,143,741", "60", "$24,800,000")}
+    assert sizes["60"] == 28 and sizes["$1,143,741"] == 24 and sizes["$24,800,000"] == 24
