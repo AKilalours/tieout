@@ -15,8 +15,8 @@ import streamlit.components.v1 as components
 from evals.judge import RUBRICS, calibration
 from tieout import events
 from tieout.agents import orchestrator, outreach
-from tieout.app import helpers
-from tieout.app.style import CSS, flow_html, rail, timeline_html
+from tieout.app import helpers, view
+from tieout.app.style import CSS, rail
 from tieout.data.firms import FIRMS
 from tieout.deck.fmt import FORMATS
 from tieout.friction import detect, report
@@ -66,6 +66,14 @@ def fmt(metric: str, v) -> str:
                                 "ask_vs_comps") else "mult" if metric in ("dscr", "grm")
             else "count" if metric in ("units", "occupied", "vacant", "amort_years") else "usd")
     return FORMATS[kind](v)
+
+
+def page(r, sections: str, height: int):
+    key = (S.run_key, "view")
+    if S.get("view_key") != key:
+        S.view_data = view.build(r, Path(S.deal_dir), WORK / Path(S.deal_dir).name)
+        S.view_key = key
+    components.html(view.page(S.view_data, sections), height=height, scrolling=True)
 
 
 def run_current(deal_dir: Path, firm: str):
@@ -141,11 +149,7 @@ if S.step == 0:
 # ---------------------------------------------------------------- 2 Agents
 elif S.step == 1:
     r = run_current(Path(S.deal_dir), S.firm)
-    steps = [{**s, "by": "model" if r["run"]["narrative"].get(s["agent"].split(":")[-1]) else "rules"}
-             for s in r["run"]["steps"]]
-    components.html(timeline_html(steps), height=190)
-    components.html(flow_html(len(r["facts"]), len(r["cells"]), len(r["manifest"]),
-                              len(r["review"]["items"])), height=120)
+    page(r, "today,relay,flow", 1180)
     u = r["run"]["llm"]
     c = st.columns(4)
     c[0].metric("Total seconds", f"{sum(s['seconds'] for s in r['run']['steps']):.1f}")
@@ -159,11 +163,10 @@ elif S.step == 1:
 # ---------------------------------------------------------------- 3 Review
 elif S.step == 2:
     r = run_current(Path(S.deal_dir), S.firm)
-    status = r["review"]["status"]
-    cls = {"ready": "ready", "needs review": "review", "blocked": "blocked"}[status]
-    icon = {"ready": "✓", "needs review": "◐", "blocked": "✕"}[status]
-    st.markdown(f'<div class="status {cls}">{icon} {status.title()}</div>', unsafe_allow_html=True)
+    page(r, "review", 520)
     items = r["review"]["items"]
+    st.markdown('<div class="lbl">Was each flag useful? Your answer trains the checker.</div>',
+                unsafe_allow_html=True)
     tabs = st.tabs([f"Errors ({sum(i['category'] in ('tie_out', 'consistency') for i in items)})",
                     f"Look at ({sum(i['category'] == 'review' for i in items)})",
                     f"Market ({sum(i['category'] == 'market' for i in items)})", "Every fact"])
@@ -197,6 +200,8 @@ elif S.step == 2:
 elif S.step == 3:
     r = run_current(Path(S.deal_dir), S.firm)
     out = WORK / Path(S.deal_dir).name
+    page(r, "trace", 760)
+    st.markdown('<div class="lbl">The real slides</div>', unsafe_allow_html=True)
     imgs = st.cache_data(lambda h: helpers.slide_images(out / "offering_memo.pptx"))(
         helpers.file_hash(out / "offering_memo.pptx"))
     n = len(imgs) or len({m["slide"] for m in r["manifest"]})
@@ -227,6 +232,7 @@ elif S.step == 4:
     r = run_current(Path(S.deal_dir), S.firm)
     out = WORK / Path(S.deal_dir).name
     v = r["values"]
+    page(r, "ripple", 560)
     left, right = st.columns([1, 1.2])
     with left:
         ask = st.slider("Asking price", int(v["asking_price"] * 0.8), int(v["asking_price"] * 1.2),

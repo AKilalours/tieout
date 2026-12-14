@@ -1,0 +1,85 @@
+{
+  "deal_id": "deal_30",
+  "firm": "kestrel_vine",
+  "layout": "scanned_pdf",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "2028000077",
+    "address": "269 East 175 Street",
+    "borough": "BX",
+    "units": 10,
+    "year_built": 1899,
+    "res_area_sqft": 4281,
+    "floors": 3
+  },
+  "documented": {
+    "unit_count": 10,
+    "occupied_count": 9,
+    "vacant_count": 1,
+    "monthly_in_place_total": 17364,
+    "monthly_market_total": 24372,
+    "t12_lines": {
+      "Gross Potential Rent": 234535,
+      "Vacancy Loss": -28157,
+      "Credit Loss": -2160,
+      "Other Income": 3534,
+      "Real Estate Taxes": 35328,
+      "Insurance": 8209,
+      "Utilities": 11695,
+      "Repairs and Maintenance": 9554,
+      "Payroll": 7753,
+      "Other": 2290,
+      "Management Fee": 10026
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 207752,
+    "t12_total_opex": 84855,
+    "t12_noi": 122897,
+    "asking_price": 2250000,
+    "closing_days": 30,
+    "stated_occupancy": "0.9",
+    "stated_avg_rent": 1929
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.pdf",
+      "page_range": [
+        1,
+        1
+      ],
+      "image_only": true,
+      "total_on_last_page": true
+    },
+    "t12": {
+      "file": "t12.pdf",
+      "page_range": [
+        1,
+        1
+      ]
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $2,250,000",
+        "closing_days": "within 30 days",
+        "stated_occupancy": "Occupancy is 90% today.",
+        "stated_avg_rent": "$1,929 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

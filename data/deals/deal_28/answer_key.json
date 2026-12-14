@@ -1,0 +1,96 @@
+{
+  "deal_id": "deal_28",
+  "firm": "kestrel_vine",
+  "layout": "extra_tabs_offset",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "4089300098",
+    "address": "88-20 Woodhaven Boulevard",
+    "borough": "QN",
+    "units": 38,
+    "year_built": 1923,
+    "res_area_sqft": 27200,
+    "floors": 4
+  },
+  "documented": {
+    "unit_count": 38,
+    "occupied_count": 37,
+    "vacant_count": 1,
+    "monthly_in_place_total": 80033,
+    "monthly_market_total": 110773,
+    "t12_lines": {
+      "Gross Potential Rent": 983785,
+      "Vacancy Loss": -32109,
+      "Credit Loss": -13086,
+      "Other Income": 11257,
+      "Real Estate Taxes": 165283,
+      "Insurance": 33495,
+      "Utilities": 37752,
+      "Repairs and Maintenance": 35290,
+      "Payroll": 25928,
+      "Other": 12205,
+      "Management Fee": 32308
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 949847,
+    "t12_total_opex": 342261,
+    "t12_noi": 607586,
+    "asking_price": 10400000,
+    "closing_days": 30,
+    "stated_occupancy": "0.97",
+    "stated_avg_rent": 2163
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.xlsx",
+      "sheet": "RR 11-2026",
+      "rows": "A7:I44",
+      "total_in_place_cell": "H45",
+      "total_market_cell": "I45"
+    },
+    "t12": {
+      "file": "t12.xlsx",
+      "sheet": "Operating Statement",
+      "total_cells": {
+        "Gross Potential Rent": "N6",
+        "Vacancy Loss": "N7",
+        "Credit Loss": "N8",
+        "Other Income": "N9",
+        "Effective Gross Income": "N10",
+        "Real Estate Taxes": "N12",
+        "Insurance": "N13",
+        "Utilities": "N14",
+        "Repairs and Maintenance": "N15",
+        "Payroll": "N16",
+        "Other": "N17",
+        "Management Fee": "N18",
+        "Total Operating Expenses": "N19",
+        "Net Operating Income": "N20"
+      }
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $10,400,000",
+        "closing_days": "within 30 days",
+        "stated_occupancy": "Occupancy is 97% today.",
+        "stated_avg_rent": "$2,163 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

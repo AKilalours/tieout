@@ -1,0 +1,378 @@
+[
+  {
+    "deal_id": "deal_01",
+    "address": "632 Sterling Place",
+    "borough": "BK",
+    "units": 10,
+    "layout": "clean",
+    "firm": "hudson_ridge",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_02",
+    "address": "545 Ocean Parkway",
+    "borough": "BK",
+    "units": 89,
+    "layout": "renamed_columns",
+    "firm": "kestrel_vine",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_03",
+    "address": "2026 Pacific Street",
+    "borough": "BK",
+    "units": 23,
+    "layout": "merged_headers_subtotals",
+    "firm": "hudson_ridge",
+    "planted_errors": [
+      "email_occupancy_mismatch"
+    ]
+  },
+  {
+    "deal_id": "deal_04",
+    "address": "527 Linwood Street",
+    "borough": "BK",
+    "units": 12,
+    "layout": "extra_tabs_offset",
+    "firm": "kestrel_vine",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_05",
+    "address": "69 Hope Street",
+    "borough": "BK",
+    "units": 18,
+    "layout": "text_pdf",
+    "firm": "hudson_ridge",
+    "planted_errors": [
+      "email_rent_mismatch"
+    ]
+  },
+  {
+    "deal_id": "deal_06",
+    "address": "3031 Brighton 14 Street",
+    "borough": "BK",
+    "units": 47,
+    "layout": "scanned_pdf",
+    "firm": "kestrel_vine",
+    "planted_errors": [
+      "duplicate_unit"
+    ]
+  },
+  {
+    "deal_id": "deal_07",
+    "address": "225 Park Place",
+    "borough": "BK",
+    "units": 60,
+    "layout": "clean",
+    "firm": "hudson_ridge",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_08",
+    "address": "295 St Johns Place",
+    "borough": "BK",
+    "units": 54,
+    "layout": "renamed_columns",
+    "firm": "kestrel_vine",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_09",
+    "address": "151 Kent Avenue",
+    "borough": "BK",
+    "units": 50,
+    "layout": "merged_headers_subtotals",
+    "firm": "hudson_ridge",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_10",
+    "address": "305 Prospect Place",
+    "borough": "BK",
+    "units": 16,
+    "layout": "extra_tabs_offset",
+    "firm": "kestrel_vine",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_11",
+    "address": "6201 Bay Parkway",
+    "borough": "BK",
+    "units": 53,
+    "layout": "text_pdf",
+    "firm": "hudson_ridge",
+    "planted_errors": [
+      "missing_units"
+    ]
+  },
+  {
+    "deal_id": "deal_12",
+    "address": "148 Henry Street",
+    "borough": "BK",
+    "units": 12,
+    "layout": "scanned_pdf",
+    "firm": "kestrel_vine",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_13",
+    "address": "85 Bowery",
+    "borough": "MN",
+    "units": 16,
+    "layout": "clean",
+    "firm": "hudson_ridge",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_14",
+    "address": "116 West 139 Street",
+    "borough": "MN",
+    "units": 10,
+    "layout": "renamed_columns",
+    "firm": "kestrel_vine",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_15",
+    "address": "237 East 20 Street",
+    "borough": "MN",
+    "units": 72,
+    "layout": "merged_headers_subtotals",
+    "firm": "hudson_ridge",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_16",
+    "address": "33 West 75 Street",
+    "borough": "MN",
+    "units": 10,
+    "layout": "extra_tabs_offset",
+    "firm": "kestrel_vine",
+    "planted_errors": [
+      "duplicate_unit"
+    ]
+  },
+  {
+    "deal_id": "deal_17",
+    "address": "46 West 65 Street",
+    "borough": "MN",
+    "units": 20,
+    "layout": "text_pdf",
+    "firm": "hudson_ridge",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_18",
+    "address": "271 West 150 Street",
+    "borough": "MN",
+    "units": 11,
+    "layout": "scanned_pdf",
+    "firm": "kestrel_vine",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_19",
+    "address": "27 Audubon Avenue",
+    "borough": "MN",
+    "units": 22,
+    "layout": "clean",
+    "firm": "hudson_ridge",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_20",
+    "address": "306 East 90 Street",
+    "borough": "MN",
+    "units": 10,
+    "layout": "renamed_columns",
+    "firm": "kestrel_vine",
+    "planted_errors": [
+      "missing_units"
+    ]
+  },
+  {
+    "deal_id": "deal_21",
+    "address": "68-07 Fresh Pond Road",
+    "borough": "QN",
+    "units": 11,
+    "layout": "merged_headers_subtotals",
+    "firm": "hudson_ridge",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_22",
+    "address": "76-10 34 Avenue",
+    "borough": "QN",
+    "units": 108,
+    "layout": "extra_tabs_offset",
+    "firm": "kestrel_vine",
+    "planted_errors": [
+      "stale_month"
+    ]
+  },
+  {
+    "deal_id": "deal_23",
+    "address": "125-30 Sutphin Boulevard",
+    "borough": "QN",
+    "units": 148,
+    "layout": "text_pdf",
+    "firm": "hudson_ridge",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_24",
+    "address": "77-30 Main Street",
+    "borough": "QN",
+    "units": 45,
+    "layout": "scanned_pdf",
+    "firm": "kestrel_vine",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_25",
+    "address": "118-35 Metropolitan Avenue",
+    "borough": "QN",
+    "units": 28,
+    "layout": "clean",
+    "firm": "hudson_ridge",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_26",
+    "address": "41-34 Crescent Street",
+    "borough": "QN",
+    "units": 143,
+    "layout": "renamed_columns",
+    "firm": "kestrel_vine",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_27",
+    "address": "25-16 33 Street",
+    "borough": "QN",
+    "units": 11,
+    "layout": "merged_headers_subtotals",
+    "firm": "hudson_ridge",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_28",
+    "address": "88-20 Woodhaven Boulevard",
+    "borough": "QN",
+    "units": 38,
+    "layout": "extra_tabs_offset",
+    "firm": "kestrel_vine",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_29",
+    "address": "2505 Hoffman Street",
+    "borough": "BX",
+    "units": 25,
+    "layout": "text_pdf",
+    "firm": "hudson_ridge",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_30",
+    "address": "269 East 175 Street",
+    "borough": "BX",
+    "units": 10,
+    "layout": "scanned_pdf",
+    "firm": "kestrel_vine",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_31",
+    "address": "788 Fox Street",
+    "borough": "BX",
+    "units": 49,
+    "layout": "clean",
+    "firm": "hudson_ridge",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_32",
+    "address": "462 East 144 Street",
+    "borough": "BX",
+    "units": 60,
+    "layout": "renamed_columns",
+    "firm": "kestrel_vine",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_33",
+    "address": "2280 Andrews Avenue North",
+    "borough": "BX",
+    "units": 53,
+    "layout": "merged_headers_subtotals",
+    "firm": "hudson_ridge",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_34",
+    "address": "2840 Sedgwick Avenue",
+    "borough": "BX",
+    "units": 93,
+    "layout": "extra_tabs_offset",
+    "firm": "kestrel_vine",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_35",
+    "address": "2110 Honeywell Avenue",
+    "borough": "BX",
+    "units": 10,
+    "layout": "text_pdf",
+    "firm": "hudson_ridge",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_36",
+    "address": "823 Home Street",
+    "borough": "BX",
+    "units": 15,
+    "layout": "scanned_pdf",
+    "firm": "kestrel_vine",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_37",
+    "address": "45 Avon Place",
+    "borough": "SI",
+    "units": 18,
+    "layout": "clean",
+    "firm": "hudson_ridge",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_38",
+    "address": "1279 Richmond Avenue",
+    "borough": "SI",
+    "units": 10,
+    "layout": "renamed_columns",
+    "firm": "kestrel_vine",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_39",
+    "address": "385 Oak Avenue",
+    "borough": "SI",
+    "units": 16,
+    "layout": "merged_headers_subtotals",
+    "firm": "hudson_ridge",
+    "planted_errors": []
+  },
+  {
+    "deal_id": "deal_40",
+    "address": "1220 Richmond Road",
+    "borough": "SI",
+    "units": 20,
+    "layout": "extra_tabs_offset",
+    "firm": "kestrel_vine",
+    "planted_errors": [
+      "stale_month"
+    ]
+  }
+]

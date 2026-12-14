@@ -1,0 +1,90 @@
+{
+  "deal_id": "deal_11",
+  "firm": "hudson_ridge",
+  "layout": "text_pdf",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "3065510006",
+    "address": "6201 Bay Parkway",
+    "borough": "BK",
+    "units": 53,
+    "year_built": 1931,
+    "res_area_sqft": 47400,
+    "floors": 6
+  },
+  "documented": {
+    "unit_count": 51,
+    "occupied_count": 50,
+    "vacant_count": 1,
+    "monthly_in_place_total": 135088,
+    "monthly_market_total": 180633,
+    "t12_lines": {
+      "Gross Potential Rent": 1707129,
+      "Vacancy Loss": -43144,
+      "Credit Loss": -8632,
+      "Other Income": 16279,
+      "Real Estate Taxes": 319755,
+      "Insurance": 42284,
+      "Utilities": 62813,
+      "Repairs and Maintenance": 57522,
+      "Payroll": 36068,
+      "Other": 14207,
+      "Management Fee": 53322
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 1671632,
+    "t12_total_opex": 585971,
+    "t12_noi": 1085661,
+    "asking_price": 17950000,
+    "closing_days": 90,
+    "stated_occupancy": "0.98",
+    "stated_avg_rent": 2695
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.pdf",
+      "page_range": [
+        1,
+        2
+      ],
+      "total_on_last_page": true
+    },
+    "t12": {
+      "file": "t12.pdf",
+      "page_range": [
+        1,
+        1
+      ]
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $17,950,000",
+        "closing_days": "within 90 days",
+        "stated_occupancy": "Occupancy is 98% today.",
+        "stated_avg_rent": "$2,695 a month"
+      }
+    }
+  },
+  "planted_errors": [
+    {
+      "type": "missing_units",
+      "where": "rent_roll",
+      "detail": "units 1C, 4D missing; building record has 53 homes"
+    }
+  ]
+}

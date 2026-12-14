@@ -1,0 +1,96 @@
+{
+  "deal_id": "deal_13",
+  "firm": "hudson_ridge",
+  "layout": "clean",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "1003030011",
+    "address": "85 Bowery",
+    "borough": "MN",
+    "units": 16,
+    "year_built": 1910,
+    "res_area_sqft": 8949,
+    "floors": 5
+  },
+  "documented": {
+    "unit_count": 16,
+    "occupied_count": 15,
+    "vacant_count": 1,
+    "monthly_in_place_total": 51352,
+    "monthly_market_total": 71677,
+    "t12_lines": {
+      "Gross Potential Rent": 653294,
+      "Vacancy Loss": -40775,
+      "Credit Loss": -7927,
+      "Other Income": 5630,
+      "Real Estate Taxes": 132483,
+      "Insurance": 16426,
+      "Utilities": 14485,
+      "Repairs and Maintenance": 13026,
+      "Payroll": 12581,
+      "Other": 4883,
+      "Management Fee": 29423
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 610222,
+    "t12_total_opex": 223307,
+    "t12_noi": 386915,
+    "asking_price": 7000000,
+    "closing_days": 45,
+    "stated_occupancy": "0.94",
+    "stated_avg_rent": 3423
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.xlsx",
+      "sheet": "Rent Roll",
+      "rows": "A2:I17",
+      "total_in_place_cell": "H18",
+      "total_market_cell": "I18"
+    },
+    "t12": {
+      "file": "t12.xlsx",
+      "sheet": "T12",
+      "total_cells": {
+        "Gross Potential Rent": "N3",
+        "Vacancy Loss": "N4",
+        "Credit Loss": "N5",
+        "Other Income": "N6",
+        "Effective Gross Income": "N7",
+        "Real Estate Taxes": "N9",
+        "Insurance": "N10",
+        "Utilities": "N11",
+        "Repairs and Maintenance": "N12",
+        "Payroll": "N13",
+        "Other": "N14",
+        "Management Fee": "N15",
+        "Total Operating Expenses": "N16",
+        "Net Operating Income": "N17"
+      }
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $7,000,000",
+        "closing_days": "within 45 days",
+        "stated_occupancy": "Occupancy is 94% today.",
+        "stated_avg_rent": "$3,423 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

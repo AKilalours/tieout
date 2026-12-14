@@ -1,0 +1,96 @@
+{
+  "deal_id": "deal_34",
+  "firm": "kestrel_vine",
+  "layout": "extra_tabs_offset",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "2032500009",
+    "address": "2840 Sedgwick Avenue",
+    "borough": "BX",
+    "units": 93,
+    "year_built": 1937,
+    "res_area_sqft": 98238,
+    "floors": 6
+  },
+  "documented": {
+    "unit_count": 93,
+    "occupied_count": 90,
+    "vacant_count": 3,
+    "monthly_in_place_total": 148502,
+    "monthly_market_total": 197740,
+    "t12_lines": {
+      "Gross Potential Rent": 1839318,
+      "Vacancy Loss": -68081,
+      "Credit Loss": -32028,
+      "Other Income": 29089,
+      "Real Estate Taxes": 392025,
+      "Insurance": 96323,
+      "Utilities": 92514,
+      "Repairs and Maintenance": 67565,
+      "Payroll": 77674,
+      "Other": 36865,
+      "Management Fee": 61830
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 1768298,
+    "t12_total_opex": 824796,
+    "t12_noi": 943502,
+    "asking_price": 16900000,
+    "closing_days": 30,
+    "stated_occupancy": "0.97",
+    "stated_avg_rent": 1650
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.xlsx",
+      "sheet": "RR 11-2026",
+      "rows": "A7:I99",
+      "total_in_place_cell": "H100",
+      "total_market_cell": "I100"
+    },
+    "t12": {
+      "file": "t12.xlsx",
+      "sheet": "Operating Statement",
+      "total_cells": {
+        "Gross Potential Rent": "N6",
+        "Vacancy Loss": "N7",
+        "Credit Loss": "N8",
+        "Other Income": "N9",
+        "Effective Gross Income": "N10",
+        "Real Estate Taxes": "N12",
+        "Insurance": "N13",
+        "Utilities": "N14",
+        "Repairs and Maintenance": "N15",
+        "Payroll": "N16",
+        "Other": "N17",
+        "Management Fee": "N18",
+        "Total Operating Expenses": "N19",
+        "Net Operating Income": "N20"
+      }
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $16,900,000",
+        "closing_days": "within 30 days",
+        "stated_occupancy": "Occupancy is 97% today.",
+        "stated_avg_rent": "$1,650 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

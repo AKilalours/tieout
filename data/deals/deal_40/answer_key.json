@@ -1,0 +1,102 @@
+{
+  "deal_id": "deal_40",
+  "firm": "kestrel_vine",
+  "layout": "extra_tabs_offset",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "5031910001",
+    "address": "1220 Richmond Road",
+    "borough": "SI",
+    "units": 20,
+    "year_built": 1976,
+    "res_area_sqft": 17200,
+    "floors": 2
+  },
+  "documented": {
+    "unit_count": 20,
+    "occupied_count": 19,
+    "vacant_count": 1,
+    "monthly_in_place_total": 40923,
+    "monthly_market_total": 45549,
+    "t12_lines": {
+      "Gross Potential Rent": 511767,
+      "Vacancy Loss": -25119,
+      "Credit Loss": -6310,
+      "Other Income": 6463,
+      "Real Estate Taxes": 104851,
+      "Insurance": 18610,
+      "Utilities": 25196,
+      "Repairs and Maintenance": 14600,
+      "Payroll": 16554,
+      "Other": 6733,
+      "Management Fee": 19860
+    },
+    "t12_months": [
+      "2025-11-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 486801,
+    "t12_total_opex": 206404,
+    "t12_noi": 280397,
+    "asking_price": 5950000,
+    "closing_days": 30,
+    "stated_occupancy": "0.95",
+    "stated_avg_rent": 2154
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.xlsx",
+      "sheet": "RR 11-2026",
+      "rows": "A7:I26",
+      "total_in_place_cell": "H27",
+      "total_market_cell": "I27"
+    },
+    "t12": {
+      "file": "t12.xlsx",
+      "sheet": "Operating Statement",
+      "total_cells": {
+        "Gross Potential Rent": "N6",
+        "Vacancy Loss": "N7",
+        "Credit Loss": "N8",
+        "Other Income": "N9",
+        "Effective Gross Income": "N10",
+        "Real Estate Taxes": "N12",
+        "Insurance": "N13",
+        "Utilities": "N14",
+        "Repairs and Maintenance": "N15",
+        "Payroll": "N16",
+        "Other": "N17",
+        "Management Fee": "N18",
+        "Total Operating Expenses": "N19",
+        "Net Operating Income": "N20"
+      }
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $5,950,000",
+        "closing_days": "within 30 days",
+        "stated_occupancy": "Occupancy is 95% today.",
+        "stated_avg_rent": "$2,154 a month"
+      }
+    }
+  },
+  "planted_errors": [
+    {
+      "type": "stale_month",
+      "where": "t12",
+      "detail": "column Dec 2025 is labelled Nov 2025; the statement does not cover 12 consecutive months"
+    }
+  ]
+}

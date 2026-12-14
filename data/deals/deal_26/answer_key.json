@@ -1,0 +1,96 @@
+{
+  "deal_id": "deal_26",
+  "firm": "kestrel_vine",
+  "layout": "renamed_columns",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "4004140041",
+    "address": "41-34 Crescent Street",
+    "borough": "QN",
+    "units": 143,
+    "year_built": 2007,
+    "res_area_sqft": 121500,
+    "floors": 15
+  },
+  "documented": {
+    "unit_count": 143,
+    "occupied_count": 133,
+    "vacant_count": 10,
+    "monthly_in_place_total": 345400,
+    "monthly_market_total": 396327,
+    "t12_lines": {
+      "Gross Potential Rent": 4458650,
+      "Vacancy Loss": -370722,
+      "Credit Loss": -78344,
+      "Other Income": 44340,
+      "Real Estate Taxes": 875040,
+      "Insurance": 130976,
+      "Utilities": 161027,
+      "Repairs and Maintenance": 120240,
+      "Payroll": 97718,
+      "Other": 30113,
+      "Management Fee": 124963
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 4053924,
+    "t12_total_opex": 1540077,
+    "t12_noi": 2513847,
+    "asking_price": 41750000,
+    "closing_days": 30,
+    "stated_occupancy": "0.93",
+    "stated_avg_rent": 2597
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.xlsx",
+      "sheet": "Rent Roll",
+      "rows": "A2:I144",
+      "total_in_place_cell": "H145",
+      "total_market_cell": "I145"
+    },
+    "t12": {
+      "file": "t12.xlsx",
+      "sheet": "T12",
+      "total_cells": {
+        "Gross Potential Rent": "N3",
+        "Vacancy Loss": "N4",
+        "Credit Loss": "N5",
+        "Other Income": "N6",
+        "Effective Gross Income": "N7",
+        "Real Estate Taxes": "N9",
+        "Insurance": "N10",
+        "Utilities": "N11",
+        "Repairs and Maintenance": "N12",
+        "Payroll": "N13",
+        "Other": "N14",
+        "Management Fee": "N15",
+        "Total Operating Expenses": "N16",
+        "Net Operating Income": "N17"
+      }
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $41,750,000",
+        "closing_days": "within 30 days",
+        "stated_occupancy": "Occupancy is 93% today.",
+        "stated_avg_rent": "$2,597 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

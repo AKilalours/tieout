@@ -1,0 +1,96 @@
+{
+  "deal_id": "deal_08",
+  "firm": "kestrel_vine",
+  "layout": "renamed_columns",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "3011710007",
+    "address": "295 St Johns Place",
+    "borough": "BK",
+    "units": 54,
+    "year_built": 1923,
+    "res_area_sqft": 86040,
+    "floors": 6
+  },
+  "documented": {
+    "unit_count": 54,
+    "occupied_count": 53,
+    "vacant_count": 1,
+    "monthly_in_place_total": 145847,
+    "monthly_market_total": 195507,
+    "t12_lines": {
+      "Gross Potential Rent": 1777183,
+      "Vacancy Loss": -43284,
+      "Credit Loss": -11259,
+      "Other Income": 17823,
+      "Real Estate Taxes": 301556,
+      "Insurance": 54980,
+      "Utilities": 56621,
+      "Repairs and Maintenance": 41783,
+      "Payroll": 30930,
+      "Other": 16198,
+      "Management Fee": 56179
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 1740463,
+    "t12_total_opex": 558247,
+    "t12_noi": 1182216,
+    "asking_price": 20800000,
+    "closing_days": 45,
+    "stated_occupancy": "0.98",
+    "stated_avg_rent": 2752
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.xlsx",
+      "sheet": "Rent Roll",
+      "rows": "A2:I55",
+      "total_in_place_cell": "H56",
+      "total_market_cell": "I56"
+    },
+    "t12": {
+      "file": "t12.xlsx",
+      "sheet": "T12",
+      "total_cells": {
+        "Gross Potential Rent": "N3",
+        "Vacancy Loss": "N4",
+        "Credit Loss": "N5",
+        "Other Income": "N6",
+        "Effective Gross Income": "N7",
+        "Real Estate Taxes": "N9",
+        "Insurance": "N10",
+        "Utilities": "N11",
+        "Repairs and Maintenance": "N12",
+        "Payroll": "N13",
+        "Other": "N14",
+        "Management Fee": "N15",
+        "Total Operating Expenses": "N16",
+        "Net Operating Income": "N17"
+      }
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $20,800,000",
+        "closing_days": "within 45 days",
+        "stated_occupancy": "Occupancy is 98% today.",
+        "stated_avg_rent": "$2,752 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

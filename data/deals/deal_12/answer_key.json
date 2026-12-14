@@ -1,0 +1,85 @@
+{
+  "deal_id": "deal_12",
+  "firm": "kestrel_vine",
+  "layout": "scanned_pdf",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "3002360133",
+    "address": "148 Henry Street",
+    "borough": "BK",
+    "units": 12,
+    "year_built": 1840,
+    "res_area_sqft": 5600,
+    "floors": 3
+  },
+  "documented": {
+    "unit_count": 12,
+    "occupied_count": 11,
+    "vacant_count": 1,
+    "monthly_in_place_total": 33277,
+    "monthly_market_total": 47288,
+    "t12_lines": {
+      "Gross Potential Rent": 441980,
+      "Vacancy Loss": -45058,
+      "Credit Loss": -6736,
+      "Other Income": 4003,
+      "Real Estate Taxes": 66794,
+      "Insurance": 10869,
+      "Utilities": 17020,
+      "Repairs and Maintenance": 12776,
+      "Payroll": 11110,
+      "Other": 4027,
+      "Management Fee": 12478
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 394189,
+    "t12_total_opex": 135074,
+    "t12_noi": 259115,
+    "asking_price": 5250000,
+    "closing_days": 30,
+    "stated_occupancy": "0.92",
+    "stated_avg_rent": 3025
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.pdf",
+      "page_range": [
+        1,
+        1
+      ],
+      "image_only": true,
+      "total_on_last_page": true
+    },
+    "t12": {
+      "file": "t12.pdf",
+      "page_range": [
+        1,
+        1
+      ]
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $5,250,000",
+        "closing_days": "within 30 days",
+        "stated_occupancy": "Occupancy is 92% today.",
+        "stated_avg_rent": "$3,025 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

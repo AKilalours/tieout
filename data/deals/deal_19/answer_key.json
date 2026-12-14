@@ -1,0 +1,96 @@
+{
+  "deal_id": "deal_19",
+  "firm": "hudson_ridge",
+  "layout": "clean",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "1021230052",
+    "address": "27 Audubon Avenue",
+    "borough": "MN",
+    "units": 22,
+    "year_built": 1906,
+    "res_area_sqft": 12800,
+    "floors": 5
+  },
+  "documented": {
+    "unit_count": 22,
+    "occupied_count": 21,
+    "vacant_count": 1,
+    "monthly_in_place_total": 71964,
+    "monthly_market_total": 98183,
+    "t12_lines": {
+      "Gross Potential Rent": 902114,
+      "Vacancy Loss": -44815,
+      "Credit Loss": -12692,
+      "Other Income": 6906,
+      "Real Estate Taxes": 174150,
+      "Insurance": 23058,
+      "Utilities": 28889,
+      "Repairs and Maintenance": 24954,
+      "Payroll": 19991,
+      "Other": 7257,
+      "Management Fee": 42079
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 851513,
+    "t12_total_opex": 320378,
+    "t12_noi": 531135,
+    "asking_price": 10100000,
+    "closing_days": 30,
+    "stated_occupancy": "0.95",
+    "stated_avg_rent": 3427
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.xlsx",
+      "sheet": "Rent Roll",
+      "rows": "A2:I23",
+      "total_in_place_cell": "H24",
+      "total_market_cell": "I24"
+    },
+    "t12": {
+      "file": "t12.xlsx",
+      "sheet": "T12",
+      "total_cells": {
+        "Gross Potential Rent": "N3",
+        "Vacancy Loss": "N4",
+        "Credit Loss": "N5",
+        "Other Income": "N6",
+        "Effective Gross Income": "N7",
+        "Real Estate Taxes": "N9",
+        "Insurance": "N10",
+        "Utilities": "N11",
+        "Repairs and Maintenance": "N12",
+        "Payroll": "N13",
+        "Other": "N14",
+        "Management Fee": "N15",
+        "Total Operating Expenses": "N16",
+        "Net Operating Income": "N17"
+      }
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $10,100,000",
+        "closing_days": "within 30 days",
+        "stated_occupancy": "Occupancy is 95% today.",
+        "stated_avg_rent": "$3,427 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

@@ -99,6 +99,7 @@ def run_deal(deal_dir: Path, out: Path, firm: str | None = None, llm: LLM | None
     run = {"deal": deal_dir.name, "firm": firm, "steps": steps.items, "llm": llm.usage(),
            "status": sheet["status"], "narrative": narr}
     (out / "run.json").write_text(json.dumps(run, indent=2, default=str))
+    (out / "values.json").write_text(json.dumps(values, indent=2, default=str))
     return {"facts": facts, "report": report, "cells": cells, "values": values, "comps": comps,
             "manifest": manifest, "review": sheet, "emails": emails, "run": run, "prop": prop}
 

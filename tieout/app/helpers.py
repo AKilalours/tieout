@@ -45,6 +45,10 @@ def evidence(deal_dir: Path, citation: dict) -> str:
             ws = openpyxl.load_workbook(deal_dir / citation["file"], data_only=False)[citation["sheet"]]
             row = ws[citation["cell"]].row
             vals = [ws.cell(row, c).value for c in range(1, min(ws.max_column, 14) + 1)]
+            nums = [v for v in vals if isinstance(v, (int, float))]
+            if len(nums) >= 10:  # a monthly statement row: name it, don't dump it
+                return (f"{citation['file']} · {citation['sheet']}!{citation['cell']} · "
+                        f"{vals[0]} · {len(nums)} monthly figures")
             return f"{citation['file']} · {citation['sheet']} row {row}: " + " | ".join(
                 str(v) for v in vals if v is not None)
         if kind == "pdf":

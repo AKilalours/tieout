@@ -141,35 +141,79 @@ def parse_scan_line(line: str) -> tuple[UnitRow | None, bool]:
                    {}), repaired or mk is None
 
 
+OCR_PASSES = [(300, 6), (400, 6), (400, 4)]
+
+
 def _read_pdf_scan(path: Path) -> RentRollRead:
+    """Read each page three ways and combine unit by unit.
+
+    Different resolutions and layout modes drop different lines. A unit seen in any pass is
+    kept; when passes disagree on a value, the majority wins and the row is marked low
+    confidence. The document's own TOTAL row is the final check.
+    """
+    from collections import Counter
+
     import pytesseract
 
-    units, notes, unreadable = [], [], []
+    reads: dict[str, list[tuple[UnitRow, bool, int, str]]] = {}
+    order: list[str] = []
+    per_pass: list[Counter] = []
     doc_total = None
+    unreadable: set[str] = set()
     with pdfplumber.open(path) as pdf:
         for pno, page in enumerate(pdf.pages, 1):
-            img = page.to_image(resolution=300).original
-            for line in pytesseract.image_to_string(img, config="--psm 6").splitlines():
-                line = line.strip()
-                t = TOTAL_LINE.match(line)
-                if t:
-                    doc_total = (_repair_int(t[1]), _repair_int(t[2]))
-                    continue
-                row, repaired = parse_scan_line(line)
-                if row:
-                    row.where = {"kind": "pdf", "file": path.name, "page": pno,
-                                 "ocr_line": line[:120], "repaired": repaired}
-                    units.append(row)
-                elif re.match(r"^\w{1,4}\s+\S+\s+\S+\s+\d", line) and "Unit" not in line:
-                    unreadable.append(line[:80])
+            for k, (dpi, psm) in enumerate(OCR_PASSES):
+                if len(per_pass) <= k:
+                    per_pass.append(Counter())
+                img = page.to_image(resolution=dpi).original.convert("L")
+                for line in pytesseract.image_to_string(img, config=f"--psm {psm}").splitlines():
+                    line = line.strip()
+                    t = TOTAL_LINE.match(line)
+                    if t:
+                        doc_total = doc_total or (_repair_int(t[1]), _repair_int(t[2]))
+                        continue
+                    row, repaired = parse_scan_line(line)
+                    if row:
+                        if row.unit not in reads:
+                            order.append(row.unit)
+                        reads.setdefault(row.unit, []).append((row, repaired, pno, line[:120]))
+                        per_pass[k][row.unit] += 1
+                    elif re.match(r"^\w{1,4}\s+\S+\s+\S+\s+\d", line) and "Unit" not in line:
+                        unreadable.add(line.split()[0])
+    # A label seen in one pass only, with exactly the values of a better-attested unit, is a
+    # misread label, not a real home.
+    seen = {u: sum(c[u] > 0 for c in per_pass) for u in order}
+    vals = {u: Counter((r.in_place_rent, r.market_rent) for r, *_ in reads[u]).most_common(1)[0][0]
+            for u in order}
+    phantom = {u for u in order if seen[u] == 1 and any(
+        v != u and seen[v] >= 2 and vals[v] == vals[u] for v in order)}
+    units = []
+    for u in [x for x in order if x not in phantom]:
+        rs = reads[u]
+        vote = Counter((r.in_place_rent, r.market_rent, r.occupied) for r, _, _, _ in rs)
+        (ip, mk, occ), n = vote.most_common(1)[0]
+        best = next(x for x in rs if (x[0].in_place_rent, x[0].market_rent, x[0].occupied) == (ip, mk, occ))
+        row = best[0]
+        if mk is None:
+            mk = next((x[0].market_rent for x in rs if x[0].market_rent is not None), None)
+            row.market_rent = mk
+        unsure = len(vote) > 1 or best[1] or mk is None
+        row.where = {"kind": "pdf", "file": path.name, "page": best[2], "ocr_line": best[3],
+                     "repaired": unsure, "passes": f"{n}/{len(rs)} reads agree"}
+        units.append(row)
+        # A label printed twice in the document shows up twice within one pass.
+        for _ in range(max(c[u] for c in per_pass) - 1):
+            units.append(UnitRow(row.unit, row.beds, row.occupied, row.in_place_rent, row.market_rent,
+                                 dict(row.where)))
+    notes = [f"ignored misread label {u}" for u in sorted(phantom)]
     partial = [u.unit for u in units if u.market_rent is None]
     if partial:
         notes.append(f"market rent unreadable for {', '.join(partial)}; sent to review")
-    if unreadable:
-        notes.append(f"{len(unreadable)} unit lines unreadable; sent to review")
-        notes += unreadable[:5]
+    missing = sorted(unreadable - set(reads))
+    if missing:
+        notes.append(f"{len(missing)} unit lines unreadable; sent to review")
     if doc_total:
         got = sum(int(u.in_place_rent) for u in units)
         notes.append(f"parsed in-place total {got:,} vs document TOTAL {doc_total[0]:,}"
                      + ("" if got == doc_total[0] else " (MISMATCH)"))
-    return RentRollRead(path.name, units, "rules:ocr_with_repair", notes)
+    return RentRollRead(path.name, units, "rules:ocr_three_pass_vote", notes)

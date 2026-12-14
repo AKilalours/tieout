@@ -1,0 +1,96 @@
+{
+  "deal_id": "deal_02",
+  "firm": "kestrel_vine",
+  "layout": "renamed_columns",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "3054000083",
+    "address": "545 Ocean Parkway",
+    "borough": "BK",
+    "units": 89,
+    "year_built": 1963,
+    "res_area_sqft": 86000,
+    "floors": 6
+  },
+  "documented": {
+    "unit_count": 89,
+    "occupied_count": 85,
+    "vacant_count": 4,
+    "monthly_in_place_total": 224814,
+    "monthly_market_total": 306995,
+    "t12_lines": {
+      "Gross Potential Rent": 2864665,
+      "Vacancy Loss": -175304,
+      "Credit Loss": -20982,
+      "Other Income": 28446,
+      "Real Estate Taxes": 551795,
+      "Insurance": 86335,
+      "Utilities": 108066,
+      "Repairs and Maintenance": 83698,
+      "Payroll": 79390,
+      "Other": 22281,
+      "Management Fee": 128716
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 2696825,
+    "t12_total_opex": 1060281,
+    "t12_noi": 1636544,
+    "asking_price": 34950000,
+    "closing_days": 90,
+    "stated_occupancy": "0.96",
+    "stated_avg_rent": 2645
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.xlsx",
+      "sheet": "Rent Roll",
+      "rows": "A2:I90",
+      "total_in_place_cell": "H91",
+      "total_market_cell": "I91"
+    },
+    "t12": {
+      "file": "t12.xlsx",
+      "sheet": "T12",
+      "total_cells": {
+        "Gross Potential Rent": "N3",
+        "Vacancy Loss": "N4",
+        "Credit Loss": "N5",
+        "Other Income": "N6",
+        "Effective Gross Income": "N7",
+        "Real Estate Taxes": "N9",
+        "Insurance": "N10",
+        "Utilities": "N11",
+        "Repairs and Maintenance": "N12",
+        "Payroll": "N13",
+        "Other": "N14",
+        "Management Fee": "N15",
+        "Total Operating Expenses": "N16",
+        "Net Operating Income": "N17"
+      }
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $34,950,000",
+        "closing_days": "within 90 days",
+        "stated_occupancy": "Occupancy is 96% today.",
+        "stated_avg_rent": "$2,645 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

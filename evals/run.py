@@ -39,8 +39,10 @@ def main(deals_dir: Path = Path("data/deals"), out_dir: Path = Path("out")) -> d
     per_layout = defaultdict(lambda: {"fields": 0, "correct": 0, "deals": 0})
     math_checks = math_ok = 0
     tie_out_clean = 0
-    tp = fn = fa = 0
+    tp = fn = fa = follow_on = 0
     misses, alarms, timings = [], [], []
+    deals_unreadable = 0
+    silent = []
     for d in index:
         key = json.loads((deals_dir / d["deal_id"] / "answer_key.json").read_text())
         t0 = time.time()
@@ -49,11 +51,13 @@ def main(deals_dir: Path = Path("data/deals"), out_dir: Path = Path("out")) -> d
         f = {x.key: x.value for x in r["facts"]}
         lay = per_layout[d["layout"]]
         lay["deals"] += 1
+        wrong_here = False
         for k in FIELDS:
             lay["fields"] += 1
             if _eq(f.get(k), key["documented"][k]):
                 lay["correct"] += 1
             else:
+                wrong_here = True
                 misses.append({"deal": d["deal_id"], "layout": d["layout"], "field": k,
                                "got": str(f.get(k)), "want": key["documented"][k]})
         # Math: the spreadsheet engine's answers against the tested Python formulas.
@@ -68,6 +72,9 @@ def main(deals_dir: Path = Path("data/deals"), out_dir: Path = Path("out")) -> d
             math_checks += 1
             math_ok += abs(Decimal(str(v[k])) - want) <= max(Decimal("0.005"), abs(want) * Decimal("1e-9"))
         items = r["review"]["items"]
+        # The number that matters most: a value read wrong with nothing on the review sheet.
+        if wrong_here and not any(i["severity"] in ("warn", "block") for i in items):
+            silent.append(d["deal_id"])
         tie_out_clean += not any(i["category"] == "tie_out" for i in items)
         found = {i["rule"] for i in items if i["category"] == "consistency"}
         planted = [e["type"] for e in key["planted_errors"]]
@@ -80,7 +87,15 @@ def main(deals_dir: Path = Path("data/deals"), out_dir: Path = Path("out")) -> d
             else:
                 fn += 1
                 misses.append({"deal": d["deal_id"], "planted": p, "not_found": rule})
+        # A disagreement on a deal where intake already reported an unreadable line is the
+        # correct consequence of that line, and the review sheet says so. Counted apart.
+        unreadable = any(i["rule"] == "intake_unreadable" for i in items)
+        deals_unreadable += unreadable
         for extra in found - allowed:
+            if unreadable and extra in ("unit_count_mismatch", "email_occupancy_mismatch",
+                                        "email_rent_mismatch"):
+                follow_on += 1
+                continue
             fa += 1
             alarms.append({"deal": d["deal_id"], "rule": extra})
     n = len(index)
@@ -92,6 +107,8 @@ def main(deals_dir: Path = Path("data/deals"), out_dir: Path = Path("out")) -> d
         "math_checks": math_checks, "math_correct": math_ok,
         "decks_tie_out_clean": tie_out_clean,
         "planted_errors": tp + fn, "planted_caught": tp, "false_alarms": fa,
+        "deals_flagged_unreadable": deals_unreadable, "follow_on_flags": follow_on,
+        "silent_wrong_numbers": len(silent), "silent_detail": silent,
         "seconds_per_deal_median": round(sorted(timings)[n // 2], 2),
         "misses": misses, "false_alarm_detail": alarms,
     }
@@ -102,6 +119,9 @@ def main(deals_dir: Path = Path("data/deals"), out_dir: Path = Path("out")) -> d
              f"- Workbook math matches the tested formulas: **{math_ok}/{math_checks}**",
              f"- Decks with every number traced: **{tie_out_clean}/{n}**",
              f"- Planted errors caught: **{tp}/{tp + fn}**, false alarms: **{fa}**",
+             f"- Deals where intake reported an unreadable line: **{deals_unreadable}** "
+             f"(+{follow_on} disagreements that follow from it)",
+             f"- Deals with a wrong value and nothing flagged: **{len(silent)}**",
              f"- Median seconds per deal: **{res['seconds_per_deal_median']}**", "",
              "| Layout | Field accuracy |", "|---|---|"]
     lines += [f"| {k} | {x:.1%} |" for k, x in sorted(res["extraction_accuracy"].items())]

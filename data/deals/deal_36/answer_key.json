@@ -1,0 +1,85 @@
+{
+  "deal_id": "deal_36",
+  "firm": "kestrel_vine",
+  "layout": "scanned_pdf",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "2026810034",
+    "address": "823 Home Street",
+    "borough": "BX",
+    "units": 15,
+    "year_built": 1910,
+    "res_area_sqft": 16800,
+    "floors": 5
+  },
+  "documented": {
+    "unit_count": 15,
+    "occupied_count": 14,
+    "vacant_count": 1,
+    "monthly_in_place_total": 21915,
+    "monthly_market_total": 30977,
+    "t12_lines": {
+      "Gross Potential Rent": 284610,
+      "Vacancy Loss": -21237,
+      "Credit Loss": -2471,
+      "Other Income": 4369,
+      "Real Estate Taxes": 46900,
+      "Insurance": 15407,
+      "Utilities": 17147,
+      "Repairs and Maintenance": 16626,
+      "Payroll": 10627,
+      "Other": 4560,
+      "Management Fee": 9061
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 265271,
+    "t12_total_opex": 120328,
+    "t12_noi": 144943,
+    "asking_price": 2300000,
+    "closing_days": 45,
+    "stated_occupancy": "0.93",
+    "stated_avg_rent": 1565
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.pdf",
+      "page_range": [
+        1,
+        1
+      ],
+      "image_only": true,
+      "total_on_last_page": true
+    },
+    "t12": {
+      "file": "t12.pdf",
+      "page_range": [
+        1,
+        1
+      ]
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $2,300,000",
+        "closing_days": "within 45 days",
+        "stated_occupancy": "Occupancy is 93% today.",
+        "stated_avg_rent": "$1,565 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

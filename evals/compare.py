@@ -33,11 +33,21 @@ def config(spec: dict) -> ModelConfig | None:
                        float(get("usd_per_m_output") or 0))
 
 
+def _load(deal_dir: Path) -> dict:
+    """Use a finished run's values when present, so this runs without a spreadsheet engine."""
+    out = Path("out") / deal_dir.name
+    if (out / "values.json").exists() and (out / "run.json").exists():
+        return {"values": json.loads((out / "values.json").read_text()),
+                "prop": json.loads((deal_dir / "property.json").read_text()),
+                "run": json.loads((out / "run.json").read_text())}
+    return run_deal(deal_dir, out, with_emails=False)
+
+
 def main(n_deals: int, mode: str) -> dict:
     spec = json.loads(Path("evals/models.json").read_text())
     jcfg = config(spec["judge"])
     deals = sorted(p for p in Path("data/deals").iterdir() if p.is_dir())[:n_deals]
-    base = {d.name: run_deal(d, Path("out") / d.name, with_emails=False) for d in deals}
+    base = {d.name: _load(d) for d in deals}
     rows = []
     for cand in spec["candidates"]:
         cfg = config(cand)

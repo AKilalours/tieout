@@ -1,0 +1,96 @@
+{
+  "deal_id": "deal_04",
+  "firm": "kestrel_vine",
+  "layout": "extra_tabs_offset",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "3040350013",
+    "address": "527 Linwood Street",
+    "borough": "BK",
+    "units": 12,
+    "year_built": 2013,
+    "res_area_sqft": 13764,
+    "floors": 3
+  },
+  "documented": {
+    "unit_count": 12,
+    "occupied_count": 12,
+    "vacant_count": 0,
+    "monthly_in_place_total": 38530,
+    "monthly_market_total": 40834,
+    "t12_lines": {
+      "Gross Potential Rent": 458269,
+      "Vacancy Loss": 0,
+      "Credit Loss": -4469,
+      "Other Income": 3700,
+      "Real Estate Taxes": 93889,
+      "Insurance": 12117,
+      "Utilities": 16378,
+      "Repairs and Maintenance": 13022,
+      "Payroll": 8277,
+      "Other": 4048,
+      "Management Fee": 20437
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 457500,
+    "t12_total_opex": 168168,
+    "t12_noi": 289332,
+    "asking_price": 4450000,
+    "closing_days": 45,
+    "stated_occupancy": "1",
+    "stated_avg_rent": 3211
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.xlsx",
+      "sheet": "RR 11-2026",
+      "rows": "A7:I18",
+      "total_in_place_cell": "H19",
+      "total_market_cell": "I19"
+    },
+    "t12": {
+      "file": "t12.xlsx",
+      "sheet": "Operating Statement",
+      "total_cells": {
+        "Gross Potential Rent": "N6",
+        "Vacancy Loss": "N7",
+        "Credit Loss": "N8",
+        "Other Income": "N9",
+        "Effective Gross Income": "N10",
+        "Real Estate Taxes": "N12",
+        "Insurance": "N13",
+        "Utilities": "N14",
+        "Repairs and Maintenance": "N15",
+        "Payroll": "N16",
+        "Other": "N17",
+        "Management Fee": "N18",
+        "Total Operating Expenses": "N19",
+        "Net Operating Income": "N20"
+      }
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $4,450,000",
+        "closing_days": "within 45 days",
+        "stated_occupancy": "The building is fully occupied.",
+        "stated_avg_rent": "$3,211 a month"
+      }
+    }
+  },
+  "planted_errors": []
+}

@@ -1,0 +1,102 @@
+{
+  "deal_id": "deal_03",
+  "firm": "hudson_ridge",
+  "layout": "merged_headers_subtotals",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "3014390013",
+    "address": "2026 Pacific Street",
+    "borough": "BK",
+    "units": 23,
+    "year_built": 1926,
+    "res_area_sqft": 26142,
+    "floors": 4
+  },
+  "documented": {
+    "unit_count": 23,
+    "occupied_count": 22,
+    "vacant_count": 1,
+    "monthly_in_place_total": 52525,
+    "monthly_market_total": 78203,
+    "t12_lines": {
+      "Gross Potential Rent": 680756,
+      "Vacancy Loss": -55370,
+      "Credit Loss": -6647,
+      "Other Income": 8157,
+      "Real Estate Taxes": 121598,
+      "Insurance": 24655,
+      "Utilities": 20788,
+      "Repairs and Maintenance": 16416,
+      "Payroll": 14003,
+      "Other": 5668,
+      "Management Fee": 20573
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 626896,
+    "t12_total_opex": 223701,
+    "t12_noi": 403195,
+    "asking_price": 8000000,
+    "closing_days": 60,
+    "stated_occupancy": "1",
+    "stated_avg_rent": 2388
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.xlsx",
+      "sheet": "Rent Roll",
+      "rows": "A3:I28",
+      "total_in_place_cell": "H29",
+      "total_market_cell": "I29"
+    },
+    "t12": {
+      "file": "t12.xlsx",
+      "sheet": "Operating Statement",
+      "total_cells": {
+        "Gross Potential Rent": "N6",
+        "Vacancy Loss": "N7",
+        "Credit Loss": "N8",
+        "Other Income": "N9",
+        "Effective Gross Income": "N10",
+        "Real Estate Taxes": "N12",
+        "Insurance": "N13",
+        "Utilities": "N14",
+        "Repairs and Maintenance": "N15",
+        "Payroll": "N16",
+        "Other": "N17",
+        "Management Fee": "N18",
+        "Total Operating Expenses": "N19",
+        "Net Operating Income": "N20"
+      }
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $8,000,000",
+        "closing_days": "within 60 days",
+        "stated_occupancy": "The building is fully occupied.",
+        "stated_avg_rent": "$2,388 a month"
+      }
+    }
+  },
+  "planted_errors": [
+    {
+      "type": "email_occupancy_mismatch",
+      "where": "email",
+      "detail": "email says the building is fully occupied; rent roll shows 1 vacant units"
+    }
+  ]
+}

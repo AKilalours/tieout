@@ -1,0 +1,90 @@
+{
+  "deal_id": "deal_05",
+  "firm": "hudson_ridge",
+  "layout": "text_pdf",
+  "as_of": "2026-11-30",
+  "building_record": {
+    "source": "NYC PLUTO",
+    "bbl": "3023690037",
+    "address": "69 Hope Street",
+    "borough": "BK",
+    "units": 18,
+    "year_built": 2025,
+    "res_area_sqft": 18867,
+    "floors": 6
+  },
+  "documented": {
+    "unit_count": 18,
+    "occupied_count": 17,
+    "vacant_count": 1,
+    "monthly_in_place_total": 57359,
+    "monthly_market_total": 63313,
+    "t12_lines": {
+      "Gross Potential Rent": 723270,
+      "Vacancy Loss": -39800,
+      "Credit Loss": -4912,
+      "Other Income": 6151,
+      "Real Estate Taxes": 139982,
+      "Insurance": 12804,
+      "Utilities": 21948,
+      "Repairs and Maintenance": 15109,
+      "Payroll": 13504,
+      "Other": 5320,
+      "Management Fee": 23819
+    },
+    "t12_months": [
+      "2025-12-01",
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "t12_egi": 684709,
+    "t12_total_opex": 232486,
+    "t12_noi": 452223,
+    "asking_price": 7600000,
+    "closing_days": 30,
+    "stated_occupancy": "0.94",
+    "stated_avg_rent": 3644
+  },
+  "where": {
+    "rent_roll": {
+      "file": "rent_roll.pdf",
+      "page_range": [
+        1,
+        1
+      ],
+      "total_on_last_page": true
+    },
+    "t12": {
+      "file": "t12.pdf",
+      "page_range": [
+        1,
+        1
+      ]
+    },
+    "email": {
+      "file": "thread.eml",
+      "quotes": {
+        "asking_price": "asking $7,600,000",
+        "closing_days": "within 30 days",
+        "stated_occupancy": "Occupancy is 94% today.",
+        "stated_avg_rent": "$3,644 a month"
+      }
+    }
+  },
+  "planted_errors": [
+    {
+      "type": "email_rent_mismatch",
+      "where": "email",
+      "detail": "email says average rent $3,644; rent roll averages $3,374"
+    }
+  ]
+}

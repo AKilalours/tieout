@@ -1,0 +1,155 @@
+"""Everything the interactive page needs about one run, as plain JSON.
+
+The page never computes a number. It shows what the pipeline produced: each slide number,
+its workbook cell and formula, the facts that cell reads, and where each fact came from.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import openpyxl
+
+from tieout.agents import orchestrator
+from tieout.app.helpers import evidence
+from tieout.data.firms import FIRMS
+from tieout.deck.fmt import FORMATS
+
+PCT = {"cap_rate", "occupancy", "expense_ratio", "debt_yield", "ltv", "rate", "ask_vs_comps"}
+MULT = {"dscr", "grm"}
+COUNT = {"units", "occupied", "vacant", "amort_years", "units_pf"}
+LABEL = {"noi": "Net operating income", "egi": "Effective gross income", "opex": "Operating expenses",
+         "cap_rate": "Cap rate", "price_per_unit": "Price per home", "asking_price": "Asking price",
+         "grm": "Gross rent multiplier", "dscr": "Debt service coverage", "debt_yield": "Debt yield",
+         "occupancy": "Occupancy", "units": "Homes", "vacant": "Vacant homes", "occupied": "Occupied",
+         "expense_ratio": "Expense ratio", "in_place_monthly": "In-place rent, monthly",
+         "market_monthly": "Market rent, monthly", "annual_debt_service": "Annual debt service",
+         "loan": "Loan amount", "gpr": "Gross potential rent", "comps_median_ppu": "Comps median per home",
+         "ltv": "Loan to value", "rate": "Interest rate", "ask_vs_comps": "Ask vs comps"}
+BORO = {"MN": "Manhattan", "BK": "Brooklyn", "QN": "Queens", "BX": "The Bronx", "SI": "Staten Island"}
+
+
+def fmt(k: str, v) -> str:
+    if v is None:
+        return "–"
+    return FORMATS["pct" if k in PCT else "mult" if k in MULT else "count" if k in COUNT
+                   else "year" if k == "year_built" else "usd"](v)
+
+
+def build(r: dict, deal_dir: Path, out_dir: Path) -> dict:
+    wb_path = out_dir / "underwriting.xlsx"
+    wb = openpyxl.load_workbook(wb_path)
+    graph = orchestrator.dependency_graph(wb_path)
+    by_cell = {orchestrator.norm_ref(v): k for k, v in r["cells"].items()}
+
+    def cell_view(metric: str) -> dict:
+        ref = orchestrator.norm_ref(r["cells"][metric])
+        sheet, cell = ref.split("!")
+        val = wb[sheet][cell].value
+        reads = sorted(graph.get(ref, set()))
+        named = [{"cell": c, "metric": by_cell.get(c), "label": LABEL.get(by_cell.get(c, ""), ""),
+                  "source": _cell_source(wb, c)} for c in reads[:6]]
+        return {"cell": ref, "formula": val if isinstance(val, str) and val.startswith("=") else None,
+                "typed": None if isinstance(val, str) and str(val).startswith("=") else val,
+                "reads": named, "more": max(0, len(reads) - 6)}
+
+    facts = {x.key: x for x in r["facts"]}
+    numbers = []
+    for m in r["manifest"]:
+        k = m["metric"]
+        entry = {"slide": m["slide"], "where": m["where"], "metric": k, "label": LABEL.get(k, k.replace("_", " ")),
+                 "text": m["text"]}
+        if m["cell"] == "public_record":
+            entry["cell"] = None
+            entry["source"] = {"kind": "public_record", "text": "NYC building record (PLUTO)"}
+        else:
+            entry["cell"] = cell_view(k)
+            entry["source"] = _deep_source(k, facts, deal_dir)
+        numbers.append(entry)
+
+    impacts = {k: orchestrator.impact(graph, r["cells"], r["manifest"], k)
+               for k in ("asking_price", "ltv", "rate") if k in r["cells"]}
+    v = r["values"]
+    return {
+        "deal": {"address": r["prop"]["address"], "borough": r["prop"]["borough"],
+                 "units": r["prop"]["units"], "year_built": r["prop"].get("year_built"),
+                 "firm": r["run"]["firm"], "firm_name": FIRMS[r["run"]["firm"]]["name"],
+                 "borough_name": BORO.get(r["prop"]["borough"], r["prop"]["borough"])},
+        "labels": {k: v for k, v in LABEL.items()},
+        "headline": {k: fmt(k, v.get(k)) for k in ("asking_price", "noi", "cap_rate", "price_per_unit",
+                                                    "occupancy", "dscr")},
+        "status": r["review"]["status"],
+        "steps": r["run"]["steps"],
+        "llm": r["run"]["llm"],
+        "numbers": numbers,
+        "slides": sorted({n["slide"] for n in numbers}),
+        "review": r["review"]["items"],
+        "facts_count": len(r["facts"]),
+        "cells_count": len(r["cells"]),
+        "impacts": {k: {**x, "label": LABEL.get(k, k)} for k, x in impacts.items()},
+        "comps": [{"address": c.address, "units": c.units, "ppu": fmt("price_per_unit", c.price_per_unit),
+                   "date": c.sale_date, "why": c.why} for c in r["comps"]],
+        "emails": [{k: e[k] for k in ("buyer", "company", "subject", "status", "by")} for e in r["emails"]],
+    }
+
+
+def _cell_source(wb, ref: str) -> str:
+    sheet, cell = ref.split("!")
+    ws = wb[sheet]
+    row = ws[cell].row
+    label = ws.cell(row, 1).value
+    src = ws.cell(row, 3).value if ws.max_column >= 3 else None
+    return f"{label}" + (f" · {src}" if src and not str(src).startswith("=") and sheet != "Pro Forma" else "")
+
+
+METRIC_FACTS = {"noi": ["t12_noi", "t12_egi", "t12_total_opex"], "egi": ["t12_egi"],
+                "opex": ["t12_total_opex"], "gpr": ["t12_gross_potential_rent"],
+                "asking_price": ["asking_price"], "units": ["unit_count"], "occupied": ["occupied_count"],
+                "vacant": ["vacant_count"], "occupancy": ["occupied_count", "unit_count"],
+                "in_place_monthly": ["monthly_in_place_total"], "market_monthly": ["monthly_market_total"]}
+DERIVED = {"cap_rate": ["noi", "asking_price"], "price_per_unit": ["asking_price", "units"],
+           "grm": ["asking_price", "gpr"], "expense_ratio": ["opex", "egi"], "dscr": ["noi", "asking_price"],
+           "debt_yield": ["noi", "asking_price"], "annual_debt_service": ["asking_price"],
+           "loan": ["asking_price"]}
+
+
+def _deep_source(metric: str, facts: dict, deal_dir: Path) -> dict:
+    """Follow a metric down to the documents: which facts, and where each was read."""
+    keys = []
+    for m in DERIVED.get(metric, [metric]):
+        keys += METRIC_FACTS.get(m, [])
+    if metric.startswith("value_at") or metric.startswith("cap_"):
+        keys = METRIC_FACTS["noi"]
+    if metric.startswith("comp") or metric == "ask_vs_comps":
+        return {"kind": "public_record", "text": "NYC Dept. of Finance recorded sales"}
+    rows = []
+    for k in dict.fromkeys(keys):
+        f = facts.get(k)
+        if not f:
+            continue
+        c = f.citation.model_dump()
+        if c["kind"] == "computed":
+            for sub in c["inputs"][:3]:
+                if sub in facts:
+                    rows.append({"fact": sub, "by": facts[sub].extracted_by.split(":")[0],
+                                 "where": evidence(deal_dir, facts[sub].citation.model_dump())})
+            if len(c["inputs"]) > 3:
+                rows.append({"fact": f"+{len(c['inputs']) - 3} more", "by": "", "where": c["formula"]})
+        else:
+            rows.append({"fact": k, "by": f.extracted_by.split(":")[0], "where": evidence(deal_dir, c)})
+    return {"kind": "documents", "rows": rows}
+
+
+def dump(data: dict) -> str:
+    return json.dumps(data, default=str)
+
+
+TEMPLATE = Path(__file__).parent / "web" / "view.html"
+
+
+def page(data: dict, view: str = "all") -> str:
+    """The interactive page with this run's data inlined. view: comma list of sections, or all."""
+    html = TEMPLATE.read_text()
+    blob = dump(data).replace("</", "<\\/")
+    return html.replace("/*DATA*/null", blob).replace('(/*VIEW*/"all")', json.dumps(view))
