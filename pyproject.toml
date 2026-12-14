@@ -1,0 +1,37 @@
+[project]
+name = "tieout"
+version = "0.1.0"
+description = "Deal pack in; underwriting workbook, offering memo and buyer emails out; every number tied to its source."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Akila Lourdes Miriyala Francis" }]
+dependencies = [
+  "pydantic>=2.6",
+  "openpyxl>=3.1",
+  "python-pptx>=1.0",
+  "reportlab>=4.0",
+  "pillow>=10.0",
+  "pdfplumber>=0.11",
+  "pandas>=2.1",
+  "pytesseract>=0.3.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["tieout*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
