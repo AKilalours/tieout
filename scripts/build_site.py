@@ -9,13 +9,18 @@ import sys
 from pathlib import Path
 
 from tieout.app import view
+from tieout.llm import LLM, ModelConfig
 from tieout.pipeline import run_deal
+
+# The demo shows the recorded answers of the best measured model; nothing is generated here.
+REPLAY = ModelConfig("http://localhost:11434/v1", "llama3.1:8b")
 
 deals = sys.argv[1:] or ["deal_01"]
 data = []
 for d in deals:
     dd, out = Path("data/deals") / d, Path("out") / d
-    data.append(view.build(run_deal(dd, out), dd, out))
+    # One client per deal, so each deal reports its own model calls, not a running total.
+    data.append(view.build(run_deal(dd, out, llm=LLM(REPLAY, mode="replay")), dd, out))
 html = view.TEMPLATE.read_text().replace("/*DATA*/null", json.dumps(data, default=str).replace("</", "<\\/"))
 Path("docs").mkdir(exist_ok=True)
 Path("docs/index.html").write_text(html)

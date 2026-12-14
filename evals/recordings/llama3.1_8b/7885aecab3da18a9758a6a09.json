@@ -1,0 +1,23 @@
+{
+  "agent": "outreach",
+  "messages": [
+    {
+      "role": "system",
+      "content": "(prompt v2) You draft a short first-touch email from a commercial real estate broker to\none buyer. This is the first contact about this deal: do not claim past conversations.\nTo mention a figure, copy a token from \"tokens\" exactly, braces included. Never write other\ndigits or number words. Facts about the buyer you may repeat as given.\nPersonalize with the buyer's style and history. One clear ask: a call or the full package.\nUnder 120 words, no pressure. Both keys are required and the body must not be empty.\nReply with JSON only: {\"subject\": \"...\", \"body\": \"...\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\"buyer\": {\"name\": \"Lena Rowe\", \"company\": \"Bluestone Holdings\", \"style\": \"value-add, renovates units as they turn\", \"last_deal_note\": \"asked to see more stabilized buildings\"}, \"deal\": {\"address\": \"295 St Johns Place\", \"borough\": \"Brooklyn\"}, \"signature\": \"Firm\", \"tokens\": {\"homes\": \"{units|count}\", \"occupancy\": \"{occupancy|pct}\", \"vacant homes\": \"{vacant|count}\", \"net operating income\": \"{noi|usd}\", \"asking price\": \"{asking_price|usd}\", \"price per home\": \"{price_per_unit|usd}\", \"cap rate\": \"{cap_rate|pct}\", \"expense ratio\": \"{expense_ratio|pct}\", \"year built\": \"{year_built|year}\", \"median price per home of recorded nearby sales\": \"{comps_median_ppu|usd}\", \"debt service coverage\": \"{dscr|mult}\"}, \"how it looks\": {\"occupancy\": \"very high\", \"expenses\": \"lean\", \"price vs recorded sales\": \"above the median\", \"age\": \"prewar\", \"financing\": \"tight at the assumed loan\"}}"
+    }
+  ],
+  "content": "{\"subject\": \"Opportunity at 295 St Johns Place, Brooklyn\", \"body\": \"Hi Lena, I came across a value-add opportunity in Brooklyn that aligns with your investment strategy. The property at 295 St Johns Place has {units|count} units, with {occupancy|pct} occupancy and {vacant|count} vacant homes. The asking price is {asking_price|usd}. I'd be happy to share the full package with you. Would you like to discuss further over the phone? Best, Firm\"}",
+  "usage": {
+    "prompt_tokens": 402,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens": 112,
+    "total_tokens": 514
+  },
+  "seconds": 16.338
+}

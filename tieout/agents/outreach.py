@@ -10,15 +10,17 @@ import json
 from datetime import datetime, timezone
 
 from tieout.agents.guard import PLACEHOLDER, problems
+from tieout.agents.tokens import in_words, tokens
 from tieout.deck.fmt import FORMATS
 from tieout.llm import LLM, LLMError
 
-SYSTEM = """You draft a short first-touch email from a commercial real estate broker to one buyer.
-Rules:
-- Never type a digit. Refer to numbers only with placeholders {metric|format} from the list.
-- Personalize with the buyer's style and history. One clear ask: a call or the full package.
-- Under 120 words. No pressure tactics, no claims the values do not support.
-Reply as JSON: {"subject": "...", "body": "..."}"""
+SYSTEM = """(prompt v2) You draft a short first-touch email from a commercial real estate broker to
+one buyer. This is the first contact about this deal: do not claim past conversations.
+To mention a figure, copy a token from "tokens" exactly, braces included. Never write other
+digits or number words. Facts about the buyer you may repeat as given.
+Personalize with the buyer's style and history. One clear ask: a call or the full package.
+Under 120 words, no pressure. Both keys are required and the body must not be empty.
+Reply with JSON only: {"subject": "...", "body": "..."}"""
 
 TEMPLATE = {"subject": "{units|count}-home building in {borough_name}",
             "body": "Hi {first},\n\nWe are bringing a {units|count}-home building in {borough_name} to "
@@ -42,10 +44,14 @@ def draft(buyer: dict, deal: dict, values: dict, firm_name: str, llm: LLM) -> di
                 {"role": "user", "content": json.dumps({
                     "buyer": {k: buyer[k] for k in ("name", "company", "style", "last_deal_note")},
                     "deal": {"address": deal["address"], "borough": deal["borough_name"]},
-                    "signature": firm_name, "metrics_you_may_use": sorted(allowed)})}]
+                    "signature": firm_name, "tokens": tokens(values),
+                    "how it looks": in_words(values)})}]
         try:
             out = llm.chat_json("outreach", msgs)
-            errs = problems(out.get("subject", ""), allowed) + problems(out.get("body", ""), allowed)
+            lits = [deal["address"], buyer["name"], buyer["company"], firm_name,
+                    buyer["last_deal_note"]]
+            errs = (problems(out.get("subject", ""), allowed, lits)
+                    + problems(out.get("body", ""), allowed, lits))
             if not errs and out.get("body"):
                 subj, body, by = out["subject"], out["body"], "model"
             else:

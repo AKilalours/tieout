@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"units\": 10, \"occupied\": 10, \"vacant\": 0, \"in_place_monthly\": 25333, \"occupancy\": 1, \"market_monthly\": 34119, \"gpr\": 301429, \"egi\": 301828, \"opex\": 113147, \"noi\": 188681, \"asking_price\": 3250000, \"units_pf\": 10, \"noi_pf\": 188681, \"cap_rate\": 0.0580556923076923, \"price_per_unit\": 325000, \"expense_ratio\": 0.374872443908451, \"grm\": 10.7819751915045, \"ltv\": 0.65, \"loan\": 2112500, \"rate\": 0.065, \"amort_years\": 30, \"annual_debt_service\": 160229.243955466, \"dscr\": 1.17756905881951, \"debt_yield\": 0.089316449704142, \"value_at_450bp\": 4192911.11111111, \"cap_450bp\": 0.045, \"value_at_475bp\": 3972231.57894737, \"cap_475bp\": 0.0475, \"value_at_500bp\": 3773620, \"cap_500bp\": 0.05, \"value_at_525bp\": 3593923.80952381, \"cap_525bp\": 0.0525, \"value_at_550bp\": 3430563.63636364, \"cap_550bp\": 0.055, \"value_at_575bp\": 3281408.69565217, \"cap_575bp\": 0.0575, \"value_at_600bp\": 3144683.33333333, \"cap_600bp\": 0.06, \"value_at_625bp\": 3018896, \"cap_625bp\": 0.0625, \"value_at_650bp\": 2902784.61538462, \"cap_650bp\": 0.065, \"comp_1_units\": 10, \"comp_1_price\": 3690000, \"comp_1_ppu\": 369000, \"comp_2_units\": 10, \"comp_2_price\": 4000000, \"comp_2_ppu\": 400000, \"comp_3_units\": 9, \"comp_3_price\": 2610419, \"comp_3_ppu\": 290046.555555556, \"comp_4_units\": 10, \"comp_4_price\": 1376429, \"comp_4_ppu\": 137642.9, \"comp_5_units\": 9, \"comp_5_price\": 11988148, \"comp_5_ppu\": 1332016.44444444, \"comp_6_units\": 10, \"comp_6_price\": 14000000, \"comp_6_ppu\": 1400000, \"comps_median_ppu\": 384500, \"comps_implied_value\": 3845000, \"ask_vs_comps\": -0.154746423927178, \"year_built\": 1906, \"res_area_sqft\": 7217, \"floors\": 3}, \"context\": {\"address\": \"632 Sterling Place\", \"borough\": \"Brooklyn\"}, \"text\": \"Prewar walk-up with {units|count} homes\\nFully occupied today\\nTypical expenses\\nBelow the median price per home\\nOffered at a {cap_rate|pct} cap rate\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"supported\": 2, \"clarity\": 4, \"specific\": 1, \"tone\": 3}, \"reasons\": {\"supported\": \"Claims about expenses and cap rate are not supported by values.\", \"clarity\": \"Readers can understand the text, but the context is missing.\", \"specific\": \"Does not highlight specific strengths of the building.\", \"tone\": \"Professional but slightly salesy due to the use of 'Offered at'.\"}}",
+  "usage": {
+    "prompt_tokens": 1280,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens": 101,
+    "total_tokens": 1381
+  },
+  "seconds": 22.423
+}

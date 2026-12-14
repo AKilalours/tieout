@@ -1,0 +1,23 @@
+{
+  "agent": "narrative",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You write offering memorandum copy for a commercial real estate brokerage.\nRules:\n- Never type a digit. Refer to every number with a placeholder {metric|format}, using only the\n  metrics listed. Formats: usd, pct, pct2, mult, count, year.\n- Say only what the values support. No superlatives you cannot back up.\n- Plain, confident broker language. Short lines; each line under 14 words.\nReply as JSON: {\"lines\": [\"...\", \"...\"]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"slide\": \"highlights\", \"brief\": \"Four investment highlights for this building.\", \"firm_tone\": \"\", \"property\": {\"address\": \"225 Park Place\", \"borough\": \"Brooklyn\"}, \"metrics_you_may_use\": {\"units\": \"60\", \"occupied\": \"57\", \"vacant\": \"3\", \"in_place_monthly\": \"148,885\", \"occupancy\": \"95.0%\", \"market_monthly\": \"209,920\", \"gpr\": \"1,895,655\", \"egi\": \"$1,756,225\", \"opex\": \"$612,484\", \"noi\": \"$1,143,741\", \"asking_price\": \"$24,800,000\", \"units_pf\": \"60\", \"noi_pf\": \"1,143,741\", \"cap_rate\": \"4.6%\", \"price_per_unit\": \"$413,333\", \"expense_ratio\": \"34.9%\", \"grm\": \"13\", \"ltv\": \"1\", \"loan\": \"16,120,000\", \"rate\": \"0\", \"amort_years\": \"30\", \"annual_debt_service\": \"1,222,672\", \"dscr\": \"1\", \"debt_yield\": \"7.1%\", \"value_at_450bp\": \"25,416,467\", \"cap_450bp\": \"0\", \"value_at_475bp\": \"24,078,758\", \"cap_475bp\": \"0\", \"value_at_500bp\": \"22,874,820\", \"cap_500bp\": \"0\", \"value_at_525bp\": \"21,785,543\", \"cap_525bp\": \"0\", \"value_at_550bp\": \"20,795,291\", \"cap_550bp\": \"0\", \"value_at_575bp\": \"19,891,148\", \"cap_575bp\": \"0\", \"value_at_600bp\": \"19,062,350\", \"cap_600bp\": \"0\", \"value_at_625bp\": \"18,299,856\", \"cap_625bp\": \"0\", \"value_at_650bp\": \"17,596,015\", \"cap_650bp\": \"0\", \"comp_1_units\": \"62\", \"comp_1_price\": \"$5,316,204\", \"comp_1_ppu\": \"85,745\", \"comp_2_units\": \"59\", \"comp_2_price\": \"$4,491,859\", \"comp_2_ppu\": \"76,133\", \"comp_3_units\": \"56\", \"comp_3_price\": \"$6,704,958\", \"comp_3_ppu\": \"119,731\", \"comp_4_units\": \"58\", \"comp_4_price\": \"$4,655,829\", \"comp_4_ppu\": \"80,273\", \"comp_5_units\": \"58\", \"comp_5_price\": \"$4,109,262\", \"comp_5_ppu\": \"70,849\", \"comp_6_units\": \"55\", \"comp_6_price\": \"$4,500,000\", \"comp_6_ppu\": \"81,818\", \"comps_median_ppu\": \"81,046\", \"comps_implied_value\": \"4,862,733\", \"ask_vs_comps\": \"4\", \"year_built\": \"1,940\", \"res_area_sqft\": \"60,450\", \"floors\": \"6\"}}"
+    }
+  ],
+  "content": "{\"lines\": [\"225 Park Place, Brooklyn, stands out with 95.0% occupancy.\", \"60 units, 57 occupied, 3 vacant, ensuring steady income.\", \"Market rents at $209,920 per month, outpacing in-place rents by $61,035.\", \"Net operating income of $1,143,741, with a conservative cap rate of 4.6%.\"]}",
+  "usage": {
+    "prompt_tokens": 1052,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "completion_tokens": 101,
+    "total_tokens": 1153
+  },
+  "seconds": 12.754
+}

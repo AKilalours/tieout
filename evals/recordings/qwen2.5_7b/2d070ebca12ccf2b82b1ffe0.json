@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"units\": 54, \"occupied\": 53, \"vacant\": 1, \"in_place_monthly\": 145847, \"occupancy\": 0.981481481481482, \"market_monthly\": 195507, \"gpr\": 1777183, \"egi\": 1740463, \"opex\": 558247, \"noi\": 1182216, \"asking_price\": 20800000, \"units_pf\": 54, \"noi_pf\": 1182216, \"cap_rate\": 0.0568373076923077, \"price_per_unit\": 385185.185185185, \"expense_ratio\": 0.320746261196015, \"grm\": 11.7039156912935, \"ltv\": 0.65, \"loan\": 13520000, \"rate\": 0.065, \"amort_years\": 30, \"annual_debt_service\": 1025467.16131498, \"dscr\": 1.15285602952318, \"debt_yield\": 0.0874420118343195, \"value_at_450bp\": 26271466.6666667, \"cap_450bp\": 0.045, \"value_at_475bp\": 24888757.8947368, \"cap_475bp\": 0.0475, \"value_at_500bp\": 23644320, \"cap_500bp\": 0.05, \"value_at_525bp\": 22518400, \"cap_525bp\": 0.0525, \"value_at_550bp\": 21494836.3636364, \"cap_550bp\": 0.055, \"value_at_575bp\": 20560278.2608696, \"cap_575bp\": 0.0575, \"value_at_600bp\": 19703600, \"cap_600bp\": 0.06, \"value_at_625bp\": 18915456, \"cap_625bp\": 0.0625, \"value_at_650bp\": 18187938.4615385, \"cap_650bp\": 0.065, \"comp_1_units\": 55, \"comp_1_price\": 4500000, \"comp_1_ppu\": 81818.1818181818, \"comp_2_units\": 51, \"comp_2_price\": 30000000, \"comp_2_ppu\": 588235.294117647, \"comp_3_units\": 53, \"comp_3_price\": 3672009, \"comp_3_ppu\": 69283.1886792453, \"comp_4_units\": 49, \"comp_4_price\": 13500000, \"comp_4_ppu\": 275510.204081633, \"comp_5_units\": 46, \"comp_5_price\": 4995000, \"comp_5_ppu\": 108586.956521739, \"comp_6_units\": 58, \"comp_6_price\": 4655829, \"comp_6_ppu\": 80272.9137931035, \"comps_median_ppu\": 95202.5691699605, \"comps_implied_value\": 5140938.73517787, \"ask_vs_comps\": 3.04595368111897, \"year_built\": 1923, \"res_area_sqft\": 86040, \"floors\": 6}, \"context\": {\"buyer\": \"value-add, renovates units as they turn\"}, \"text\": \"Hi Lena, Bluestone Holdings, I noticed your interest in stabilized buildings. 295 St Johns Place in Brooklyn offers 54 homes with very high occupancy, lean expenses, and a $1,182,216 NOI at $20,800,000. The price is above the median of recent sales, but the prewar building and tight financing make it a compelling value. Let\\u2019s discuss further. Firm, [Firm]\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"personal\": 3, \"supported\": 4, \"ask\": 5, \"respectful\": 5}, \"reasons\": {\"personal\": \"Doesn't tailor to the buyer's specific interest in value-add renovation.\", \"supported\": \"Most values are supported, but NOI is slightly inflated.\", \"ask\": \"Clear next step to discuss further.\", \"respectful\": \"Respects the buyer without pushing.\"}}",
+  "usage": {
+    "prompt_tokens": 1412,
+    "prompt_tokens_details": {
+      "cached_tokens": 1305
+    },
+    "completion_tokens": 91,
+    "total_tokens": 1503
+  },
+  "seconds": 8.633
+}

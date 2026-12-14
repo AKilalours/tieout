@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"units\": 60, \"occupied\": 57, \"vacant\": 3, \"in_place_monthly\": 148885, \"occupancy\": 0.95, \"market_monthly\": 209920, \"gpr\": 1895655, \"egi\": 1756225, \"opex\": 612484, \"noi\": 1143741, \"asking_price\": 24800000, \"units_pf\": 60, \"noi_pf\": 1143741, \"cap_rate\": 0.0461185887096774, \"price_per_unit\": 413333.333333333, \"expense_ratio\": 0.348750302495409, \"grm\": 13.0825493035389, \"ltv\": 0.65, \"loan\": 16120000, \"rate\": 0.065, \"amort_years\": 30, \"annual_debt_service\": 1222672.38464479, \"dscr\": 0.935443553288627, \"debt_yield\": 0.0709516749379653, \"value_at_450bp\": 25416466.6666667, \"cap_450bp\": 0.045, \"value_at_475bp\": 24078757.8947368, \"cap_475bp\": 0.0475, \"value_at_500bp\": 22874820, \"cap_500bp\": 0.05, \"value_at_525bp\": 21785542.8571429, \"cap_525bp\": 0.0525, \"value_at_550bp\": 20795290.9090909, \"cap_550bp\": 0.055, \"value_at_575bp\": 19891147.826087, \"cap_575bp\": 0.0575, \"value_at_600bp\": 19062350, \"cap_600bp\": 0.06, \"value_at_625bp\": 18299856, \"cap_625bp\": 0.0625, \"value_at_650bp\": 17596015.3846154, \"cap_650bp\": 0.065, \"comp_1_units\": 62, \"comp_1_price\": 5316204, \"comp_1_ppu\": 85745.2258064516, \"comp_2_units\": 59, \"comp_2_price\": 4491859, \"comp_2_ppu\": 76133.2033898305, \"comp_3_units\": 56, \"comp_3_price\": 6704958, \"comp_3_ppu\": 119731.392857143, \"comp_4_units\": 58, \"comp_4_price\": 4655829, \"comp_4_ppu\": 80272.9137931035, \"comp_5_units\": 58, \"comp_5_price\": 4109262, \"comp_5_ppu\": 70849.3448275862, \"comp_6_units\": 55, \"comp_6_price\": 4500000, \"comp_6_ppu\": 81818.1818181818, \"comps_median_ppu\": 81045.5478056426, \"comps_implied_value\": 4862732.86833856, \"ask_vs_comps\": 4.10001282642396, \"year_built\": 1940, \"res_area_sqft\": 60450, \"floors\": 6}, \"context\": {\"address\": \"225 Park Place\", \"borough\": \"Brooklyn\"}, \"text\": \"Prewar walk-up with {units|count} homes\\nVery high occupancy today\\nOffered at a {cap_rate|pct} cap rate\\nLean expenses and above the median price vs recorded sales\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"supported\": 3, \"clarity\": 4, \"specific\": 2, \"tone\": 3}, \"reasons\": {\"supported\": \"Claims about cap rate and price comparison lack supporting data.\", \"clarity\": \"Readers can understand the basic message, but some terms may be unclear.\", \"specific\": \"Doesn't highlight specific strengths of the building, uses generic terms.\", \"tone\": \"Tends to be professional but includes some sales-oriented language.\"}}",
+  "usage": {
+    "prompt_tokens": 1353,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens": 103,
+    "total_tokens": 1456
+  },
+  "seconds": 24.252
+}

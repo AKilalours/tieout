@@ -1,0 +1,23 @@
+{
+  "agent": "narrative",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You write offering memorandum copy for a commercial real estate brokerage.\nRules:\n- Never type a digit. Refer to every number with a placeholder {metric|format}, using only the\n  metrics listed. Formats: usd, pct, pct2, mult, count, year.\n- Say only what the values support. No superlatives you cannot back up.\n- Plain, confident broker language. Short lines; each line under 14 words.\nReply as JSON: {\"lines\": [\"...\", \"...\"]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"slide\": \"highlights\", \"brief\": \"Four investment highlights for this building.\", \"firm_tone\": \"\", \"property\": {\"address\": \"632 Sterling Place\", \"borough\": \"Brooklyn\"}, \"metrics_you_may_use\": {\"units\": \"10\", \"occupied\": \"10\", \"vacant\": \"0\", \"in_place_monthly\": \"25,333\", \"occupancy\": \"100.0%\", \"market_monthly\": \"34,119\", \"gpr\": \"301,429\", \"egi\": \"$301,828\", \"opex\": \"$113,147\", \"noi\": \"$188,681\", \"asking_price\": \"$3,250,000\", \"units_pf\": \"10\", \"noi_pf\": \"188,681\", \"cap_rate\": \"5.8%\", \"price_per_unit\": \"$325,000\", \"expense_ratio\": \"37.5%\", \"grm\": \"11\", \"ltv\": \"1\", \"loan\": \"2,112,500\", \"rate\": \"0\", \"amort_years\": \"30\", \"annual_debt_service\": \"160,229\", \"dscr\": \"1\", \"debt_yield\": \"8.9%\", \"value_at_450bp\": \"4,192,911\", \"cap_450bp\": \"0\", \"value_at_475bp\": \"3,972,232\", \"cap_475bp\": \"0\", \"value_at_500bp\": \"3,773,620\", \"cap_500bp\": \"0\", \"value_at_525bp\": \"3,593,924\", \"cap_525bp\": \"0\", \"value_at_550bp\": \"3,430,564\", \"cap_550bp\": \"0\", \"value_at_575bp\": \"3,281,409\", \"cap_575bp\": \"0\", \"value_at_600bp\": \"3,144,683\", \"cap_600bp\": \"0\", \"value_at_625bp\": \"3,018,896\", \"cap_625bp\": \"0\", \"value_at_650bp\": \"2,902,785\", \"cap_650bp\": \"0\", \"comp_1_units\": \"10\", \"comp_1_price\": \"$3,690,000\", \"comp_1_ppu\": \"369,000\", \"comp_2_units\": \"10\", \"comp_2_price\": \"$4,000,000\", \"comp_2_ppu\": \"400,000\", \"comp_3_units\": \"9\", \"comp_3_price\": \"$2,610,419\", \"comp_3_ppu\": \"290,047\", \"comp_4_units\": \"10\", \"comp_4_price\": \"$1,376,429\", \"comp_4_ppu\": \"137,643\", \"comp_5_units\": \"9\", \"comp_5_price\": \"$11,988,148\", \"comp_5_ppu\": \"1,332,016\", \"comp_6_units\": \"10\", \"comp_6_price\": \"$14,000,000\", \"comp_6_ppu\": \"1,400,000\", \"comps_median_ppu\": \"384,500\", \"comps_implied_value\": \"3,845,000\", \"ask_vs_comps\": \"0\", \"year_built\": \"1,906\", \"res_area_sqft\": \"7,217\", \"floors\": \"3\"}}"
+    }
+  ],
+  "content": "{\"lines\": [\n\"632 Sterling Place, Brooklyn, offers {count} units.\",\n\"Occupancy is {pct}%, with {count} units occupied.\",\n\"Monthly income is {usd} and expenses are {usd}.\",\n\"Net operating income is {usd} and cap rate is {pct2}.\",\n\"Price per unit is {usd} and the asking price is {usd}.\",\n\"Comparable properties have a median price per unit of {usd}.\",\n\"The building was constructed in the {year} era.\",\n\"Residential area is {mult} square feet per unit.\",\n\"The property has {count} floors and is located in Brooklyn.\"]}",
+  "usage": {
+    "prompt_tokens": 850,
+    "prompt_tokens_details": {
+      "cached_tokens": 849
+    },
+    "completion_tokens": 141,
+    "total_tokens": 991
+  },
+  "seconds": 8.899
+}

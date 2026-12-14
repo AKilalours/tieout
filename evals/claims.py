@@ -11,12 +11,12 @@ import re
 import sys
 from pathlib import Path
 
-CLAIM = re.compile(r"<!--claim:([a-z_.]+)-->(.*?)<!--/claim-->")
+CLAIM = re.compile(r"<!--claim:([a-z0-9_.]+)-->(.*?)<!--/claim-->")
 
 
 def results() -> dict:
     out = {}
-    for name in ("latest", "models", "friction"):
+    for name in ("latest", "models", "models_v1", "friction"):
         p = Path("evals/results") / f"{name}.json"
         if p.exists():
             out[name] = json.loads(p.read_text())
@@ -26,9 +26,12 @@ def results() -> dict:
 def value(key: str, res: dict) -> str:
     cur = res
     for part in key.split("."):
-        if not isinstance(cur, dict) or part not in cur:
+        if isinstance(cur, list) and part.isdigit() and int(part) < len(cur):
+            cur = cur[int(part)]
+        elif isinstance(cur, dict) and part in cur:
+            cur = cur[part]
+        else:
             return "not yet measured"
-        cur = cur[part]
     if isinstance(cur, float) and cur <= 1:
         return f"{cur:.1%}"
     return str(cur)

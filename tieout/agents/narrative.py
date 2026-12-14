@@ -10,16 +10,20 @@ from __future__ import annotations
 import json
 
 from tieout.agents.guard import problems
-from tieout.deck.fmt import FORMATS
+from tieout.agents.tokens import in_words, tokens
 from tieout.llm import LLM, LLMError
 
-SYSTEM = """You write offering memorandum copy for a commercial real estate brokerage.
-Rules:
-- Never type a digit. Refer to every number with a placeholder {metric|format}, using only the
-  metrics listed. Formats: usd, pct, pct2, mult, count, year.
-- Say only what the values support. No superlatives you cannot back up.
-- Plain, confident broker language. Short lines; each line under 14 words.
-Reply as JSON: {"lines": ["...", "..."]}"""
+PROMPT_VERSION = "v2"
+SYSTEM = """(prompt v2) You write offering memorandum copy for a commercial real estate brokerage.
+You never write a number. To mention one, copy a token from "tokens" exactly, braces included.
+Never write digits or number words (no "ten", "half", "percent").
+Use "how it looks" to decide what to emphasise. Say nothing it does not support.
+Plain, confident broker language. Each line under 14 words.
+Example. tokens: {"homes": "{units|count}", "cap rate": "{cap_rate|pct}"}; how it looks:
+{"occupancy": "full", "age": "prewar"}. Reply:
+{"lines": ["Prewar walk-up with {units|count} homes", "Fully occupied today",
+ "Offered at a {cap_rate|pct} cap rate"]}
+Reply with JSON only: {"lines": ["...", "..."]}"""
 
 SLIDE_BRIEFS = {
     "highlights": "Four investment highlights for this building.",
@@ -30,24 +34,24 @@ SLIDE_BRIEFS = {
 
 def write(slide: str, values: dict[str, float], context: dict, llm: LLM, tone: str = "") -> dict:
     allowed = {k for k, v in values.items() if v is not None}
-    shown = {k: FORMATS["pct" if k in ("cap_rate", "occupancy", "expense_ratio", "debt_yield")
-                        else "usd" if "price" in k or k in ("noi", "egi", "opex") else "count"](v)
-             for k, v in values.items() if v is not None and k in context.get("metrics", allowed)}
+    toks = tokens(values)
     msgs = [{"role": "system", "content": SYSTEM},
             {"role": "user", "content": json.dumps({
                 "slide": slide, "brief": SLIDE_BRIEFS[slide], "firm_tone": tone,
                 "property": {k: context[k] for k in ("address", "borough") if k in context},
-                "metrics_you_may_use": shown})}]
+                "tokens": toks, "how it looks": in_words(values)})}]
     try:
         out = llm.chat_json("narrative", msgs)
         lines = [str(x) for x in out.get("lines", [])][:5]
-        errs = [p for line in lines for p in problems(line, allowed)]
+        lits = [context.get("address", "")]
+        errs = [p for line in lines for p in problems(line, allowed, lits)]
         if errs:
             msgs += [{"role": "assistant", "content": json.dumps(out)},
-                     {"role": "user", "content": "Fix these and resend: " + "; ".join(sorted(set(errs)))}]
+                     {"role": "user", "content": "Fix these and resend: " + "; ".join(sorted(set(errs)))
+                      + ". The only tokens you may use are: " + ", ".join(toks.values())}]
             out = llm.chat_json("narrative", msgs)
             lines = [str(x) for x in out.get("lines", [])][:5]
-            errs = [p for line in lines for p in problems(line, allowed)]
+            errs = [p for line in lines for p in problems(line, allowed, lits)]
         if lines and not errs:
             return {"lines": lines, "by": "model", "retried": len(msgs) > 2}
         return {"lines": None, "by": "template", "reason": "; ".join(sorted(set(errs))) or "empty"}

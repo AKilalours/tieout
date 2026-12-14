@@ -1,0 +1,33 @@
+{
+  "deals": 8,
+  "prompt_version": "v2",
+  "judge": "qwen2.5:7b",
+  "rows": [
+    {
+      "model": "local-small",
+      "model_id": "llama3.1:8b",
+      "drafts": 16,
+      "first_try_valid": 1.0,
+      "fell_back_to_template": 0,
+      "judge_quality_mean": 3.56,
+      "seconds_per_call": 14.08,
+      "tokens": 7997,
+      "usd": 0.0
+    },
+    {
+      "model": "local-qwen",
+      "model_id": "qwen2.5:7b",
+      "drafts": 16,
+      "first_try_valid": 0.688,
+      "fell_back_to_template": 5,
+      "judge_quality_mean": 3.86,
+      "seconds_per_call": 8.11,
+      "tokens": 9851,
+      "usd": 0.0
+    },
+    {
+      "model": "hosted",
+      "status": "not configured"
+    }
+  ]
+}

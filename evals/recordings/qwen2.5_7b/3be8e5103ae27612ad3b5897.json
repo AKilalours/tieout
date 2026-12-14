@@ -1,0 +1,31 @@
+{
+  "agent": "narrative",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You write offering memorandum copy for a commercial real estate brokerage.\nRules:\n- Never type a digit. Refer to every number with a placeholder {metric|format}, using only the\n  metrics listed. Formats: usd, pct, pct2, mult, count, year.\n- Say only what the values support. No superlatives you cannot back up.\n- Plain, confident broker language. Short lines; each line under 14 words.\nReply as JSON: {\"lines\": [\"...\", \"...\"]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"slide\": \"highlights\", \"brief\": \"Four investment highlights for this building.\", \"firm_tone\": \"\", \"property\": {\"address\": \"295 St Johns Place\", \"borough\": \"Brooklyn\"}, \"metrics_you_may_use\": {\"units\": \"54\", \"occupied\": \"53\", \"vacant\": \"1\", \"in_place_monthly\": \"145,847\", \"occupancy\": \"98.1%\", \"market_monthly\": \"195,507\", \"gpr\": \"1,777,183\", \"egi\": \"$1,740,463\", \"opex\": \"$558,247\", \"noi\": \"$1,182,216\", \"asking_price\": \"$20,800,000\", \"units_pf\": \"54\", \"noi_pf\": \"1,182,216\", \"cap_rate\": \"5.7%\", \"price_per_unit\": \"$385,185\", \"expense_ratio\": \"32.1%\", \"grm\": \"12\", \"ltv\": \"1\", \"loan\": \"13,520,000\", \"rate\": \"0\", \"amort_years\": \"30\", \"annual_debt_service\": \"1,025,467\", \"dscr\": \"1\", \"debt_yield\": \"8.7%\", \"value_at_450bp\": \"26,271,467\", \"cap_450bp\": \"0\", \"value_at_475bp\": \"24,888,758\", \"cap_475bp\": \"0\", \"value_at_500bp\": \"23,644,320\", \"cap_500bp\": \"0\", \"value_at_525bp\": \"22,518,400\", \"cap_525bp\": \"0\", \"value_at_550bp\": \"21,494,836\", \"cap_550bp\": \"0\", \"value_at_575bp\": \"20,560,278\", \"cap_575bp\": \"0\", \"value_at_600bp\": \"19,703,600\", \"cap_600bp\": \"0\", \"value_at_625bp\": \"18,915,456\", \"cap_625bp\": \"0\", \"value_at_650bp\": \"18,187,938\", \"cap_650bp\": \"0\", \"comp_1_units\": \"55\", \"comp_1_price\": \"$4,500,000\", \"comp_1_ppu\": \"81,818\", \"comp_2_units\": \"51\", \"comp_2_price\": \"$30,000,000\", \"comp_2_ppu\": \"588,235\", \"comp_3_units\": \"53\", \"comp_3_price\": \"$3,672,009\", \"comp_3_ppu\": \"69,283\", \"comp_4_units\": \"49\", \"comp_4_price\": \"$13,500,000\", \"comp_4_ppu\": \"275,510\", \"comp_5_units\": \"46\", \"comp_5_price\": \"$4,995,000\", \"comp_5_ppu\": \"108,587\", \"comp_6_units\": \"58\", \"comp_6_price\": \"$4,655,829\", \"comp_6_ppu\": \"80,273\", \"comps_median_ppu\": \"95,203\", \"comps_implied_value\": \"5,140,939\", \"ask_vs_comps\": \"3\", \"year_built\": \"1,923\", \"res_area_sqft\": \"86,040\", \"floors\": \"6\"}}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"lines\": [\"295 St Johns Place, Brooklyn, stands out with 98.1% occupancy.\", \"54 units generate $1,777,183 in gross potential rent.\", \"Net operating income exceeds $1.18 million, with a conservative cap rate of 5.7%.\", \"Ask $20,800,000, positioning it above market comps at 3x unit price.\"]}"
+    },
+    {
+      "role": "user",
+      "content": "Fix these and resend: contains a number written as a word (million); use a placeholder; contains a typed number; use a placeholder"
+    }
+  ],
+  "content": "{\"lines\": [\"295 St Johns Place, Brooklyn, stands out with 98.1% occupancy.\", \"54 units generate {gpr|usd} in gross potential rent.\", \"Net operating income exceeds {noi|usd}, with a conservative cap rate of 5.7%.\", \"Ask {asking_price|usd}, positioning it above market comps at {ask_vs_comps|count}x unit price.\"]}",
+  "usage": {
+    "prompt_tokens": 1189,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "completion_tokens": 94,
+    "total_tokens": 1283
+  },
+  "seconds": 6.048
+}

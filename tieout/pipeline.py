@@ -73,7 +73,8 @@ def run_deal(deal_dir: Path, out: Path, firm: str | None = None, llm: LLM | None
     if llm.enabled and not narr:
         for slide in ("highlights", "comps") if comps else ("highlights",):
             res = steps.run(f"narrative:{slide}", lambda s=slide: narrative.write(s, values, ctx, llm),
-                            lambda r: f"written by {r['by']}")
+                            lambda r: f"written by {r['by']}"
+                            + ("" if r["by"] == "model" else " (no model answer)"))
             narr[slide] = res["lines"]
     deck = out / "offering_memo.pptx"
     manifest = steps.run("deck", lambda: writer.write(values, cells, prop, firm, deck, comps=comps,

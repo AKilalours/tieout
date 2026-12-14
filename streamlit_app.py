@@ -37,10 +37,12 @@ except Exception:
 
 
 def model() -> LLM:
+    """A live model if one is configured; otherwise the recorded answers of the best measured model,
+    which cover the sample deals exactly. Anything not recorded falls back to the template."""
     cfg = ModelConfig.from_env()
     if os.environ.get("LLM_MODEL") and (os.environ.get("LLM_API_KEY") or "localhost" in cfg.base_url):
         return LLM(cfg, mode=os.environ.get("TIEOUT_LLM_MODE", "live"))
-    return LLM(cfg, mode="off")
+    return LLM(ModelConfig(cfg.base_url, os.environ.get("TIEOUT_REPLAY_MODEL", "llama3.1:8b")), mode="replay")
 
 
 S = st.session_state
@@ -156,8 +158,10 @@ elif S.step == 1:
     c[1].metric("Model calls", u["calls"])
     c[2].metric("Tokens", f"{u['prompt_tokens'] + u['completion_tokens']:,}")
     c[3].metric("Cost", f"${u['usd']:.4f}")
-    if not model().enabled:
-        st.caption("Wording uses the firm template here; connect a model to have it written for each deal.")
+    m = model()
+    wrote = [k for k, v in r["run"]["narrative"].items() if v]
+    st.caption(("Slide wording written by " + m.config.model + (" (recorded answers)" if m.mode == "replay" else "")
+                + ": " + ", ".join(wrote)) if wrote else "Slide wording from the firm template.")
     nxt("See the review", 2, "what needs a person, and why")
 
 # ---------------------------------------------------------------- 3 Review

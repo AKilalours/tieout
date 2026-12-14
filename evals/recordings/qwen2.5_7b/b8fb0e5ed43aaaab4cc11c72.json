@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"units\": 18, \"occupied\": 17, \"vacant\": 1, \"in_place_monthly\": 57359, \"occupancy\": 0.944444444444444, \"market_monthly\": 63313, \"gpr\": 723270, \"egi\": 684709, \"opex\": 232486, \"noi\": 452223, \"asking_price\": 7600000, \"units_pf\": 18, \"noi_pf\": 452223, \"cap_rate\": 0.0595030263157895, \"price_per_unit\": 422222.222222222, \"expense_ratio\": 0.339539862919868, \"grm\": 10.5078324830285, \"ltv\": 0.65, \"loan\": 4940000, \"rate\": 0.065, \"amort_years\": 30, \"annual_debt_service\": 374689.924326629, \"dscr\": 1.20692596902014, \"debt_yield\": 0.0915431174089069, \"value_at_450bp\": 10049400, \"cap_450bp\": 0.045, \"value_at_475bp\": 9520484.21052632, \"cap_475bp\": 0.0475, \"value_at_500bp\": 9044460, \"cap_500bp\": 0.05, \"value_at_525bp\": 8613771.42857143, \"cap_525bp\": 0.0525, \"value_at_550bp\": 8222236.36363636, \"cap_550bp\": 0.055, \"value_at_575bp\": 7864747.82608696, \"cap_575bp\": 0.0575, \"value_at_600bp\": 7537050, \"cap_600bp\": 0.06, \"value_at_625bp\": 7235568, \"cap_625bp\": 0.0625, \"value_at_650bp\": 6957276.92307692, \"cap_650bp\": 0.065, \"comp_1_units\": 19, \"comp_1_price\": 7700000, \"comp_1_ppu\": 405263.157894737, \"comp_2_units\": 15, \"comp_2_price\": 6410108, \"comp_2_ppu\": 427340.533333333, \"comp_3_units\": 13, \"comp_3_price\": 3623105, \"comp_3_ppu\": 278700.384615385, \"comp_4_units\": 14, \"comp_4_price\": 6650000, \"comp_4_ppu\": 475000, \"comp_5_units\": 18, \"comp_5_price\": 5000000, \"comp_5_ppu\": 277777.777777778, \"comp_6_units\": 19, \"comp_6_price\": 3000000, \"comp_6_ppu\": 157894.736842105, \"comps_median_ppu\": 341981.771255061, \"comps_implied_value\": 6155671.88259109, \"ask_vs_comps\": 0.234633707734427, \"year_built\": 2025, \"res_area_sqft\": 18867, \"floors\": 6}, \"context\": {\"buyer\": \"value-add, renovates units as they turn\"}, \"text\": \"Hi Jonah, I came across a 24-unit walk-up in Brooklyn that might interest you. The property at 69 Hope Street has a healthy occupancy rate and lean expenses. The asking price is $7,600,000, which is above the median of recorded nearby sales. I'd love to send over the full package and discuss further. Would you be available for a call to review? Best, Firm\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"personal\": 3, \"supported\": 4, \"ask\": 5, \"respectful\": 5}, \"reasons\": {\"personal\": \"Doesn't tailor to the buyer's known preferences.\", \"supported\": \"Occupancy and expenses are correct but no other values are used.\", \"ask\": \"Clear next step with a direct request for a call.\", \"respectful\": \"No pressure or urgency.\"}}",
+  "usage": {
+    "prompt_tokens": 1374,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens": 91,
+    "total_tokens": 1465
+  },
+  "seconds": 22.427
+}
