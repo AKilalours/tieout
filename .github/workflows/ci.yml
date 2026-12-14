@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generated outputs are never committed
+        run: test -z "$(git ls-files out)"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Spreadsheet engine and OCR
+        run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends libreoffice-calc tesseract-ocr fonts-dejavu-core
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
