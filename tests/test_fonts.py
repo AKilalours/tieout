@@ -1,5 +1,7 @@
 """R9 (Dec 15 2026): the scanned rent rolls opened /usr/share/fonts/..., a Linux-only path, so seven
-data-build tests errored on macOS while CI (Linux) stayed green. The font now ships in the package."""
+data-build tests errored on macOS while CI (Linux) stayed green. The font now ships in the package.
+R10 (Dec 15 2026): a test compared the bundled font with the runner's system copy; a new runner image
+ships another build of the same font, so CI failed though nothing renders with the system copy."""
 
 import hashlib
 import re
@@ -8,6 +10,8 @@ from pathlib import Path
 import pytest
 
 from tieout.data import render
+from tieout.data.deal import Building, build_deal
+from tieout.data.errors import Rendering
 
 ROOT = Path(__file__).parent.parent
 # DejaVu Sans 2.37, the exact files the measured results were produced with (Ubuntu fonts-dejavu-core).
@@ -36,9 +40,20 @@ def test_missing_font_fails_with_a_clear_message(tmp_path, monkeypatch):
         render.scan_font()
 
 
-@pytest.mark.skipif(not Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf").exists(),
-                    reason="only where the system copy exists")
-def test_bundled_font_is_byte_identical_to_the_ci_system_font():
-    sys_dir = Path("/usr/share/fonts/truetype/dejavu")
-    for name in PINNED:
-        assert (sys_dir / name).read_bytes() == (render.FONT_DIR / name).read_bytes(), name
+def test_scanned_rent_roll_opens_only_the_bundled_fonts(tmp_path, monkeypatch):
+    """The scan must not depend on whatever DejaVu build the machine has (CI's changes per image)."""
+    opened = []
+    real = render.ImageFont.truetype
+
+    def spy(font, *args, **kwargs):
+        opened.append(Path(font))
+        return real(font, *args, **kwargs)
+
+    monkeypatch.setattr(render.ImageFont, "truetype", spy)
+    building = Building(bbl="300001", borough="BK", address="100 Test Street", zipcode="11201",
+                        bldgclass="C1", units=12, res_area_sqft=9600, year_built=1931, floors=4)
+    deal = build_deal(building, "deal_01", "test", seed=1)
+    render.rent_roll(deal, Rendering(deal), 6, tmp_path)
+    assert (tmp_path / "rent_roll.pdf").is_file()
+    assert opened and {p.name for p in opened} == set(PINNED), opened
+    assert all(p.parent == render.FONT_DIR for p in opened), opened
