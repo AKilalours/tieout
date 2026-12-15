@@ -100,7 +100,7 @@ python -m evals.compare --deals 8  # same deals, several models: quality, rule-b
 
 - Scanned rent rolls are the weak spot. OCR reads each page three ways and votes; what it still cannot read is checked against the document's own TOTAL row and sent to review, never guessed.
 - Rent rolls, operating statements and seller emails are generated on real buildings, because real ones are private. Each has an answer key, which is what makes the scores exact.
-- The friction detector is measured on simulated sessions. Real usage is shown live in the app and kept separate.
+- The friction detector is measured on simulated sessions. Real tester sessions are kept privately and reported on their own by `python -m tieout.friction`, never mixed in.
 - The judge is only trusted once it agrees with human labels; until then the app says so.
 - With prompt v2, llama's copy is valid but leans on the prompt's worked example ("Prewar walk-up with … homes"). Next: rotate examples and score the judge's "specific" criterion against human labels.
 

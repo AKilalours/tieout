@@ -12,3 +12,4 @@ out/
 *.duckdb.wal
 .DS_Store
 data/events/
+.streamlit/secrets.toml
