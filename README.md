@@ -9,7 +9,7 @@ Every number on every slide traced back to the cell it came from.</b></p>
 <img src="https://img.shields.io/badge/data-NYC%20sales%20%2B%20building%20records-C8A24A" alt="data">
 </p>
 
-<p align="center"><a href="https://akilalours.github.io/tieout/"><b>▶ Open the live demo</b></a> · seven real NYC buildings, click any number</p>
+<p align="center"><a href="https://akilalours.github.io/tieout/"><b>▶ Open the live demo</b></a> · seven real NYC buildings, click any number · <a href="TESTING.md"><b>Test it in 15 minutes</b></a></p>
 
 <p align="center"><img src="docs/img/story_trace.png" width="92%" alt="Click a number on the slide; lines draw to its workbook cell and to the document rows it was read from"></p>
 
@@ -95,6 +95,12 @@ export LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=qwen2.5:7b
 export TIEOUT_LLM_MODE=record      # saves every answer so CI replays it exactly
 python -m evals.compare --deals 8  # same deals, several models: quality, rule-breaking, speed, cost
 ```
+
+## Tested by real users
+
+Brokers, analysts and engineers are invited to [test it in 15 minutes](TESTING.md) on the live demo and
+[file a report](https://github.com/AKilalours/tieout/issues/new?template=user-test-report.yml).
+Reports appear here exactly as written. None yet.
 
 ## Honest limits
 

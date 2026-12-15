@@ -1,0 +1,79 @@
+name: Test report
+description: You tried TieOut. Tell us what worked, what did not, and whether you would use it.
+title: "Test report: <your role>"
+labels: ["user-test"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing. The tasks are in [TESTING.md](https://github.com/AKilalours/tieout/blob/main/TESTING.md) (about 15 minutes).
+        Reports are published in the README exactly as written, under the name you choose below.
+  - type: input
+    id: role
+    attributes:
+      label: Your role
+      placeholder: e.g. investment sales broker, acquisitions analyst, underwriter, engineer
+    validations:
+      required: true
+  - type: input
+    id: years
+    attributes:
+      label: Years working in commercial real estate (0 is fine)
+  - type: checkboxes
+    id: tasks
+    attributes:
+      label: Tasks completed
+      options:
+        - label: "1. Trace: follow net operating income from a slide to its cell and source row"
+        - label: "2. Move it: raise the asking price and check what moved"
+        - label: "3. Catch: explain what was wrong in a deal that needs a person"
+        - label: "4. Buyers: decide whether you would send one email draft"
+        - label: "5. Proof: check how one result was measured"
+  - type: textarea
+    id: answers
+    attributes:
+      label: Your answers to the tasks
+      description: One short line per task is plenty.
+    validations:
+      required: true
+  - type: dropdown
+    id: useful
+    attributes:
+      label: How useful would this be in your work? (1 = not at all, 5 = I would use it)
+      options: ["1", "2", "3", "4", "5"]
+    validations:
+      required: true
+  - type: dropdown
+    id: trust
+    attributes:
+      label: How much do you trust the numbers it shows? (1 = not at all, 5 = fully)
+      options: ["1", "2", "3", "4", "5"]
+    validations:
+      required: true
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked well?
+    validations:
+      required: true
+  - type: textarea
+    id: broke
+    attributes:
+      label: What was confusing, wrong, or missing?
+    validations:
+      required: true
+  - type: input
+    id: minutes
+    attributes:
+      label: Minutes spent
+  - type: dropdown
+    id: credit
+    attributes:
+      label: How may this report be credited in the README?
+      options: ["Name and role", "Role only", "Do not publish"]
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name to show (if you chose "Name and role")
