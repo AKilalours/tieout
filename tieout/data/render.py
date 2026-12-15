@@ -21,7 +21,21 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, Tabl
 from tieout.data.deal import Deal, Unit
 from tieout.data.errors import Rendering
 
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+# The scanned rent rolls are drawn in DejaVu Sans 2.37, the font every measured result was produced
+# with. The two font files ship inside the package (license in fonts/LICENSE), so the scans are the
+# same on macOS and Linux and no system font path is needed. Never swap in another font: OCR scores
+# and the README claims depend on this one.
+FONT_DIR = Path(__file__).parent / "fonts"
+FONT = FONT_DIR / "DejaVuSans.ttf"
+FONT_BOLD = FONT_DIR / "DejaVuSans-Bold.ttf"
+
+
+def scan_font(bold: bool = False, size: int = 22) -> ImageFont.FreeTypeFont:
+    path = FONT_BOLD if bold else FONT
+    if not path.is_file():
+        raise FileNotFoundError(f"{path.name} is missing from {FONT_DIR}. It ships with the repo; "
+                                "restore it with: git checkout -- tieout/data/fonts")
+    return ImageFont.truetype(str(path), size)
 
 HEADERS = {
     1: ["Unit", "Beds", "Baths", "SqFt", "Status", "Lease Start", "Lease End",
@@ -131,8 +145,8 @@ def _rent_roll_pdf(deal: Deal, r: Rendering, path: Path) -> dict:
 
 def _rent_roll_scan(deal: Deal, r: Rendering, path: Path) -> dict:
     rng = random.Random(deal.deal_id)
-    font = ImageFont.truetype(FONT, 22)
-    bold = ImageFont.truetype(FONT.replace("DejaVuSans", "DejaVuSans-Bold"), 22)
+    font = scan_font()
+    bold = scan_font(bold=True)
     xs = [60, 180, 260, 340, 450, 590, 760, 930, 1100]
     rows = [HEADERS[1]] + [[_fmt(v) for v in _row(u, 1)] for u in r.units]
     tot_ip = sum(int(u.in_place_rent) for u in r.units)
