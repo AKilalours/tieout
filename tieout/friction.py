@@ -9,7 +9,9 @@ which agent to fix next.
 from __future__ import annotations
 
 import re
+import time
 from collections import Counter, defaultdict
+from datetime import datetime, timezone
 
 from tieout.llm import LLM, LLMError
 
@@ -115,3 +117,103 @@ def theme(text: str, llm: LLM | None = None) -> dict:
         except LLMError:
             pass
     return {"theme": "other", "agent": "unknown", "by": "rules"}
+
+
+# ---------------------------------------------------------------- weekly report from real sessions
+
+def weekly(events: list[dict], now: float | None = None, days: int | None = 7) -> dict:
+    """The report for app sessions that started in the last `days` days (all sessions if None).
+
+    Only events the app wrote are counted (see events.is_app_session); anything else, such as
+    simulated sessions, is dropped and counted as ignored, so the two can never mix. A session is
+    kept whole, so one that started inside the window is not cut in half.
+    """
+    from tieout.events import is_app_session
+
+    now = time.time() if now is None else now
+    real = [e for e in events if is_app_session(e)]
+    seen, unique = set(), []
+    for e in real:  # the same event read twice (local file and private store) counts once
+        key = (e["session"], e["ts"], e["type"], e["target"])
+        if key not in seen:
+            seen.add(key)
+            unique.append(e)
+    start: dict[str, float] = {}
+    for e in unique:
+        start[e["session"]] = min(start.get(e["session"], e["ts"]), e["ts"])
+    since = now - days * 86400 if days is not None else None
+    keep = {s for s, t in start.items() if since is None or t >= since}
+    window = [e for e in unique if e["session"] in keep]
+    findings = detect(window)
+    out = report(findings, len(keep))
+    out.update({"events": len(window), "ignored_not_app": len(events) - len(real),
+                "since": since, "days": days, "findings": findings,
+                "feedback_themes": dict(Counter(theme(e["text"])["theme"] for e in window
+                                                if e["type"] == "feedback" and e["text"]))})
+    return out
+
+
+def render(rep: dict, source: str) -> str:
+    when = "all time"
+    if rep["since"] is not None:
+        day = datetime.fromtimestamp(rep["since"], timezone.utc)
+        when = f"last {rep['days']} days (since {day:%Y-%m-%d} UTC)"
+    lines = ["Friction report: real app sessions only. Simulated results are in evals/results/friction.json.",
+             f"Source: {source}", f"Window: {when}"]
+    if rep["ignored_not_app"]:
+        lines.append(f"Ignored {rep['ignored_not_app']} events that the app did not write.")
+    if not rep["sessions"]:
+        lines.append("No real sessions in this window. Nothing to report.")
+        return "\n".join(lines)
+    lines += [f"Sessions: {rep['sessions']}   with friction: {rep['sessions_with_friction']}   "
+              f"events: {rep['events']}", ""]
+    if not rep["findings"]:
+        lines.append("No friction signals found.")
+        return "\n".join(lines)
+    lines.append("Signals:")
+    for sig, n in sorted(rep["signals"].items(), key=lambda x: -x[1]):
+        lines.append(f"  {sig:<18} {n:>3}  {SIGNALS[sig]}")
+    lines += ["", "Agents to fix first:"] + [f"  {a:<14} {n:>3}" for a, n in rep["top_agents"]]
+    if rep["feedback_themes"]:
+        lines += ["", "Feedback themes:"] + [f"  {t:<14} {n:>3}" for t, n in rep["feedback_themes"].items()]
+    lines += ["", "Evidence:"] + [f"  {f['session']}  {f['signal']:<18} {f['agent']:<12} {f['evidence']}"
+                                  for f in rep["findings"]]
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    import json
+    from pathlib import Path
+
+    from tieout.events import LOG, GitHubStore, read
+
+    ap = argparse.ArgumentParser(prog="python -m tieout.friction",
+                                 description="Weekly friction report from real app sessions only.")
+    ap.add_argument("--from", dest="src", type=Path,
+                    help="a .jsonl file or a folder of them (for example a clone of the events repo)")
+    ap.add_argument("--days", type=int, default=7,
+                    help="sessions that started in the last N days (default 7)")
+    ap.add_argument("--all", action="store_true", help="every stored session")
+    ap.add_argument("--json", action="store_true", help="print the report as JSON")
+    a = ap.parse_args(argv)
+    days = None if a.all else a.days
+    store = None if a.src else GitHubStore.from_env(background=False)
+    if store is not None:
+        since_day = "" if days is None else \
+            f"{datetime.fromtimestamp(time.time() - days * 86400 - 86400, timezone.utc):%Y-%m-%d}"
+        try:
+            events, source = store.read_all(since_day), f"private repository {store.repo}"
+        except Exception as err:
+            print(f"Could not read the private events repository: {err}")
+            return 1
+    else:
+        src = a.src or LOG
+        events, source = read(src), str(src)
+    rep = weekly(events, days=days)
+    print(json.dumps(rep, indent=2) if a.json else render(rep, source))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
