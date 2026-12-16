@@ -1,0 +1,36 @@
+name: tester-report
+
+# Labels each new tester report by area and theme and thanks the tester.
+# The report text reaches the script only through an environment variable, never through the shell,
+# and the comment never repeats it.
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    if: contains(github.event.issue.labels.*.name, 'user-test')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the report
+        env:
+          BODY: ${{ github.event.issue.body }}
+          OUT: triage.json
+        run: python -m tieout.feedback action
+      - name: Label it, and thank the tester once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          ACTION: ${{ github.event.action }}
+        run: |
+          for l in $(jq -r '.labels[] | select(. != "user-test")' triage.json); do gh label create "$l" --force --color c5def5 >/dev/null; done
+          gh issue edit "$NUMBER" $(jq -r '.labels[] | "--add-label " + .' triage.json)
+          if [ "$ACTION" = "opened" ]; then gh issue comment "$NUMBER" --body "$(jq -r .comment triage.json)"; fi
