@@ -100,7 +100,11 @@ python -m evals.compare --deals 8  # same deals, several models: quality, rule-b
 
 Brokers, analysts and engineers are invited to [test it in 15 minutes](TESTING.md) on the live demo and
 [file a report](https://github.com/AKilalours/tieout/issues/new?template=user-test-report.yml).
+Each report is labeled by task and by the agent that owns it, and the [ranked fix list](docs/feedback.md)
+puts first what most testers raised.
+<!-- tester-reports:start -->
 Reports appear here exactly as written. None yet.
+<!-- tester-reports:end -->
 
 ## Honest limits
 
