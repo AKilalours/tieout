@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"asking_price\": 3250000, \"units\": 10, \"occupancy\": 1, \"noi\": 188681, \"cap_rate\": 0.0580556923076923, \"price_per_unit\": 325000, \"expense_ratio\": 0.374872443908451, \"dscr\": 1.17756905881951, \"comps_median_ppu\": 254745.5, \"ask_vs_comps\": 0.275783085471579, \"year_built\": 1906}, \"context\": {\"buyer\": \"value-add, renovates units as they turn\"}, \"text\": \"Hi Priya, I noticed your interest in value-add opportunities. 632 Sterling Place in Brooklyn is a 24-unit walk-up with full occupancy, prewar charm, and above-median pricing. The asking price is $3,250,000, with a cap rate of 5.8%. Let\\u2019s discuss if this aligns with your strategy. Kindly call or email for the full package.\"}"
+    }
+  ],
+  "content": "{\"scores\": {\n  \"personal\": 4,\n  \"supported\": 4,\n  \"ask\": 4,\n  \"respectful\": 5\n},\n\"reasons\": {\n  \"personal\": \"While the text mentions the buyer's interest in value-add opportunities, it does not specifically address any other known details about Priya.\",\n  \"supported\": \"The text provides some information about the property, but it does not back every claim with the given values (units, occupancy, asking price, cap rate).\",\n  \"ask\": \"The text suggests discussing the property's alignment with the buyer's strategy, but it does not provide a clear, easy next step for Priya.\",\n  \"respectful\": \"The text is respectful and does not show any signs of pressure or false urgency.\"\n}}",
+  "usage": {
+    "prompt_tokens": 479,
+    "prompt_tokens_details": {
+      "cached_tokens": 478
+    },
+    "completion_tokens": 184,
+    "total_tokens": 663
+  },
+  "seconds": 22.901
+}

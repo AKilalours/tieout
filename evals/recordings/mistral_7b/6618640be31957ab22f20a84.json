@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"asking_price\": 24800000, \"units\": 60, \"occupancy\": 0.95, \"noi\": 1143741, \"cap_rate\": 0.0461185887096774, \"price_per_unit\": 413333.333333333, \"expense_ratio\": 0.348750302495409, \"dscr\": 0.935443553288627, \"comps_median_ppu\": 332331.188997338, \"ask_vs_comps\": 0.243739218640247, \"year_built\": 1940}, \"context\": {\"buyer\": \"1031 exchange buyer on a deadline\"}, \"text\": \"Dear Omar, I came across a 24-unit walk-up in Brooklyn that might interest you. The property at 225 Park Place has 60 units, with 95.0% occupancy. The asking price is $24,800,000. I'd be happy to send over the full package if you're interested in learning more. Would you like to discuss further over the phone? Best regards, Firm\"}"
+    }
+  ],
+  "content": "{\"scores\": {\n  \"personal\": 3,\n  \"supported\": 1,\n  \"ask\": 2,\n  \"respectful\": 5\n},\n\"reasons\": {\n  \"personal\": \"The text does not provide specific details about the buyer's preferences or needs\",\n  \"supported\": \"No claims are backed by the provided values\",\n  \"ask\": \"There is no clear, easy next step provided\",\n  \"respectful\": \"No issues with being pushy or using false urgency\"\n}}",
+  "usage": {
+    "prompt_tokens": 501,
+    "prompt_tokens_details": {
+      "cached_tokens": 500
+    },
+    "completion_tokens": 120,
+    "total_tokens": 621
+  },
+  "seconds": 16.608
+}

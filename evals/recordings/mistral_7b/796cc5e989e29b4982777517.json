@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"asking_price\": 4450000, \"units\": 12, \"occupancy\": 1, \"noi\": 289332, \"cap_rate\": 0.0650184269662921, \"price_per_unit\": 370833.333333333, \"expense_ratio\": 0.367580327868853, \"dscr\": 1.318797258378, \"comps_median_ppu\": 447500, \"ask_vs_comps\": -0.171322160148976, \"year_built\": 2013}, \"context\": {\"buyer\": \"first-time multifamily buyer, needs hand-holding\"}, \"text\": \"Rafael,\\n\\nGiven your focus on stabilized assets, I wanted to introduce 527 Linwood Street in Brooklyn. This newer construction property is currently at full occupancy and priced below the median comparable sales.\\n\\nIt offers a strong profile, with an asking price of $4,450,000 and a 6.5%.\\n\\nI understand you are new to multifamily, so I am happy to provide detailed analysis. Would you prefer I send the full package, or would you be open to a quick introductory call next week?\"}"
+    }
+  ],
+  "content": "{\"scores\": {\n\"personal\": 4,\n\"supported\": 5,\n\"ask\": 4,\n\"respectful\": 5\n},\n\"reasons\": {\n\"personal\": \"While the text acknowledges the buyer's focus on stabilized assets, it does not provide specific details tailored to the buyer's needs as a first-time multifamily buyer.\",\n\"supported\": \"All claims are backed by the values given, such as the asking price and occupancy.\",\n\"ask\": \"While the text offers a clear next step (a quick introductory call), it also provides the option of sending a full package, which may confuse the recipient.\",\n\"respectful\": \"The text is respectful and does not exhibit any pressure or false urgency.\"\n}}",
+  "usage": {
+    "prompt_tokens": 514,
+    "prompt_tokens_details": {
+      "cached_tokens": 513
+    },
+    "completion_tokens": 172,
+    "total_tokens": 686
+  },
+  "seconds": 25.205
+}

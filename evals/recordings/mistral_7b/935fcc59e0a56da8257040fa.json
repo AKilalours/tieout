@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"asking_price\": 20800000, \"units\": 54, \"occupancy\": 0.981481481481482, \"noi\": 1182216, \"cap_rate\": 0.0568373076923077, \"price_per_unit\": 385185.185185185, \"expense_ratio\": 0.320746261196015, \"dscr\": 1.15285602952318, \"comps_median_ppu\": 302859.268707483, \"ask_vs_comps\": 0.271828948240699, \"year_built\": 1923}, \"context\": {\"address\": \"295 St Johns Place\", \"borough\": \"Brooklyn\"}, \"text\": \"295 St Johns Place, Brooklyn - Prewar gem\\nVery high occupancy, lean expenses\\nAbove median price per home, prewar construction\\nTight financing, strong NOI and DSCR\"}"
+    }
+  ],
+  "content": "{\"scores\": {\n  \"supported\": 4,\n  \"clarity\": 4,\n  \"specific\": 3,\n  \"tone\": 4\n},\n\"reasons\": {\n  \"supported\": \"While the text mentions high occupancy and lean expenses, it does not provide specific values for these claims.\",\n  \"clarity\": \"The text is generally clear, but the meaning of 'above median price per home' and 'prewar construction' may not be immediately understood without additional context.\",\n  \"specific\": \"The text mentions being a 'prewar gem' and 'tight financing', but it does not specify what makes this building unique or what the financing terms are.\",\n  \"tone\": \"The text is confident and professional, but it could be more salesy than appropriate for an institutional buyer.\"\n}\n}",
+  "usage": {
+    "prompt_tokens": 474,
+    "prompt_tokens_details": {
+      "cached_tokens": 473
+    },
+    "completion_tokens": 187,
+    "total_tokens": 661
+  },
+  "seconds": 24.008
+}

@@ -29,6 +29,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 LOG = Path("data/events/events.jsonl")
+
+
+def log_path() -> Path:
+    """Where events go, read when each event is written, so tests and tools can point it elsewhere
+    (TIEOUT_EVENTS_LOG). Test runs once wrote 29 one-click "sessions" into the real log."""
+    return Path(os.environ.get("TIEOUT_EVENTS_LOG") or LOG)
 TYPES = {"open_deal", "step_view", "regenerate", "edit_text", "override_number", "download_xlsx",
          "download_pptx", "upload_edited_xlsx", "thumbs_up", "thumbs_down", "feedback",
          "approve_email", "reject_email", "edit_email", "change_input", "ask", "done"}
@@ -47,7 +53,8 @@ def scrub(text: str) -> str:
 
 
 def log(session: str, type_: str, agent: str = "", target: str = "", text: str = "",
-        path: Path = LOG, ts: float | None = None, store: GitHubStore | None = None) -> dict:
+        path: Path | None = None, ts: float | None = None, store: GitHubStore | None = None) -> dict:
+    path = path or log_path()
     if type_ not in TYPES:
         raise ValueError(type_)
     e = {"session": session, "ts": ts if ts is not None else time.time(), "type": type_,
@@ -64,9 +71,10 @@ def log(session: str, type_: str, agent: str = "", target: str = "", text: str =
     return e
 
 
-def read(path: Path = LOG) -> list[dict]:
+def read(path: Path | None = None) -> list[dict]:
     """Events from one .jsonl file, or from every .jsonl file under a folder (a clone of the
     private events repo). Unreadable lines are skipped, never guessed."""
+    path = path or log_path()
     if not path.exists():
         return []
     files = sorted(path.rglob("*.jsonl")) if path.is_dir() else [path]
