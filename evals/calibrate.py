@@ -56,6 +56,21 @@ def unread(labels: list[dict], share: float = 0.8) -> list[str]:
     return out
 
 
+def pull(store=None) -> int:
+    """Bring testers' labels down from the private repository into evals/labels/."""
+    from tieout.events import GitHubStore
+    store = store or GitHubStore.from_env(background=False)
+    if store is None:
+        print("Set TIEOUT_EVENTS_REPO and TIEOUT_EVENTS_TOKEN (the hosted app's Secrets) to pull labels.")
+        return 0
+    files = store.read_files("labels")
+    LABELS.mkdir(parents=True, exist_ok=True)
+    for p, text in files.items():
+        (LABELS / Path(p).name).write_text(text)
+    print(f"Pulled {len(files)} labeller file(s): " + ", ".join(Path(p).stem for p in sorted(files)))
+    return len(files)
+
+
 def main(mode: str) -> dict:
     labels = human_labels()
     flat = unread(labels)
@@ -106,4 +121,8 @@ def main(mode: str) -> dict:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", default=os.environ.get("TIEOUT_LLM_MODE", "replay"))
-    main(ap.parse_args().mode)
+    ap.add_argument("--pull", action="store_true", help="first fetch testers' labels from the private repo")
+    a = ap.parse_args()
+    if a.pull:
+        pull()
+    main(a.mode)

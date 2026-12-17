@@ -211,6 +211,44 @@ class GitHubStore:
             return False
         return False
 
+    def put_file(self, path: str, text: str, message: str = "update") -> bool:
+        """Write one whole file (used for testers' labels). Never raises; False on failure."""
+        try:
+            with self._write:
+                sha = None
+                got, cur = self._send("GET", f"{self._url(path)}?ref={self.branch}", self._token, None,
+                                      self.timeout)
+                if got == 200:
+                    sha = cur.get("sha")
+                body = {"message": message, "branch": self.branch,
+                        "content": base64.b64encode(text.encode()).decode()}
+                if sha:
+                    body["sha"] = sha
+                status, _ = self._send("PUT", self._url(path), self._token, body, self.timeout)
+                self.last_error = "" if status in (200, 201) else f"HTTP {status}"
+                return status in (200, 201)
+        except Exception as err:
+            self.last_error = type(err).__name__
+            return False
+
+    def read_files(self, folder: str) -> dict[str, str]:
+        """Every file directly under folder/, as {path: text}. Empty when the folder is missing."""
+        status, tree = self._send("GET", f"{self.API}/repos/{self.repo}/git/trees/{self.branch}?recursive=1",
+                                  self._token, None, self.timeout)
+        if status != 200:
+            if status in (404, 409):
+                return {}
+            raise RuntimeError(f"could not list the events repository (HTTP {status})")
+        out = {}
+        for item in tree.get("tree", []):
+            p = item.get("path", "")
+            if item.get("type") == "blob" and p.startswith(folder.rstrip("/") + "/") and p.count("/") == 1:
+                got, blob = self._send("GET", f"{self.API}/repos/{self.repo}/git/blobs/{item['sha']}",
+                                       self._token, None, self.timeout)
+                if got == 200:
+                    out[p] = base64.b64decode(blob.get("content", "")).decode()
+        return out
+
     def read_all(self, since_day: str = "") -> list[dict]:
         """Every stored event, optionally only from sessions that started on or after since_day
         (YYYY-MM-DD). An empty or missing repository gives an empty list."""

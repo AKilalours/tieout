@@ -42,3 +42,29 @@ def test_tests_never_write_to_the_real_events_log():
     events.log("abc123def456", "open_deal", target="deal_01")
     assert Path(os.environ["TIEOUT_EVENTS_LOG"]).exists()
     assert (events.LOG.read_text() if events.LOG.exists() else None) == before
+
+
+def test_labelling_page_scores_and_saves(tmp_path, monkeypatch):
+    """The hosted labelling page: nothing is preselected, and a full score saves one text."""
+    import json
+    from pathlib import Path
+
+    from streamlit.testing.v1 import AppTest
+
+    root = Path(__file__).parent.parent
+    (tmp_path / "evals" / "results").mkdir(parents=True)
+    (tmp_path / "evals" / "results" / "judged_texts.json").write_text(json.dumps([
+        {"id": "a1", "kind": "deck_copy", "text": "Prewar walk-up", "deal": "d", "models": ["m"],
+         "values": {"asking_price": 8000000}, "context": {}}]))
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.syspath_prepend(str(root))
+    at = AppTest.from_file(str(root / "pages" / "2_Label_the_copy.py"), default_timeout=60).run()
+    at.text_input[0].input("Johnny").run()
+    assert at.button[0].disabled
+    for r in at.radio:
+        r.set_value(4)
+    at.run()
+    at.button[0].click().run()
+    assert not at.exception
+    saved = json.loads((tmp_path / "evals" / "labels" / "human-johnny.json").read_text())
+    assert len(saved) == 4 and {r["human"] for r in saved} == {4}

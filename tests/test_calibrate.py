@@ -44,3 +44,39 @@ def test_click_through_labels_are_refused(tmp_path, monkeypatch):
     (tmp_path / "human-x.json").write_text(json.dumps(rows))
     monkeypatch.setattr(calibrate, "LABELS", tmp_path)
     assert "not read" in calibrate.main("replay")["status"]
+
+
+class FakeRepo:
+    """Stands in for the GitHub contents API: path -> text."""
+
+    def __init__(self):
+        self.files = {}
+
+    def __call__(self, method, url, token, body, timeout):
+        import base64
+        path = url.split("/contents/")[-1].split("?")[0] if "/contents/" in url else None
+        if method == "PUT":
+            self.files[path] = base64.b64decode(body["content"]).decode()
+            return 201, {"content": {"sha": "x"}}
+        if method == "GET" and path is not None:
+            return (200, {"sha": "x"}) if path in self.files else (404, {})
+        if "/git/trees/" in url:
+            return 200, {"tree": [{"path": p, "type": "blob", "sha": p} for p in self.files]}
+        if "/git/blobs/" in url:
+            p = url.split("/git/blobs/")[-1]
+            return 200, {"content": base64.b64encode(self.files[p].encode()).decode()}
+        return 404, {}
+
+
+def test_testers_labels_round_trip_through_the_private_repo(tmp_path, monkeypatch):
+    """Hosted testers' labels are kept in the private repo and pulled down for calibration."""
+    from tieout.events import GitHubStore
+    repo = FakeRepo()
+    store = GitHubStore("me/events", "t", transport=repo, background=False)
+    rows = [{"id": "a", "kind": "deck_copy", "criterion": "tone", "human": 4, "labeller": "Johnny"}]
+    assert store.put_file("labels/human-johnny.json", json.dumps(rows))
+    assert store.put_file("labels/human-johnny.json", json.dumps(rows * 2))  # update, not a new file
+    store.add({"session": "s1", "ts": 0, "type": "open_deal"})  # sessions stay out of labels
+    monkeypatch.setattr(calibrate, "LABELS", tmp_path / "labels")
+    assert calibrate.pull(store) == 1
+    assert len(json.loads((tmp_path / "labels" / "human-johnny.json").read_text())) == 2
