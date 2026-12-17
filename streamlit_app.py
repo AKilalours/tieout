@@ -57,8 +57,19 @@ def model() -> LLM:
     return LLM(ModelConfig(cfg.base_url, os.environ.get("TIEOUT_REPLAY_MODEL", "llama3.1:8b")), mode="replay")
 
 
+def code_version() -> str:
+    """A fingerprint of the code that computes a deal. Part of the cache key: the hosted app once
+    kept serving results computed by the code before a fix (old lender floor, old status)."""
+    import hashlib
+    h = hashlib.sha256()
+    for p in sorted(Path("tieout").rglob("*")):
+        if p.suffix in (".py", ".html") and p.is_file():
+            h.update(p.read_bytes())
+    return h.hexdigest()[:12]
+
+
 @st.cache_data(show_spinner=False)
-def story(deal_dir: str, firm: str) -> tuple[str, dict]:
+def story(deal_dir: str, firm: str, version: str) -> tuple[str, dict]:
     dd = Path(deal_dir)
     r = run_deal(dd, WORK / dd.name, firm=firm, llm=model())
     v = view.build(r, dd, WORK / dd.name)
@@ -92,8 +103,8 @@ if S.get("opened") != deal_dir:
     track(S.session, "open_deal", target=Path(deal_dir).name)
     S.opened = deal_dir
 
-with st.spinner("Agents at work"):
-    html, r = story(deal_dir, firm)
+with st.spinner("Agents at work: reading the documents and building the deal (about 20 seconds the first time)"):
+    html, r = story(deal_dir, firm, code_version())
 # The story scrolls inside a screen-sized frame. A 5200px frame made each scene's "one screen
 # tall" 5200px, so the first scene filled the frame with its content far below and the rest were cut.
 components.html(html, height=880, scrolling=True)

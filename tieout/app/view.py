@@ -225,6 +225,9 @@ def global_view(deals_dir: Path = Path("data/deals"), out_dir: Path = Path("out"
         caught = all(EXPECTED_RULE.get(p, p) in rules for p in d["planted_errors"])
         deals.append({"address": d["address"], "layout": d["layout"].replace("_", " "),
                       "status": rv["status"], "planted": d["planted_errors"], "caught": caught})
+    if not deals and (res / "deals.json").exists():
+        # The hosted app has no out/ folder: use the portfolio the last eval run saved.
+        deals = json.loads((res / "deals.json").read_text())
     models = []
     for name, version in (("models_v1", "prompt v1"), ("models", "prompt v2")):
         p = res / f"{name}.json"
