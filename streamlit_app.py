@@ -94,7 +94,9 @@ if S.get("opened") != deal_dir:
 
 with st.spinner("Agents at work"):
     html, r = story(deal_dir, firm)
-components.html(html, height=5200, scrolling=False)
+# The story scrolls inside a screen-sized frame. A 5200px frame made each scene's "one screen
+# tall" 5200px, so the first scene filled the frame with its content far below and the rest were cut.
+components.html(html, height=880, scrolling=True)
 
 # ---------------------------------------------------------------- your turn
 st.markdown("### Your turn")
