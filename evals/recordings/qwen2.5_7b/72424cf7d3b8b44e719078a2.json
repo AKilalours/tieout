@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"asking_price\": 8000000, \"units\": 23, \"occupancy\": 0.956521739130435, \"noi\": 403195, \"cap_rate\": 0.050399375, \"price_per_unit\": 347826.086956522, \"expense_ratio\": 0.356839092927695, \"dscr\": 1.02227261832132, \"comps_median_ppu\": 171343.201754386, \"ask_vs_comps\": 1.02999642469106, \"year_built\": 1926}, \"context\": {\"buyer\": \"value-add, renovates units as they turn\"}, \"text\": \"Hi Jonah, I noticed your interest in value-add opportunities. 2026 Pacific Street in Brooklyn is a 24-unit walk-up with very high occupancy. The asking price is $8,000,000, with a cap rate of 5.0%. I can send you the full package. Let\\u2019s discuss if this aligns with your strategy. Firm\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"personal\": 3, \"supported\": 4, \"ask\": 2, \"respectful\": 5}, \"reasons\": {\"personal\": \"Doesn't tailor to the specific buyer's strategy.\", \"supported\": \"Cap rate is correct but no other values are used.\", \"ask\": \"The next step is not clear or easy.\", \"respectful\": \"Maintains a respectful tone.\"}}",
+  "usage": {
+    "prompt_tokens": 474,
+    "prompt_tokens_details": {
+      "cached_tokens": 168
+    },
+    "completion_tokens": 88,
+    "total_tokens": 562
+  },
+  "seconds": 9.87
+}

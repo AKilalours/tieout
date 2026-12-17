@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"asking_price\": 14550000, \"units\": 48, \"occupancy\": 0.9375, \"noi\": 851576, \"cap_rate\": 0.058527560137457, \"price_per_unit\": 303125, \"expense_ratio\": 0.383348491782576, \"dscr\": 1.18714016087852, \"comps_median_ppu\": 302859.268707483, \"ask_vs_comps\": 0.000877408486295028, \"year_built\": 1932}, \"context\": {\"buyer\": \"first-time multifamily buyer, needs hand-holding\"}, \"text\": \"Dear Rafael,\\n\\nGiven your interest in stabilized multifamily assets, I wanted to introduce 3031 Brighton 14 Street in Brooklyn. This prewar building offers 48 units and is priced at $14,550,000.\\n\\nI understand that buying can be complex, and I am here to provide the guidance you need. Would you prefer a quick call to discuss the details, or should I send the full package for your review? No pressure either way.\\n\\nBest,\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"personal\": 4, \"supported\": 5, \"ask\": 5, \"respectful\": 5}, \"reasons\": {\"personal\": \"Could be more tailored to the buyer's needs.\", \"supported\": \"All claims are backed by the values given.\", \"ask\": \"Clear next steps provided.\", \"respectful\": \"Respects the buyer's decision-making process.\"}}",
+  "usage": {
+    "prompt_tokens": 489,
+    "prompt_tokens_details": {
+      "cached_tokens": 168
+    },
+    "completion_tokens": 84,
+    "total_tokens": 573
+  },
+  "seconds": 7.254
+}

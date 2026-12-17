@@ -57,12 +57,24 @@ def build(facts: list[Fact], firm: str, address: str, path: Path, comps: list | 
     # Rent roll tab: one row per unit, values typed from the documents.
     ws = wb[rr_t]
     header(ws, 1, ["Unit", "Status", "In-place rent", "Market rent", "Source"])
-    units = [x for x in facts if x.key.startswith("unit_") and x.key.endswith("_in_place_rent")]
-    for i, u in enumerate(units, 2):
+    # Rows in document order; a unit's market rent fact follows its in-place rent fact, so a
+    # duplicated unit keeps each row's own market rent.
+    pairs: list[list] = []
+    for x in facts:
+        if x.key.startswith("unit_") and x.key.endswith("_in_place_rent"):
+            pairs.append([x, None])
+        elif (x.key.startswith("unit_") and x.key.endswith("_market_rent") and pairs
+              and pairs[-1][1] is None and pairs[-1][0].key[:-len("_in_place_rent")]
+              == x.key[:-len("_market_rent")]):
+            pairs[-1][1] = x
+    units = [p[0] for p in pairs]
+    for i, (u, mk) in enumerate(pairs, 2):
         label = u.key[len("unit_"):-len("_in_place_rent")].upper()
         ws.cell(i, 1, label)
         ws.cell(i, 2, "Occupied" if u.value > 0 else "Vacant")
         ws.cell(i, 3, int(u.value)).font = INPUT
+        if mk is not None:
+            ws.cell(i, 4, int(mk.value)).font = INPUT
         c = u.citation
         ws.cell(i, 5, f"{c.file} {c.sheet or ''}{('!' + c.cell) if c.cell else ''}"
                       f"{(' p.' + str(c.page)) if c.page else ''}".strip())
@@ -78,7 +90,7 @@ def build(facts: list[Fact], firm: str, address: str, path: Path, comps: list | 
         ws.cell(s + j, 2, formula)
         cells[k] = _ref(rr_t, f"B{s + j}")
     ws.cell(s + 5, 1, "Market rent (monthly, as documented)").font = Font(bold=True)
-    ws.cell(s + 5, 2, int(f["monthly_market_total"].value)).font = INPUT
+    ws.cell(s + 5, 2, f"=SUM(D2:D{last})")
     cells["market_monthly"] = _ref(rr_t, f"B{s + 5}")
 
     # T-12 tab: annual totals as documented, with the source of each.

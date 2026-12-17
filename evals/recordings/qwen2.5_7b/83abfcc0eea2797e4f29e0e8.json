@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"asking_price\": 20800000, \"units\": 54, \"occupancy\": 0.981481481481482, \"noi\": 1182216, \"cap_rate\": 0.0568373076923077, \"price_per_unit\": 385185.185185185, \"expense_ratio\": 0.320746261196015, \"dscr\": 1.15285602952318, \"comps_median_ppu\": 302859.268707483, \"ask_vs_comps\": 0.271828948240699, \"year_built\": 1923}, \"context\": {\"buyer\": \"value-add, renovates units as they turn\"}, \"text\": \"Hi Lena, I came across a value-add opportunity in Brooklyn that aligns with your investment strategy. The property at 295 St Johns Place has 54 units, with 98.1% occupancy and 1 vacant homes. The asking price is $20,800,000. I'd be happy to share the full package with you. Would you like to discuss further over the phone? Best, Firm\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"personal\": 3, \"supported\": 4, \"ask\": 5, \"respectful\": 5}, \"reasons\": {\"personal\": \"Doesn't tailor to the specific buyer's strategy.\", \"supported\": \"Lacks specific financial backing for claims.\", \"ask\": \"Clear next step provided.\", \"respectful\": \"Respects the reader without pressure.\"}}",
+  "usage": {
+    "prompt_tokens": 491,
+    "prompt_tokens_details": {
+      "cached_tokens": 394
+    },
+    "completion_tokens": 82,
+    "total_tokens": 573
+  },
+  "seconds": 7.137
+}

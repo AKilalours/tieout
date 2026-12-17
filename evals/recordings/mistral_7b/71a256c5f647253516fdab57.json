@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"asking_price\": 7600000, \"units\": 18, \"occupancy\": 0.944444444444444, \"noi\": 452223, \"cap_rate\": 0.0595030263157895, \"price_per_unit\": 422222.222222222, \"expense_ratio\": 0.339539862919868, \"dscr\": 1.20692596902014, \"comps_median_ppu\": 341981.771255061, \"ask_vs_comps\": 0.234633707734427, \"year_built\": 2025}, \"context\": {\"buyer\": \"value-add, renovates units as they turn\"}, \"text\": \"Hi Jonah, I came across a 24-unit walk-up in Brooklyn that might interest you. The property at 69 Hope Street has a healthy occupancy rate and lean expenses. The asking price is $7,600,000, which is above the median of recorded nearby sales. I'd love to send over the full package and discuss further. Would you be available for a call to review? Best, Firm\"}"
+    }
+  ],
+  "content": "{\"scores\": {\n\"personal\": 4,\n\"supported\": 4,\n\"ask\": 3,\n\"respectful\": 5\n},\n\"reasons\": {\n\"personal\": \"While the text mentions a specific property, it does not provide enough details about the property's fit for the buyer's value-add strategy.\",\n\"supported\": \"The text provides some information about the property's occupancy and expenses, but it does not back up the claim about the asking price being above the median of nearby sales.\",\n\"ask\": \"The text invites the buyer to a call, but it does not provide a clear, easy next step for the buyer to take in the text itself.\",\n\"respectful\": \"The text is respectful and does not use pressure or false urgency.\"\n}}",
+  "usage": {
+    "prompt_tokens": 506,
+    "prompt_tokens_details": {
+      "cached_tokens": 505
+    },
+    "completion_tokens": 177,
+    "total_tokens": 683
+  },
+  "seconds": 23.35
+}

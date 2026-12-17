@@ -15,7 +15,7 @@ from tieout.llm import LLM, ModelConfig
 from tieout.pipeline import run_deal
 
 # The demo shows the recorded answers of the best measured model; nothing is generated here.
-SITE_VERSION = 2  # bump when the deck or page data changes, so cached deals rebuild
+SITE_VERSION = 4  # bump when the deck or page data changes, so cached deals rebuild
 REPLAY = ModelConfig("http://localhost:11434/v1", "llama3.1:8b")
 
 deals = [a for a in sys.argv[1:] if not a.startswith("--")] or ["deal_01"]

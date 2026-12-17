@@ -16,7 +16,7 @@ CLAIM = re.compile(r"<!--claim:([a-z0-9_.]+)-->(.*?)<!--/claim-->")
 
 def results() -> dict:
     out = {}
-    for name in ("latest", "models", "models_v1", "friction"):
+    for name in ("latest", "models", "models_v1", "friction", "dealroom", "calibration"):
         p = Path("evals/results") / f"{name}.json"
         if p.exists():
             out[name] = json.loads(p.read_text())

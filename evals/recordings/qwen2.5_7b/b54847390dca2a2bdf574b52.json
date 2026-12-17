@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"units\": 60, \"occupied\": 57, \"vacant\": 3, \"in_place_monthly\": 148885, \"occupancy\": 0.95, \"market_monthly\": 209920, \"gpr\": 1895655, \"egi\": 1756225, \"opex\": 612484, \"noi\": 1143741, \"asking_price\": 24800000, \"units_pf\": 60, \"noi_pf\": 1143741, \"cap_rate\": 0.0461185887096774, \"price_per_unit\": 413333.333333333, \"expense_ratio\": 0.348750302495409, \"grm\": 13.0825493035389, \"ltv\": 0.65, \"loan\": 16120000, \"rate\": 0.065, \"amort_years\": 30, \"annual_debt_service\": 1222672.38464479, \"dscr\": 0.935443553288627, \"debt_yield\": 0.0709516749379653, \"value_at_450bp\": 25416466.6666667, \"cap_450bp\": 0.045, \"value_at_475bp\": 24078757.8947368, \"cap_475bp\": 0.0475, \"value_at_500bp\": 22874820, \"cap_500bp\": 0.05, \"value_at_525bp\": 21785542.8571429, \"cap_525bp\": 0.0525, \"value_at_550bp\": 20795290.9090909, \"cap_550bp\": 0.055, \"value_at_575bp\": 19891147.826087, \"cap_575bp\": 0.0575, \"value_at_600bp\": 19062350, \"cap_600bp\": 0.06, \"value_at_625bp\": 18299856, \"cap_625bp\": 0.0625, \"value_at_650bp\": 17596015.3846154, \"cap_650bp\": 0.065, \"comp_1_units\": 56, \"comp_1_price\": 6704958, \"comp_1_ppu\": 119731.392857143, \"comp_2_units\": 51, \"comp_2_price\": 30000000, \"comp_2_ppu\": 588235.294117647, \"comp_3_units\": 49, \"comp_3_price\": 13500000, \"comp_3_ppu\": 275510.204081633, \"comp_4_units\": 47, \"comp_4_price\": 8905820, \"comp_4_ppu\": 189485.531914894, \"comp_5_units\": 69, \"comp_5_price\": 26851500, \"comp_5_ppu\": 389152.173913043, \"comp_6_units\": 52, \"comp_6_price\": 39000000, \"comp_6_ppu\": 750000, \"comps_median_ppu\": 332331.188997338, \"comps_implied_value\": 19939871.3398403, \"ask_vs_comps\": 0.243739218640247, \"year_built\": 1940, \"res_area_sqft\": 60450, \"floors\": 6}, \"context\": {\"buyer\": \"1031 exchange buyer on a deadline\"}, \"text\": \"Dear Omar, I came across a 24-unit walk-up in Brooklyn that might interest you. The property at 225 Park Place has 60 units, with 95.0% occupancy. The asking price is $24,800,000. I'd be happy to send over the full package if you're interested in learning more. Would you like to discuss further over the phone? Best regards, Firm\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"personal\": 1, \"supported\": 2, \"ask\": 3, \"respectful\": 5}, \"reasons\": {\"personal\": \"Mass mail content, not tailored to the buyer.\", \"supported\": \"Lacks supporting values, e.g., occupancy, GPR.\", \"ask\": \"Suggests a phone call, but no clear next step.\", \"respectful\": \"Respects the buyer's time and interest.\"}}",
+  "usage": {
+    "prompt_tokens": 1388,
+    "prompt_tokens_details": {
+      "cached_tokens": 65
+    },
+    "completion_tokens": 96,
+    "total_tokens": 1484
+  },
+  "seconds": 15.51
+}

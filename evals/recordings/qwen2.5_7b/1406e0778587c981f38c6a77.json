@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"asking_price\": 3250000, \"units\": 10, \"occupancy\": 1, \"noi\": 188681, \"cap_rate\": 0.0580556923076923, \"price_per_unit\": 325000, \"expense_ratio\": 0.374872443908451, \"dscr\": 1.17756905881951, \"comps_median_ppu\": 254745.5, \"ask_vs_comps\": 0.275783085471579, \"year_built\": 1906}, \"context\": {\"buyer\": \"value-add, renovates units as they turn\"}, \"text\": \"Hi Priya, I noticed your interest in value-add opportunities. 632 Sterling Place in Brooklyn is a 24-unit walk-up with full occupancy, prewar charm, and above-median pricing. The asking price is $3,250,000, with a cap rate of 5.8%. Let\\u2019s discuss if this aligns with your strategy. Kindly call or email for the full package.\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"personal\": 3, \"supported\": 4, \"ask\": 2, \"respectful\": 5}, \"reasons\": {\"personal\": \"Doesn't tailor to the specific buyer's strategy.\", \"supported\": \"Cap rate is correct but no other values are used.\", \"ask\": \"The ask is vague and not clear.\", \"respectful\": \"Maintains a polite tone.\"}}",
+  "usage": {
+    "prompt_tokens": 458,
+    "prompt_tokens_details": {
+      "cached_tokens": 168
+    },
+    "completion_tokens": 87,
+    "total_tokens": 545
+  },
+  "seconds": 7.965
+}

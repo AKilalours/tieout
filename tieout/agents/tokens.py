@@ -7,6 +7,8 @@ deal in words, so there is no figure in the prompt to copy.
 
 from __future__ import annotations
 
+from tieout.cre.checks import MIN_DSCR
+
 TOKENS = [
     ("homes", "units", "count"), ("occupancy", "occupancy", "pct"),
     ("vacant homes", "vacant", "count"), ("net operating income", "noi", "usd"),
@@ -41,5 +43,5 @@ def in_words(values: dict) -> dict[str, str]:
         out["age"] = "prewar" if yb < 1945 else "postwar" if yb < 1980 else "newer construction"
     dscr = values.get("dscr")
     if dscr is not None:
-        out["financing"] = "comfortable" if dscr >= 1.25 else "tight at the assumed loan"
+        out["financing"] = "comfortable" if dscr >= float(MIN_DSCR) else "tight at the assumed loan"
     return out

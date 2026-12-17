@@ -1,0 +1,31 @@
+{
+  "agent": "outreach",
+  "messages": [
+    {
+      "role": "system",
+      "content": "(prompt v2) You draft a short first-touch email from a commercial real estate broker to\none buyer. This is the first contact about this deal: do not claim past conversations.\nTo mention a figure, copy a token from \"tokens\" exactly, braces included. Never write other\ndigits or number words. Facts about the buyer you may repeat as given.\nPersonalize with the buyer's style and history. One clear ask: a call or the full package.\nUnder 120 words, no pressure. Both keys are required and the body must not be empty.\nReply with JSON only: {\"subject\": \"...\", \"body\": \"...\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\"buyer\": {\"name\": \"Lena Rowe\", \"company\": \"Bluestone Holdings\", \"style\": \"value-add, renovates units as they turn\", \"last_deal_note\": \"asked to see more stabilized buildings\"}, \"deal\": {\"address\": \"545 Ocean Parkway\", \"borough\": \"Brooklyn\"}, \"signature\": \"Firm\", \"tokens\": {\"homes\": \"{units|count}\", \"occupancy\": \"{occupancy|pct}\", \"vacant homes\": \"{vacant|count}\", \"net operating income\": \"{noi|usd}\", \"asking price\": \"{asking_price|usd}\", \"price per home\": \"{price_per_unit|usd}\", \"cap rate\": \"{cap_rate|pct}\", \"expense ratio\": \"{expense_ratio|pct}\", \"year built\": \"{year_built|year}\", \"median price per home of recorded nearby sales\": \"{comps_median_ppu|usd}\", \"debt service coverage\": \"{dscr|mult}\"}, \"how it looks\": {\"occupancy\": \"very high\", \"expenses\": \"typical\", \"price vs recorded sales\": \"below the median\", \"age\": \"postwar\", \"financing\": \"tight at the assumed loan\"}}"
+    },
+    {
+      "role": "assistant",
+      "content": ""
+    },
+    {
+      "role": "user",
+      "content": "That was not valid JSON (Expecting value: line 1 column 1 (char 0)). Reply with the JSON object only."
+    }
+  ],
+  "content": "{\n  \"subject\": \"545 Ocean Parkway: Value-Add Opportunity in Brooklyn\",\n  \"body\": \"Hi Lena,\\n\\nGiven Bluestone's focus on value-add renovations, I wanted to introduce 545 Ocean Parkway. This postwar building in Brooklyn is priced below the median, offering a compelling entry point. The asking price is {asking_price|usd}.\\n\\nI understand you often look for stabilized",
+  "usage": {
+    "prompt_tokens": 444,
+    "prompt_tokens_details": {
+      "cached_tokens": 403
+    },
+    "completion_tokens": 800,
+    "total_tokens": 1244
+  },
+  "seconds": 16.814
+}

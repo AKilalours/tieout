@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"units\": 18, \"occupied\": 17, \"vacant\": 1, \"in_place_monthly\": 57359, \"occupancy\": 0.944444444444444, \"market_monthly\": 63313, \"gpr\": 723270, \"egi\": 684709, \"opex\": 232486, \"noi\": 452223, \"asking_price\": 7600000, \"units_pf\": 18, \"noi_pf\": 452223, \"cap_rate\": 0.0595030263157895, \"price_per_unit\": 422222.222222222, \"expense_ratio\": 0.339539862919868, \"grm\": 10.5078324830285, \"ltv\": 0.65, \"loan\": 4940000, \"rate\": 0.065, \"amort_years\": 30, \"annual_debt_service\": 374689.924326629, \"dscr\": 1.20692596902014, \"debt_yield\": 0.0915431174089069, \"value_at_450bp\": 10049400, \"cap_450bp\": 0.045, \"value_at_475bp\": 9520484.21052632, \"cap_475bp\": 0.0475, \"value_at_500bp\": 9044460, \"cap_500bp\": 0.05, \"value_at_525bp\": 8613771.42857143, \"cap_525bp\": 0.0525, \"value_at_550bp\": 8222236.36363636, \"cap_550bp\": 0.055, \"value_at_575bp\": 7864747.82608696, \"cap_575bp\": 0.0575, \"value_at_600bp\": 7537050, \"cap_600bp\": 0.06, \"value_at_625bp\": 7235568, \"cap_625bp\": 0.0625, \"value_at_650bp\": 6957276.92307692, \"cap_650bp\": 0.065, \"comp_1_units\": 19, \"comp_1_price\": 7700000, \"comp_1_ppu\": 405263.157894737, \"comp_2_units\": 13, \"comp_2_price\": 3623105, \"comp_2_ppu\": 278700.384615385, \"comp_3_units\": 14, \"comp_3_price\": 6650000, \"comp_3_ppu\": 475000, \"comp_4_units\": 18, \"comp_4_price\": 5000000, \"comp_4_ppu\": 277777.777777778, \"comp_5_units\": 19, \"comp_5_price\": 3000000, \"comp_5_ppu\": 157894.736842105, \"comp_6_units\": 22, \"comp_6_price\": 11077000, \"comp_6_ppu\": 503500, \"comps_median_ppu\": 341981.771255061, \"comps_implied_value\": 6155671.88259109, \"ask_vs_comps\": 0.234633707734427, \"year_built\": 2025, \"res_area_sqft\": 18867, \"floors\": 6}, \"context\": {\"address\": \"69 Hope Street\", \"borough\": \"Brooklyn\"}, \"text\": \"Newer construction building at 69 Hope Street in Brooklyn\\nHealthy occupancy rate today\\nOffered at a {cap_rate|pct} cap rate\\nLean expenses support strong net operating income\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"supported\": 3, \"clarity\": 4, \"specific\": 2, \"tone\": 4}, \"reasons\": {\"supported\": \"Uses a cap rate but doesn't provide supporting financials.\", \"clarity\": \"Clear to understand, but could be more direct.\", \"specific\": \"Lacks specific strengths of the building, focusing on generic financials.\", \"tone\": \"Professional, but the use of a cap rate without context feels slightly salesy.\"}}",
+  "usage": {
+    "prompt_tokens": 1325,
+    "prompt_tokens_details": {
+      "cached_tokens": 65
+    },
+    "completion_tokens": 103,
+    "total_tokens": 1428
+  },
+  "seconds": 14.763
+}

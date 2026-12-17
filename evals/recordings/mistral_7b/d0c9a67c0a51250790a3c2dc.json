@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"asking_price\": 14550000, \"units\": 48, \"occupancy\": 0.9375, \"noi\": 851576, \"cap_rate\": 0.058527560137457, \"price_per_unit\": 303125, \"expense_ratio\": 0.383348491782576, \"dscr\": 1.18714016087852, \"comps_median_ppu\": 302859.268707483, \"ask_vs_comps\": 0.000877408486295028, \"year_built\": 1932}, \"context\": {\"address\": \"3031 Brighton 14 Street\", \"borough\": \"Brooklyn\"}, \"text\": \"Prewar building in sought-after Brooklyn.\\nHealthy occupancy provides immediate income.\\nPriced near the median comparable sales.\\nAssumed financing is tight at the loan.\"}"
+    }
+  ],
+  "content": "{\"scores\": {\n    \"supported\": 4,\n    \"clarity\": 4,\n    \"specific\": 4,\n    \"tone\": 4\n},\n\"reasons\": {\n    \"supported\": \"While the text mentions 'comparable sales', it does not provide specific sources or evidence for this claim.\",\n    \"clarity\": \"The text is generally clear, but the mention of 'assumed financing' may be confusing to some readers.\",\n    \"specific\": \"While the text mentions the building being in Brooklyn and having a healthy occupancy, it does not provide specific details about the building's strengths beyond its location.\",\n    \"tone\": \"The text is somewhat confident and professional, but the mention of 'tight at the loan' could be perceived as slightly salesy.\"\n}}",
+  "usage": {
+    "prompt_tokens": 448,
+    "prompt_tokens_details": {
+      "cached_tokens": 410
+    },
+    "completion_tokens": 179,
+    "total_tokens": 627
+  },
+  "seconds": 26.11
+}

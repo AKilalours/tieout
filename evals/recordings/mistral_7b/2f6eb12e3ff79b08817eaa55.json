@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"asking_price\": 3250000, \"units\": 10, \"occupancy\": 1, \"noi\": 188681, \"cap_rate\": 0.0580556923076923, \"price_per_unit\": 325000, \"expense_ratio\": 0.374872443908451, \"dscr\": 1.17756905881951, \"comps_median_ppu\": 254745.5, \"ask_vs_comps\": 0.275783085471579, \"year_built\": 1906}, \"context\": {\"buyer\": \"value-add, renovates units as they turn\"}, \"text\": \"Hi Priya, I came across a 24-unit walk-up in Brooklyn that might interest you. The property at 632 Sterling Place is a prewar building with typical expenses and full occupancy. The asking price is $3,250,000, which is above the median of recorded nearby sales. I'd be happy to send over the full package if you're interested in learning more. Would you like to discuss further over the phone? Best, [Firm]\"}"
+    }
+  ],
+  "content": "{\"scores\": {\n  \"personal\": 4,\n  \"supported\": 3,\n  \"ask\": 4,\n  \"respectful\": 5\n},\n\"reasons\": {\n  \"personal\": \"While the text mentions a specific property, it does not provide enough personalized information about the property's fit for the buyer's value-add strategy.\",\n  \"supported\": \"The text does not provide specific details or data to support the claims about the property's expenses, occupancy, or asking price.\",\n  \"ask\": \"While the text does ask for a response, it could be more specific about the next step, such as setting up a viewing or providing more detailed information.\",\n  \"respectful\": \"The text is respectful and does not use any pressure or false urgency.\"\n}}",
+  "usage": {
+    "prompt_tokens": 485,
+    "prompt_tokens_details": {
+      "cached_tokens": 174
+    },
+    "completion_tokens": 180,
+    "total_tokens": 665
+  },
+  "seconds": 16.23
+}

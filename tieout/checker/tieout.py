@@ -23,6 +23,7 @@ from tieout.cre.checks import check_cap_rate, check_dscr, check_expense_ratio
 from tieout.deck.fmt import FORMATS
 from tieout.ledger import Fact
 
+RENT = "_in_place_rent"
 NUMBER = re.compile(r"\$?\d[\d,]*(?:\.\d+)?(?:%|x)?")
 
 
@@ -88,8 +89,8 @@ def _kind(m: dict) -> str:
 def check_documents(facts: list[Fact], prop: dict, intake: dict) -> list[Item]:
     f = {x.key: x.value for x in facts}
     items: list[Item] = []
-    unit_keys = Counter(x.key for x in facts if x.key.startswith("unit_"))
-    dups = sorted(k[5:-14].upper() for k, c in unit_keys.items() if c > 1)
+    unit_keys = Counter(x.key for x in facts if x.key.startswith("unit_") and x.key.endswith(RENT))
+    dups = sorted(k[5:-len(RENT)].upper() for k, c in unit_keys.items() if c > 1)
     if dups:
         items.append(Item(category="consistency", severity="block", rule="duplicate_unit",
                           message=f"unit {', '.join(dups)} appears more than once in the rent roll"))
@@ -118,11 +119,57 @@ def check_documents(facts: list[Fact], prop: dict, intake: dict) -> list[Item]:
         if "review" in note or "MISMATCH" in note:
             items.append(Item(category="review", severity="warn", rule="intake_unreadable",
                               message=note))
-    low = [x for x in facts if x.confidence < 1]
+    # One entry per document row: a repaired row's market rent shares the row's repair.
+    if prop.get("regulation") == "stabilized":
+        items.append(Item(category="review", severity="warn", rule="rent_stabilized",
+                          message="the state lists this building as having rent-stabilized units, and the "
+                                  "rent roll does not say which; ask the seller for the registration "
+                                  "before pricing any rent upside"))
+    low = [x for x in facts if x.confidence < 1 and not x.key.endswith("_market_rent")]
     if low:
-        items.append(Item(category="review", severity="info", rule="low_confidence_reads",
-                          message=f"{len(low)} values were repaired or partly read; spot-check them",
-                          evidence={"keys": [x.key for x in low][:10]}))
+        named = [_where(x) for x in low]
+        items.append(Item(category="review", severity="warn", rule="low_confidence_reads",
+                          message=f"{len(low)} values were repaired or partly read; spot-check "
+                                  + "; ".join(named[:6]) + (" and more" if len(named) > 6 else ""),
+                          evidence={"keys": [x.key for x in low], "where": named}))
+    return items
+
+
+def _where(x: Fact) -> str:
+    """A human pointer to a fact: what it is and where in which document."""
+    c = x.citation
+    what = (f"unit {x.key[5:-len(RENT)].upper()} rent" if x.key.endswith(RENT)
+            else x.key.replace("_", " "))
+    at = c.file + (f" p.{c.page}" if c.page else "") + (f" {c.sheet}!{c.cell}" if c.cell else "")
+    return f"{what} ({at})"
+
+
+def check_typed(workbook: Path, cells: dict[str, str], manifest: list[dict],
+                facts: list[Fact]) -> list[Item]:
+    """A number on a slide may sit in a typed cell only if a document states it as is.
+
+    Totals, counts and ratios must be formulas, so the trace can show what they add up.
+    Recorded sales (public record) and labelled assumptions are allowed inputs.
+    """
+    from openpyxl import load_workbook
+    wb = load_workbook(workbook)
+    documented = {Decimal(str(x.value)) for x in facts if x.citation.kind != "computed"}
+    items = []
+    for m in manifest:
+        k = m["metric"]
+        ref = cells.get(k)
+        if not ref or k.startswith(("comp_", "cap_")):
+            continue
+        sheet, addr = ref.rsplit("!", 1)
+        v = wb[sheet.strip("'")][addr].value
+        if isinstance(v, str) and v.startswith("="):
+            continue
+        if isinstance(v, (int, float)) and Decimal(str(v)) in documented:
+            continue
+        items.append(Item(category="tie_out", severity="block", rule="typed_number",
+                          message=f"slide {m['slide']}: {m['text']} ({k}) is typed into {ref}, "
+                                  "not a formula and not a documented value",
+                          evidence={"metric": k, "cell": ref, "value": v}))
     return items
 
 
@@ -130,7 +177,7 @@ def check_market(values: dict[str, float]) -> list[Item]:
     found = (check_cap_rate(Decimal(str(values["cap_rate"])))
              + check_expense_ratio(Decimal(str(values["expense_ratio"])))
              + check_dscr(Decimal(str(values["dscr"]))))
-    return [Item(category="market", severity="info", rule=x.rule, message=x.message) for x in found]
+    return [Item(category="market", severity=x.severity, rule=x.rule, message=x.message) for x in found]
 
 
 def review_sheet(items: list[Item]) -> dict:

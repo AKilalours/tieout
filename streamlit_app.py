@@ -90,7 +90,8 @@ with a:
     drafts = S.drafts.setdefault(deal_dir, r["emails"])
     for i, d in enumerate(drafts):
         cols = st.columns([5, 1, 1])
-        cols[0].markdown(f"**{d['buyer']}** · {d['company']} — {d['subject']}  \n`{d['status']}`")
+        cols[0].markdown(f"**{d['buyer']}** · {d['company']} — {d['subject']}  \n`{d['status']}`"
+                         + (f" · {d['hold_reason']}" if d.get("hold_reason") else ""))
         if d["status"] == "awaiting approval":
             if cols[1].button("Approve", key=f"a{i}", disabled=not who.strip()):
                 drafts[i] = outreach.approve(d, who)

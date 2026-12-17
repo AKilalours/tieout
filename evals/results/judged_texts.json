@@ -1,0 +1,1023 @@
+[
+  {
+    "id": "05997bcae6b0",
+    "kind": "buyer_email",
+    "text": "Priya,\n\nGiven Atlas Capital's focus on value-add properties, I wanted to introduce 632 Sterling Place in Brooklyn. This prewar building presents a compelling opportunity for renovation and repositioning.\n\nIt is currently listed at $3,250,000, and the financials show a 5.8%.\n\nI understand you are selective, so I am not pushing for a quick decision. Would you prefer to review the full package, or would you be open to a brief call next week to discuss the potential here?",
+    "deal": "deal_01",
+    "models": [
+      "local-gemma4"
+    ],
+    "values": {
+      "asking_price": 3250000,
+      "units": 10,
+      "occupancy": 1,
+      "noi": 188681,
+      "cap_rate": 0.0580556923076923,
+      "price_per_unit": 325000,
+      "expense_ratio": 0.374872443908451,
+      "dscr": 1.17756905881951,
+      "comps_median_ppu": 254745.5,
+      "ask_vs_comps": 0.275783085471579,
+      "year_built": 1906
+    },
+    "context": {
+      "buyer": "value-add, renovates units as they turn"
+    }
+  },
+  {
+    "id": "0ca3cbf900ae",
+    "kind": "buyer_email",
+    "text": "Hi Rafael, I noticed you're looking for a stabilized multifamily investment. 527 Linwood Street in Brooklyn offers full occupancy, typical expenses, and is priced below the median. Let's discuss how this could fit your needs. Can we set up a call to go over the full package?",
+    "deal": "deal_04",
+    "models": [
+      "local-qwen"
+    ],
+    "values": {
+      "asking_price": 4450000,
+      "units": 12,
+      "occupancy": 1,
+      "noi": 289332,
+      "cap_rate": 0.0650184269662921,
+      "price_per_unit": 370833.333333333,
+      "expense_ratio": 0.367580327868853,
+      "dscr": 1.318797258378,
+      "comps_median_ppu": 447500,
+      "ask_vs_comps": -0.171322160148976,
+      "year_built": 2013
+    },
+    "context": {
+      "buyer": "first-time multifamily buyer, needs hand-holding"
+    }
+  },
+  {
+    "id": "0cf9633481fa",
+    "kind": "deck_copy",
+    "text": "Newer construction in desirable Brooklyn.\nAchieving full occupancy today.\nPriced below the median sales.\nComfortable financing is supported.",
+    "deal": "deal_04",
+    "models": [
+      "local-gemma4"
+    ],
+    "values": {
+      "asking_price": 4450000,
+      "units": 12,
+      "occupancy": 1,
+      "noi": 289332,
+      "cap_rate": 0.0650184269662921,
+      "price_per_unit": 370833.333333333,
+      "expense_ratio": 0.367580327868853,
+      "dscr": 1.318797258378,
+      "comps_median_ppu": 447500,
+      "ask_vs_comps": -0.171322160148976,
+      "year_built": 2013
+    },
+    "context": {
+      "address": "527 Linwood Street",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "0df5ded11d2c",
+    "kind": "deck_copy",
+    "text": "2026 Pacific Street, Brooklyn - Prewar gem\nVery high occupancy, typical expenses\nAbove median price per home, prewar construction\nTight financing, strong NOI and DSCR",
+    "deal": "deal_03",
+    "models": [
+      "local-qwen"
+    ],
+    "values": {
+      "asking_price": 8000000,
+      "units": 23,
+      "occupancy": 0.956521739130435,
+      "noi": 403195,
+      "cap_rate": 0.050399375,
+      "price_per_unit": 347826.086956522,
+      "expense_ratio": 0.356839092927695,
+      "dscr": 1.02227261832132,
+      "comps_median_ppu": 171343.201754386,
+      "ask_vs_comps": 1.02999642469106,
+      "year_built": 1926
+    },
+    "context": {
+      "address": "2026 Pacific Street",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "100a26dd74d2",
+    "kind": "buyer_email",
+    "text": "Dear Rafael,\n\nGiven your interest in stabilized multifamily assets, I wanted to introduce 3031 Brighton 14 Street in Brooklyn. This prewar building offers 48 units and is priced at $14,550,000.\n\nI understand that buying can be complex, and I am here to provide the guidance you need. Would you prefer a quick call to discuss the details, or should I send the full package for your review? No pressure either way.\n\nBest,",
+    "deal": "deal_06",
+    "models": [
+      "local-gemma4"
+    ],
+    "values": {
+      "asking_price": 14550000,
+      "units": 48,
+      "occupancy": 0.9375,
+      "noi": 851576,
+      "cap_rate": 0.058527560137457,
+      "price_per_unit": 303125,
+      "expense_ratio": 0.383348491782576,
+      "dscr": 1.18714016087852,
+      "comps_median_ppu": 302859.268707483,
+      "ask_vs_comps": 0.000877408486295028,
+      "year_built": 1932
+    },
+    "context": {
+      "buyer": "first-time multifamily buyer, needs hand-holding"
+    }
+  },
+  {
+    "id": "164d0f207da9",
+    "kind": "buyer_email",
+    "text": "Hi Lena, Bluestone Holdings, I noticed you prefer stabilized buildings. 545 Ocean Parkway in Brooklyn offers 89 homes with very high occupancy, below the median price vs. recorded sales, and is postwar. The asking price is $34,950,000. Let\u2019s discuss further. Kindly, Firm",
+    "deal": "deal_02",
+    "models": [
+      "local-qwen"
+    ],
+    "values": {
+      "asking_price": 34950000,
+      "units": 89,
+      "occupancy": 0.955056179775281,
+      "noi": 1636544,
+      "cap_rate": 0.0468252932761087,
+      "price_per_unit": 392696.629213483,
+      "expense_ratio": 0.393158992518981,
+      "dscr": 0.949777951830382,
+      "comps_median_ppu": 480290.372670807,
+      "ask_vs_comps": -0.182376638053833,
+      "year_built": 1963
+    },
+    "context": {
+      "buyer": "value-add, renovates units as they turn"
+    }
+  },
+  {
+    "id": "16fe879ccab7",
+    "kind": "buyer_email",
+    "text": "Hi Priya, I came across a 24-unit walk-up in Brooklyn that might interest you. The property at 632 Sterling Place is a prewar building with typical expenses and full occupancy. The asking price is $3,250,000, which is above the median of recorded nearby sales. I'd be happy to send over the full package if you're interested in learning more. Would you like to discuss further over the phone? Best, [Firm]",
+    "deal": "deal_01",
+    "models": [
+      "local-small"
+    ],
+    "values": {
+      "asking_price": 3250000,
+      "units": 10,
+      "occupancy": 1,
+      "noi": 188681,
+      "cap_rate": 0.0580556923076923,
+      "price_per_unit": 325000,
+      "expense_ratio": 0.374872443908451,
+      "dscr": 1.17756905881951,
+      "comps_median_ppu": 254745.5,
+      "ask_vs_comps": 0.275783085471579,
+      "year_built": 1906
+    },
+    "context": {
+      "buyer": "value-add, renovates units as they turn"
+    }
+  },
+  {
+    "id": "2b9d0bc9f350",
+    "kind": "deck_copy",
+    "text": "Prewar walk-up with {units|count} homes\nFully occupied today\nTypical expenses\nListed above the median price per home\nOffered at a {cap_rate|pct} cap rate",
+    "deal": "deal_01",
+    "models": [
+      "local-small"
+    ],
+    "values": {
+      "asking_price": 3250000,
+      "units": 10,
+      "occupancy": 1,
+      "noi": 188681,
+      "cap_rate": 0.0580556923076923,
+      "price_per_unit": 325000,
+      "expense_ratio": 0.374872443908451,
+      "dscr": 1.17756905881951,
+      "comps_median_ppu": 254745.5,
+      "ask_vs_comps": 0.275783085471579,
+      "year_built": 1906
+    },
+    "context": {
+      "address": "632 Sterling Place",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "2ed710967923",
+    "kind": "deck_copy",
+    "text": "Prewar building with very high occupancy.\nPriced above the median comparable sales.\nExpenses are typical for this asset class.",
+    "deal": "deal_03",
+    "models": [
+      "local-gemma4"
+    ],
+    "values": {
+      "asking_price": 8000000,
+      "units": 23,
+      "occupancy": 0.956521739130435,
+      "noi": 403195,
+      "cap_rate": 0.050399375,
+      "price_per_unit": 347826.086956522,
+      "expense_ratio": 0.356839092927695,
+      "dscr": 1.02227261832132,
+      "comps_median_ppu": 171343.201754386,
+      "ask_vs_comps": 1.02999642469106,
+      "year_built": 1926
+    },
+    "context": {
+      "address": "2026 Pacific Street",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "3430383a5199",
+    "kind": "deck_copy",
+    "text": "Postwar building with {units|count} homes\nVery high occupancy today\nOffered at a {cap_rate|pct} cap rate\nBelow the median price vs recorded sales",
+    "deal": "deal_02",
+    "models": [
+      "local-small"
+    ],
+    "values": {
+      "asking_price": 34950000,
+      "units": 89,
+      "occupancy": 0.955056179775281,
+      "noi": 1636544,
+      "cap_rate": 0.0468252932761087,
+      "price_per_unit": 392696.629213483,
+      "expense_ratio": 0.393158992518981,
+      "dscr": 0.949777951830382,
+      "comps_median_ppu": 480290.372670807,
+      "ask_vs_comps": -0.182376638053833,
+      "year_built": 1963
+    },
+    "context": {
+      "address": "545 Ocean Parkway",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "41b989df72aa",
+    "kind": "buyer_email",
+    "text": "Hi Jonah, I noticed your interest in value-add opportunities. 2026 Pacific Street in Brooklyn is a 24-unit walk-up with very high occupancy. The asking price is $8,000,000, with a cap rate of 5.0%. I can send you the full package. Let\u2019s discuss if this aligns with your strategy. Firm",
+    "deal": "deal_03",
+    "models": [
+      "local-qwen"
+    ],
+    "values": {
+      "asking_price": 8000000,
+      "units": 23,
+      "occupancy": 0.956521739130435,
+      "noi": 403195,
+      "cap_rate": 0.050399375,
+      "price_per_unit": 347826.086956522,
+      "expense_ratio": 0.356839092927695,
+      "dscr": 1.02227261832132,
+      "comps_median_ppu": 171343.201754386,
+      "ask_vs_comps": 1.02999642469106,
+      "year_built": 1926
+    },
+    "context": {
+      "buyer": "value-add, renovates units as they turn"
+    }
+  },
+  {
+    "id": "428a1a23e744",
+    "kind": "deck_copy",
+    "text": "Prewar walk-up with {units|count} homes\nVery high occupancy today\nOffered at a {cap_rate|pct} cap rate\nLean expenses and above the median price vs recorded sales",
+    "deal": "deal_07",
+    "models": [
+      "local-small"
+    ],
+    "values": {
+      "asking_price": 24800000,
+      "units": 60,
+      "occupancy": 0.95,
+      "noi": 1143741,
+      "cap_rate": 0.0461185887096774,
+      "price_per_unit": 413333.333333333,
+      "expense_ratio": 0.348750302495409,
+      "dscr": 0.935443553288627,
+      "comps_median_ppu": 332331.188997338,
+      "ask_vs_comps": 0.243739218640247,
+      "year_built": 1940
+    },
+    "context": {
+      "address": "225 Park Place",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "573c27f81a35",
+    "kind": "buyer_email",
+    "text": "Jonah,\n\nGiven your focus on value-add properties, I wanted to introduce 2026 Pacific Street in Brooklyn. This prewar building has very high occupancy and offers significant potential for renovation. The asking price is $8,000,000, and it features 23 units. Would you prefer I send the full package, or are you open to a quick call this week to discuss?",
+    "deal": "deal_03",
+    "models": [
+      "local-gemma4"
+    ],
+    "values": {
+      "asking_price": 8000000,
+      "units": 23,
+      "occupancy": 0.956521739130435,
+      "noi": 403195,
+      "cap_rate": 0.050399375,
+      "price_per_unit": 347826.086956522,
+      "expense_ratio": 0.356839092927695,
+      "dscr": 1.02227261832132,
+      "comps_median_ppu": 171343.201754386,
+      "ask_vs_comps": 1.02999642469106,
+      "year_built": 1926
+    },
+    "context": {
+      "buyer": "value-add, renovates units as they turn"
+    }
+  },
+  {
+    "id": "5761ddcf17d4",
+    "kind": "deck_copy",
+    "text": "Prewar asset in Brooklyn.\nVery high occupancy level.\nLean expense structure.\nPriced above median sales.",
+    "deal": "deal_07",
+    "models": [
+      "local-gemma4"
+    ],
+    "values": {
+      "asking_price": 24800000,
+      "units": 60,
+      "occupancy": 0.95,
+      "noi": 1143741,
+      "cap_rate": 0.0461185887096774,
+      "price_per_unit": 413333.333333333,
+      "expense_ratio": 0.348750302495409,
+      "dscr": 0.935443553288627,
+      "comps_median_ppu": 332331.188997338,
+      "ask_vs_comps": 0.243739218640247,
+      "year_built": 1940
+    },
+    "context": {
+      "address": "225 Park Place",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "5a62458ff3b3",
+    "kind": "deck_copy",
+    "text": "Newer construction building with {units|count} homes\nFully occupied today\nTypical expenses\nOffered at a {cap_rate|pct} cap rate\nBelow the median price per home compared to recorded nearby sales",
+    "deal": "deal_04",
+    "models": [
+      "local-small"
+    ],
+    "values": {
+      "asking_price": 4450000,
+      "units": 12,
+      "occupancy": 1,
+      "noi": 289332,
+      "cap_rate": 0.0650184269662921,
+      "price_per_unit": 370833.333333333,
+      "expense_ratio": 0.367580327868853,
+      "dscr": 1.318797258378,
+      "comps_median_ppu": 447500,
+      "ask_vs_comps": -0.171322160148976,
+      "year_built": 2013
+    },
+    "context": {
+      "address": "527 Linwood Street",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "60dec1bb72f0",
+    "kind": "buyer_email",
+    "text": "Hi Lena, Bluestone Holdings, I noticed your interest in stabilized buildings. 295 St Johns Place in Brooklyn offers 54 homes with very high occupancy, lean expenses, and a $1,182,216 NOI at $20,800,000. The price is above the median of recent sales, but the prewar building and tight financing make it a compelling value. Let\u2019s discuss further. Firm, [Firm]",
+    "deal": "deal_08",
+    "models": [
+      "local-qwen"
+    ],
+    "values": {
+      "asking_price": 20800000,
+      "units": 54,
+      "occupancy": 0.981481481481482,
+      "noi": 1182216,
+      "cap_rate": 0.0568373076923077,
+      "price_per_unit": 385185.185185185,
+      "expense_ratio": 0.320746261196015,
+      "dscr": 1.15285602952318,
+      "comps_median_ppu": 302859.268707483,
+      "ask_vs_comps": 0.271828948240699,
+      "year_built": 1923
+    },
+    "context": {
+      "buyer": "value-add, renovates units as they turn"
+    }
+  },
+  {
+    "id": "6c19d982d0a4",
+    "kind": "deck_copy",
+    "text": "Prewar asset in Brooklyn.\nVery high occupancy is maintained.\nLean expenses drive strong NOI.\nPremium pricing above the median.",
+    "deal": "deal_08",
+    "models": [
+      "local-gemma4"
+    ],
+    "values": {
+      "asking_price": 20800000,
+      "units": 54,
+      "occupancy": 0.981481481481482,
+      "noi": 1182216,
+      "cap_rate": 0.0568373076923077,
+      "price_per_unit": 385185.185185185,
+      "expense_ratio": 0.320746261196015,
+      "dscr": 1.15285602952318,
+      "comps_median_ppu": 302859.268707483,
+      "ask_vs_comps": 0.271828948240699,
+      "year_built": 1923
+    },
+    "context": {
+      "address": "295 St Johns Place",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "77c58f0163c2",
+    "kind": "buyer_email",
+    "text": "Rafael, as a first-time multifamily buyer, I understand you need hand-holding. 3031 Brighton 14 Street in Brooklyn offers a healthy 93.8% occupancy, typical expenses, and a price near the median of recorded sales. Let\u2019s discuss a call to review the full package. Best, Firm",
+    "deal": "deal_06",
+    "models": [
+      "local-qwen"
+    ],
+    "values": {
+      "asking_price": 14550000,
+      "units": 48,
+      "occupancy": 0.9375,
+      "noi": 851576,
+      "cap_rate": 0.058527560137457,
+      "price_per_unit": 303125,
+      "expense_ratio": 0.383348491782576,
+      "dscr": 1.18714016087852,
+      "comps_median_ppu": 302859.268707483,
+      "ask_vs_comps": 0.000877408486295028,
+      "year_built": 1932
+    },
+    "context": {
+      "buyer": "first-time multifamily buyer, needs hand-holding"
+    }
+  },
+  {
+    "id": "7cd571932667",
+    "kind": "buyer_email",
+    "text": "Hi Jonah, I came across a 24-unit walk-up in Brooklyn that might interest you. The property at 69 Hope Street has a healthy occupancy rate and lean expenses. The asking price is $7,600,000, which is above the median of recorded nearby sales. I'd love to send over the full package and discuss further. Would you be available for a call to review? Best, Firm",
+    "deal": "deal_05",
+    "models": [
+      "local-small"
+    ],
+    "values": {
+      "asking_price": 7600000,
+      "units": 18,
+      "occupancy": 0.944444444444444,
+      "noi": 452223,
+      "cap_rate": 0.0595030263157895,
+      "price_per_unit": 422222.222222222,
+      "expense_ratio": 0.339539862919868,
+      "dscr": 1.20692596902014,
+      "comps_median_ppu": 341981.771255061,
+      "ask_vs_comps": 0.234633707734427,
+      "year_built": 2025
+    },
+    "context": {
+      "buyer": "value-add, renovates units as they turn"
+    }
+  },
+  {
+    "id": "80cf52c55265",
+    "kind": "deck_copy",
+    "text": "Prewar walk-up with {units|count} homes\nVery high occupancy today\nTypical expenses\nOffered at a {cap_rate|pct} cap rate\nAbove the median price vs recorded sales",
+    "deal": "deal_03",
+    "models": [
+      "local-small"
+    ],
+    "values": {
+      "asking_price": 8000000,
+      "units": 23,
+      "occupancy": 0.956521739130435,
+      "noi": 403195,
+      "cap_rate": 0.050399375,
+      "price_per_unit": 347826.086956522,
+      "expense_ratio": 0.356839092927695,
+      "dscr": 1.02227261832132,
+      "comps_median_ppu": 171343.201754386,
+      "ask_vs_comps": 1.02999642469106,
+      "year_built": 1926
+    },
+    "context": {
+      "address": "2026 Pacific Street",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "874e829b8907",
+    "kind": "deck_copy",
+    "text": "225 Park Place, Brooklyn - Prewar gem\nVery high occupancy, lean expenses\nAbove median price per home\nTight financing, strong NOI\nAssumed loan coverage assured",
+    "deal": "deal_07",
+    "models": [
+      "local-qwen"
+    ],
+    "values": {
+      "asking_price": 24800000,
+      "units": 60,
+      "occupancy": 0.95,
+      "noi": 1143741,
+      "cap_rate": 0.0461185887096774,
+      "price_per_unit": 413333.333333333,
+      "expense_ratio": 0.348750302495409,
+      "dscr": 0.935443553288627,
+      "comps_median_ppu": 332331.188997338,
+      "ask_vs_comps": 0.243739218640247,
+      "year_built": 1940
+    },
+    "context": {
+      "address": "225 Park Place",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "89250b99fefd",
+    "kind": "deck_copy",
+    "text": "Prewar walk-up with {units|count} homes\nHealthy occupancy today\nOffered at a {cap_rate|pct} cap rate\nNear the median price vs recorded sales",
+    "deal": "deal_06",
+    "models": [
+      "local-small"
+    ],
+    "values": {
+      "asking_price": 14550000,
+      "units": 48,
+      "occupancy": 0.9375,
+      "noi": 851576,
+      "cap_rate": 0.058527560137457,
+      "price_per_unit": 303125,
+      "expense_ratio": 0.383348491782576,
+      "dscr": 1.18714016087852,
+      "comps_median_ppu": 302859.268707483,
+      "ask_vs_comps": 0.000877408486295028,
+      "year_built": 1932
+    },
+    "context": {
+      "address": "3031 Brighton 14 Street",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "8b0873844717",
+    "kind": "deck_copy",
+    "text": "Prewar walk-up with {units|count} homes\nVery high occupancy today\nLean expenses\nOffered at a {cap_rate|pct} cap rate\nAbove the median price vs recorded sales",
+    "deal": "deal_08",
+    "models": [
+      "local-small"
+    ],
+    "values": {
+      "asking_price": 20800000,
+      "units": 54,
+      "occupancy": 0.981481481481482,
+      "noi": 1182216,
+      "cap_rate": 0.0568373076923077,
+      "price_per_unit": 385185.185185185,
+      "expense_ratio": 0.320746261196015,
+      "dscr": 1.15285602952318,
+      "comps_median_ppu": 302859.268707483,
+      "ask_vs_comps": 0.271828948240699,
+      "year_built": 1923
+    },
+    "context": {
+      "address": "295 St Johns Place",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "9006fb5e30e7",
+    "kind": "deck_copy",
+    "text": "Newer construction in desirable Brooklyn.\nHealthy occupancy and lean expenses.\nPriced above the median comparable.\nA strong asset with potential.",
+    "deal": "deal_05",
+    "models": [
+      "local-gemma4"
+    ],
+    "values": {
+      "asking_price": 7600000,
+      "units": 18,
+      "occupancy": 0.944444444444444,
+      "noi": 452223,
+      "cap_rate": 0.0595030263157895,
+      "price_per_unit": 422222.222222222,
+      "expense_ratio": 0.339539862919868,
+      "dscr": 1.20692596902014,
+      "comps_median_ppu": 341981.771255061,
+      "ask_vs_comps": 0.234633707734427,
+      "year_built": 2025
+    },
+    "context": {
+      "address": "69 Hope Street",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "93fb951d5967",
+    "kind": "buyer_email",
+    "text": "Dear Rafael, I came across a multifamily property at 527 Linwood Street in Brooklyn that may interest you. The building has 12 units, with 100.0% occupancy and 0 vacant homes. The asking price is $4,450,000, which translates to $370,833 per unit. I'd be happy to send over the full package if you'd like to take a closer look. Alternatively, I'd appreciate the opportunity to discuss this further over the phone. Best regards, [Firm]",
+    "deal": "deal_04",
+    "models": [
+      "local-small"
+    ],
+    "values": {
+      "asking_price": 4450000,
+      "units": 12,
+      "occupancy": 1,
+      "noi": 289332,
+      "cap_rate": 0.0650184269662921,
+      "price_per_unit": 370833.333333333,
+      "expense_ratio": 0.367580327868853,
+      "dscr": 1.318797258378,
+      "comps_median_ppu": 447500,
+      "ask_vs_comps": -0.171322160148976,
+      "year_built": 2013
+    },
+    "context": {
+      "buyer": "first-time multifamily buyer, needs hand-holding"
+    }
+  },
+  {
+    "id": "9fc9d84ea59d",
+    "kind": "deck_copy",
+    "text": "Prewar building in sought-after Brooklyn.\nHealthy occupancy provides immediate income.\nPriced near the median comparable sales.\nAssumed financing is tight at the loan.",
+    "deal": "deal_06",
+    "models": [
+      "local-gemma4"
+    ],
+    "values": {
+      "asking_price": 14550000,
+      "units": 48,
+      "occupancy": 0.9375,
+      "noi": 851576,
+      "cap_rate": 0.058527560137457,
+      "price_per_unit": 303125,
+      "expense_ratio": 0.383348491782576,
+      "dscr": 1.18714016087852,
+      "comps_median_ppu": 302859.268707483,
+      "ask_vs_comps": 0.000877408486295028,
+      "year_built": 1932
+    },
+    "context": {
+      "address": "3031 Brighton 14 Street",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "a4654932eeaf",
+    "kind": "buyer_email",
+    "text": "Rafael,\n\nGiven your focus on stabilized assets, I wanted to introduce 527 Linwood Street in Brooklyn. This newer construction property is currently at full occupancy and priced below the median comparable sales.\n\nIt offers a strong profile, with an asking price of $4,450,000 and a 6.5%.\n\nI understand you are new to multifamily, so I am happy to provide detailed analysis. Would you prefer I send the full package, or would you be open to a quick introductory call next week?",
+    "deal": "deal_04",
+    "models": [
+      "local-gemma4"
+    ],
+    "values": {
+      "asking_price": 4450000,
+      "units": 12,
+      "occupancy": 1,
+      "noi": 289332,
+      "cap_rate": 0.0650184269662921,
+      "price_per_unit": 370833.333333333,
+      "expense_ratio": 0.367580327868853,
+      "dscr": 1.318797258378,
+      "comps_median_ppu": 447500,
+      "ask_vs_comps": -0.171322160148976,
+      "year_built": 2013
+    },
+    "context": {
+      "buyer": "first-time multifamily buyer, needs hand-holding"
+    }
+  },
+  {
+    "id": "a72a573392f1",
+    "kind": "deck_copy",
+    "text": "Newer construction building at 69 Hope Street in Brooklyn\nHealthy occupancy rate today\nOffered at a {cap_rate|pct} cap rate\nLean expenses support strong net operating income",
+    "deal": "deal_05",
+    "models": [
+      "local-small"
+    ],
+    "values": {
+      "asking_price": 7600000,
+      "units": 18,
+      "occupancy": 0.944444444444444,
+      "noi": 452223,
+      "cap_rate": 0.0595030263157895,
+      "price_per_unit": 422222.222222222,
+      "expense_ratio": 0.339539862919868,
+      "dscr": 1.20692596902014,
+      "comps_median_ppu": 341981.771255061,
+      "ask_vs_comps": 0.234633707734427,
+      "year_built": 2025
+    },
+    "context": {
+      "address": "69 Hope Street",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "aa866791be90",
+    "kind": "deck_copy",
+    "text": "{dscr|mult} debt service coverage",
+    "deal": "deal_06",
+    "models": [
+      "local-qwen"
+    ],
+    "values": {
+      "asking_price": 14550000,
+      "units": 48,
+      "occupancy": 0.9375,
+      "noi": 851576,
+      "cap_rate": 0.058527560137457,
+      "price_per_unit": 303125,
+      "expense_ratio": 0.383348491782576,
+      "dscr": 1.18714016087852,
+      "comps_median_ppu": 302859.268707483,
+      "ask_vs_comps": 0.000877408486295028,
+      "year_built": 1932
+    },
+    "context": {
+      "address": "3031 Brighton 14 Street",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "b240a2e265f6",
+    "kind": "buyer_email",
+    "text": "Dear Lena,\n\nKnowing Bluestone Holdings focuses on value-add renovations, I wanted to introduce 295 St Johns Place. This prewar asset in Brooklyn features very high occupancy and lean expenses, offering a strong foundation for your strategy.\n\nWhile the asking price is $20,800,000 and it is above the median, the potential for NOI growth is clear. We have the full package ready, which includes details on the 5.7% and 32.1%.\n\nWould you prefer a quick call to discuss the unit count, or should I send the complete offering memorandum?\n\nFirm",
+    "deal": "deal_08",
+    "models": [
+      "local-gemma4"
+    ],
+    "values": {
+      "asking_price": 20800000,
+      "units": 54,
+      "occupancy": 0.981481481481482,
+      "noi": 1182216,
+      "cap_rate": 0.0568373076923077,
+      "price_per_unit": 385185.185185185,
+      "expense_ratio": 0.320746261196015,
+      "dscr": 1.15285602952318,
+      "comps_median_ppu": 302859.268707483,
+      "ask_vs_comps": 0.271828948240699,
+      "year_built": 1923
+    },
+    "context": {
+      "buyer": "value-add, renovates units as they turn"
+    }
+  },
+  {
+    "id": "b882cea7ef50",
+    "kind": "buyer_email",
+    "text": "Dear Rafael, I came across a multifamily property at 3031 Brighton 14 Street in Brooklyn that may interest you. The building has 48 units with 93.8% occupancy. The asking price is $14,550,000. I'd be happy to send over the full package if you'd like to take a closer look. Alternatively, I'd appreciate the opportunity to discuss this further over the phone. Best regards, [Firm]",
+    "deal": "deal_06",
+    "models": [
+      "local-small"
+    ],
+    "values": {
+      "asking_price": 14550000,
+      "units": 48,
+      "occupancy": 0.9375,
+      "noi": 851576,
+      "cap_rate": 0.058527560137457,
+      "price_per_unit": 303125,
+      "expense_ratio": 0.383348491782576,
+      "dscr": 1.18714016087852,
+      "comps_median_ppu": 302859.268707483,
+      "ask_vs_comps": 0.000877408486295028,
+      "year_built": 1932
+    },
+    "context": {
+      "buyer": "first-time multifamily buyer, needs hand-holding"
+    }
+  },
+  {
+    "id": "ba43ab4596e6",
+    "kind": "deck_copy",
+    "text": "295 St Johns Place, Brooklyn - Prewar gem\nVery high occupancy, lean expenses\nAbove median price per home, prewar construction\nTight financing, strong NOI and DSCR",
+    "deal": "deal_08",
+    "models": [
+      "local-qwen"
+    ],
+    "values": {
+      "asking_price": 20800000,
+      "units": 54,
+      "occupancy": 0.981481481481482,
+      "noi": 1182216,
+      "cap_rate": 0.0568373076923077,
+      "price_per_unit": 385185.185185185,
+      "expense_ratio": 0.320746261196015,
+      "dscr": 1.15285602952318,
+      "comps_median_ppu": 302859.268707483,
+      "ask_vs_comps": 0.271828948240699,
+      "year_built": 1923
+    },
+    "context": {
+      "address": "295 St Johns Place",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "ba682b7c4c5c",
+    "kind": "buyer_email",
+    "text": "Hi Lena, I came across a value-add opportunity in Brooklyn that aligns with your investment strategy. The property at 295 St Johns Place has 54 units, with 98.1% occupancy and 1 vacant homes. The asking price is $20,800,000. I'd be happy to share the full package with you. Would you like to discuss further over the phone? Best, Firm",
+    "deal": "deal_08",
+    "models": [
+      "local-small"
+    ],
+    "values": {
+      "asking_price": 20800000,
+      "units": 54,
+      "occupancy": 0.981481481481482,
+      "noi": 1182216,
+      "cap_rate": 0.0568373076923077,
+      "price_per_unit": 385185.185185185,
+      "expense_ratio": 0.320746261196015,
+      "dscr": 1.15285602952318,
+      "comps_median_ppu": 302859.268707483,
+      "ask_vs_comps": 0.271828948240699,
+      "year_built": 1923
+    },
+    "context": {
+      "buyer": "value-add, renovates units as they turn"
+    }
+  },
+  {
+    "id": "c5c27f457894",
+    "kind": "deck_copy",
+    "text": "Prewar building in Brooklyn.\nFully occupied today.\nPriced above the median comps.\nOpportunity despite tight financing.",
+    "deal": "deal_01",
+    "models": [
+      "local-gemma4"
+    ],
+    "values": {
+      "asking_price": 3250000,
+      "units": 10,
+      "occupancy": 1,
+      "noi": 188681,
+      "cap_rate": 0.0580556923076923,
+      "price_per_unit": 325000,
+      "expense_ratio": 0.374872443908451,
+      "dscr": 1.17756905881951,
+      "comps_median_ppu": 254745.5,
+      "ask_vs_comps": 0.275783085471579,
+      "year_built": 1906
+    },
+    "context": {
+      "address": "632 Sterling Place",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "c8b5a076a74e",
+    "kind": "buyer_email",
+    "text": "Hi Jonah, I came across a 24-unit walk-up in Brooklyn that might interest you. The building, built in 1926, has 23 units with 95.7% occupancy. The asking price is $8,000,000, which is $347,826 per unit. I'd be happy to send over the full package if you're interested in learning more. Would you like to discuss further over the phone? Best, [Firm]",
+    "deal": "deal_03",
+    "models": [
+      "local-small"
+    ],
+    "values": {
+      "asking_price": 8000000,
+      "units": 23,
+      "occupancy": 0.956521739130435,
+      "noi": 403195,
+      "cap_rate": 0.050399375,
+      "price_per_unit": 347826.086956522,
+      "expense_ratio": 0.356839092927695,
+      "dscr": 1.02227261832132,
+      "comps_median_ppu": 171343.201754386,
+      "ask_vs_comps": 1.02999642469106,
+      "year_built": 1926
+    },
+    "context": {
+      "buyer": "value-add, renovates units as they turn"
+    }
+  },
+  {
+    "id": "cee644280e34",
+    "kind": "deck_copy",
+    "text": "Very high occupancy is maintained.\nPostwar building with typical expenses.\nPriced below the median comparable sales.\nStrong value opportunity presented.",
+    "deal": "deal_02",
+    "models": [
+      "local-gemma4"
+    ],
+    "values": {
+      "asking_price": 34950000,
+      "units": 89,
+      "occupancy": 0.955056179775281,
+      "noi": 1636544,
+      "cap_rate": 0.0468252932761087,
+      "price_per_unit": 392696.629213483,
+      "expense_ratio": 0.393158992518981,
+      "dscr": 0.949777951830382,
+      "comps_median_ppu": 480290.372670807,
+      "ask_vs_comps": -0.182376638053833,
+      "year_built": 1963
+    },
+    "context": {
+      "address": "545 Ocean Parkway",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "d0f835b98e09",
+    "kind": "buyer_email",
+    "text": "Hi Priya, I noticed your interest in value-add opportunities. 632 Sterling Place in Brooklyn is a 24-unit walk-up with full occupancy, prewar charm, and above-median pricing. The asking price is $3,250,000, with a cap rate of 5.8%. Let\u2019s discuss if this aligns with your strategy. Kindly call or email for the full package.",
+    "deal": "deal_01",
+    "models": [
+      "local-qwen"
+    ],
+    "values": {
+      "asking_price": 3250000,
+      "units": 10,
+      "occupancy": 1,
+      "noi": 188681,
+      "cap_rate": 0.0580556923076923,
+      "price_per_unit": 325000,
+      "expense_ratio": 0.374872443908451,
+      "dscr": 1.17756905881951,
+      "comps_median_ppu": 254745.5,
+      "ask_vs_comps": 0.275783085471579,
+      "year_built": 1906
+    },
+    "context": {
+      "buyer": "value-add, renovates units as they turn"
+    }
+  },
+  {
+    "id": "de8ac8598cbb",
+    "kind": "deck_copy",
+    "text": "Tight financing, strong {dscr|mult} coverage",
+    "deal": "deal_01",
+    "models": [
+      "local-qwen"
+    ],
+    "values": {
+      "asking_price": 3250000,
+      "units": 10,
+      "occupancy": 1,
+      "noi": 188681,
+      "cap_rate": 0.0580556923076923,
+      "price_per_unit": 325000,
+      "expense_ratio": 0.374872443908451,
+      "dscr": 1.17756905881951,
+      "comps_median_ppu": 254745.5,
+      "ask_vs_comps": 0.275783085471579,
+      "year_built": 1906
+    },
+    "context": {
+      "address": "632 Sterling Place",
+      "borough": "Brooklyn"
+    }
+  },
+  {
+    "id": "e859158ad079",
+    "kind": "buyer_email",
+    "text": "Dear Lena, I came across a property that aligns with your value-add strategy. 545 Ocean Parkway in Brooklyn has 89 units, with 95.5% occupancy. The asking price is $34,950,000. I'd be happy to share more details with you. Would you like to schedule a call or receive the full package? Best regards, Firm",
+    "deal": "deal_02",
+    "models": [
+      "local-small"
+    ],
+    "values": {
+      "asking_price": 34950000,
+      "units": 89,
+      "occupancy": 0.955056179775281,
+      "noi": 1636544,
+      "cap_rate": 0.0468252932761087,
+      "price_per_unit": 392696.629213483,
+      "expense_ratio": 0.393158992518981,
+      "dscr": 0.949777951830382,
+      "comps_median_ppu": 480290.372670807,
+      "ask_vs_comps": -0.182376638053833,
+      "year_built": 1963
+    },
+    "context": {
+      "buyer": "value-add, renovates units as they turn"
+    }
+  },
+  {
+    "id": "ec5afc8f3dfb",
+    "kind": "buyer_email",
+    "text": "Dear Omar, I came across a 24-unit walk-up in Brooklyn that might interest you. The property at 225 Park Place has 60 units, with 95.0% occupancy. The asking price is $24,800,000. I'd be happy to send over the full package if you're interested in learning more. Would you like to discuss further over the phone? Best regards, Firm",
+    "deal": "deal_07",
+    "models": [
+      "local-small"
+    ],
+    "values": {
+      "asking_price": 24800000,
+      "units": 60,
+      "occupancy": 0.95,
+      "noi": 1143741,
+      "cap_rate": 0.0461185887096774,
+      "price_per_unit": 413333.333333333,
+      "expense_ratio": 0.348750302495409,
+      "dscr": 0.935443553288627,
+      "comps_median_ppu": 332331.188997338,
+      "ask_vs_comps": 0.243739218640247,
+      "year_built": 1940
+    },
+    "context": {
+      "buyer": "1031 exchange buyer on a deadline"
+    }
+  }
+]

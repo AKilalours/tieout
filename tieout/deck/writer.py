@@ -15,6 +15,7 @@ from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.util import Inches, Pt
 
+from tieout.agents.comps import sold_label
 from tieout.data.firms import FIRMS
 from tieout.deck.fmt import FORMATS
 
@@ -43,6 +44,13 @@ def validate(specs: dict, allowed_literals: list[str]) -> None:
                 raise FreeDigitsError(f"slide '{name}' has a typed number: {t!r}")
 
 
+# What the state's building registration says, in words a buyer reads first in New York.
+REGULATION = {
+    "stabilized": ["Rent regulation: on the state's list of buildings with rent-stabilized units"],
+    "not on the list": ["Rent regulation: not on the state's list of buildings with stabilized units"],
+}
+
+
 def slide_specs(prop: dict, firm_name: str, comps: list | None = None,
                 narrative: dict | None = None) -> dict[str, dict]:
     boro = {"MN": "Manhattan", "BK": "Brooklyn", "QN": "Queens", "BX": "The Bronx",
@@ -62,7 +70,7 @@ def slide_specs(prop: dict, firm_name: str, comps: list | None = None,
             "Address: " + prop["address"],
             "Year built: {year_built|year}",
             "Residential area: {res_area_sqft|count} square feet",
-            "Floors: {floors|count}"]},
+            "Floors: {floors|count}"] + REGULATION.get(prop.get("regulation", "unknown"), [])},
         "rent_roll": {"title": "Rent roll", "table": [
             ("Homes", "{units|count}"), ("Occupied", "{occupied|count}"),
             ("Vacant", "{vacant|count}"), ("In-place rent, monthly", "{in_place_monthly|usd}"),
@@ -71,7 +79,8 @@ def slide_specs(prop: dict, firm_name: str, comps: list | None = None,
             ("Effective gross income", "{egi|usd}"), ("Operating expenses", "{opex|usd}"),
             ("Net operating income", "{noi|usd}"), ("Expense ratio", "{expense_ratio|pct}")]},
         "comps": ({"title": "Comparable sales", "table": [
-            (c.address, f"{{comp_{i}_units|count}} homes, {{comp_{i}_ppu|usd}} per home")
+            (c.address, f"{{comp_{i}_units|count}} homes · {{comp_{i}_price|usd}} · "
+                        f"{{comp_{i}_ppu|usd}} per home · sold {sold_label(c.sale_date)}")
             for i, c in enumerate(comps, 1)] + [
             ("Median of recorded sales", "{comps_median_ppu|usd} per home"),
             ("This offering", "{price_per_unit|usd} per home")]}
@@ -98,7 +107,8 @@ def write(values: dict[str, float], cells: dict[str, str], prop: dict, firm: str
     """values: metric -> number (recalculated workbook plus public record). Returns manifest."""
     cfg = FIRMS[firm]
     specs = specs or slide_specs(prop, cfg["name"], comps, narrative)
-    validate(specs, allowed_literals=[prop["address"]] + [c.address for c in comps or []])
+    validate(specs, allowed_literals=[prop["address"]] + [c.address for c in comps or []]
+             + [f"sold {sold_label(c.sale_date)}" for c in comps or []])
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
     primary = RGBColor.from_string(cfg["colors"]["primary"])
@@ -184,9 +194,14 @@ def write(values: dict[str, float], cells: dict[str, str], prop: dict, firm: str
                 para.space_after = Pt(10)
         if "table" in spec:
             rows = spec["table"]
-            t = s.shapes.add_table(len(rows), 2, Inches(0.6), y, Inches(9),
+            # Long rows (comps carry price and sale month) get a wide value column and smaller
+            # type, so each row stays on one line and the table ends above the footer.
+            wide = any(len(v) > 40 for _, v in rows)
+            t = s.shapes.add_table(len(rows), 2, Inches(0.6), y, Inches(12.1 if wide else 9),
                                    Inches(0.48 * len(rows))).table
-            t.columns[0].width, t.columns[1].width = Inches(5.2), Inches(3.8)
+            t.columns[0].width, t.columns[1].width = ((Inches(3.9), Inches(8.2)) if wide
+                                                      else (Inches(5.2), Inches(3.8)))
+            size = 13 if wide else 15
             for i, (label, val) in enumerate(rows):
                 for j, v in enumerate((fill(label, n, f"table label {i + 1}"),
                                        fill(val, n, f"table row {i + 1}"))):
@@ -195,7 +210,7 @@ def write(values: dict[str, float], cells: dict[str, str], prop: dict, firm: str
                     c.fill.solid()
                     c.fill.fore_color.rgb = light if i % 2 == 0 else RGBColor(0xFF, 0xFF, 0xFF)
                     f = c.text_frame.paragraphs[0].font
-                    f.size, f.name, f.bold = Pt(15), cfg["font"], j == 1
+                    f.size, f.name, f.bold = Pt(size), cfg["font"], j == 1
                     f.color.rgb = primary if j == 1 else ink
         box(s, 0, H - Inches(0.45), W, Inches(0.45), primary)
         text(s, Inches(0.6), H - Inches(0.42), Inches(8), Inches(0.4), cfg["name"], 11,
@@ -203,3 +218,18 @@ def write(values: dict[str, float], cells: dict[str, str], prop: dict, firm: str
     prs.save(path)
     path.with_suffix(".manifest.json").write_text(json.dumps(manifest, indent=2))
     return manifest
+
+
+DO_NOT_SEND = "DRAFT · BLOCKED BY THE CHECKER · NOT FOR DISTRIBUTION"
+
+
+def stamp_blocked(path: Path) -> None:
+    """Mark every slide of a blocked deck so it cannot pass for a finished one."""
+    prs = Presentation(path)
+    for slide in prs.slides:
+        tb = slide.shapes.add_textbox(Inches(0.3), Inches(0.08), prs.slide_width - Inches(0.6), Inches(0.4))
+        p = tb.text_frame.paragraphs[0]
+        p.text = DO_NOT_SEND
+        p.font.size, p.font.bold = Pt(14), True
+        p.font.color.rgb = RGBColor(0xB4, 0x53, 0x2A)
+    prs.save(path)

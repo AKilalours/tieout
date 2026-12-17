@@ -64,9 +64,16 @@ def draft(buyer: dict, deal: dict, values: dict, firm_name: str, llm: LLM) -> di
             "status": "awaiting approval", "approved_by": None, "approved_at": None}
 
 
+def hold(d: dict, reason: str) -> dict:
+    return {**d, "status": "held", "hold_reason": reason}
+
+
 def approve(d: dict, person: str) -> dict:
     if not person.strip():
         raise ValueError("an approval needs a person's name")
+    if d.get("status") != "awaiting approval":
+        raise ValueError(f"this draft cannot be approved: it is {d.get('status')}"
+                         + (f" ({d['hold_reason']})" if d.get("hold_reason") else ""))
     return {**d, "status": "approved", "approved_by": person.strip(),
             "approved_at": datetime.now(timezone.utc).isoformat()}
 

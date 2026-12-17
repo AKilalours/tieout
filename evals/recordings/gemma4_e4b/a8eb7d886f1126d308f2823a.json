@@ -1,0 +1,31 @@
+{
+  "agent": "outreach",
+  "messages": [
+    {
+      "role": "system",
+      "content": "(prompt v2) You draft a short first-touch email from a commercial real estate broker to\none buyer. This is the first contact about this deal: do not claim past conversations.\nTo mention a figure, copy a token from \"tokens\" exactly, braces included. Never write other\ndigits or number words. Facts about the buyer you may repeat as given.\nPersonalize with the buyer's style and history. One clear ask: a call or the full package.\nUnder 120 words, no pressure. Both keys are required and the body must not be empty.\nReply with JSON only: {\"subject\": \"...\", \"body\": \"...\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\"buyer\": {\"name\": \"Jonah Garrow\", \"company\": \"Linden Realty\", \"style\": \"value-add, renovates units as they turn\", \"last_deal_note\": \"bought a 24-unit walk-up last spring\"}, \"deal\": {\"address\": \"2026 Pacific Street\", \"borough\": \"Brooklyn\"}, \"signature\": \"Firm\", \"tokens\": {\"homes\": \"{units|count}\", \"occupancy\": \"{occupancy|pct}\", \"vacant homes\": \"{vacant|count}\", \"net operating income\": \"{noi|usd}\", \"asking price\": \"{asking_price|usd}\", \"price per home\": \"{price_per_unit|usd}\", \"cap rate\": \"{cap_rate|pct}\", \"expense ratio\": \"{expense_ratio|pct}\", \"year built\": \"{year_built|year}\", \"median price per home of recorded nearby sales\": \"{comps_median_ppu|usd}\", \"debt service coverage\": \"{dscr|mult}\"}, \"how it looks\": {\"occupancy\": \"very high\", \"expenses\": \"typical\", \"price vs recorded sales\": \"above the median\", \"age\": \"prewar\", \"financing\": \"tight at the assumed loan\"}}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\n  \"subject\": \"Value-Add Opportunity: 2026 Pacific Street, Brooklyn\",\n  \"body\": \"Jonah,\\n\\nKnowing your focus on value-add properties, I wanted to introduce 2026 Pacific Street in Brooklyn. This prewar building offers {units"
+    },
+    {
+      "role": "user",
+      "content": "That was not valid JSON (Unterminated string starting at: line 3 column 11 (char 81)). Reply with the JSON object only."
+    }
+  ],
+  "content": "{\n  \"subject\": \"Value-Add Opportunity: 2026 Pacific Street, Brooklyn\",\n  \"body\": \"Jonah,\\n\\nGiven your focus on value-add properties, I wanted to introduce 2026 Pacific Street in Brooklyn. This prewar building has very high occupancy and offers significant potential for renovation. The asking price is {asking_price|usd}, and it features {units|count} units. Would you prefer I send the full package, or are you open to a quick call this week to discuss?\"\n}",
+  "usage": {
+    "prompt_tokens": 521,
+    "prompt_tokens_details": {
+      "cached_tokens": 411
+    },
+    "completion_tokens": 713,
+    "total_tokens": 1234
+  },
+  "seconds": 14.68
+}

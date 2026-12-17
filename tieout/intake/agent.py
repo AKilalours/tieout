@@ -43,6 +43,9 @@ def run(deal_dir: Path) -> tuple[list[Fact], dict]:
         conf = 0.8 if u.where.get("repaired") else 1.0
         add(f"unit_{u.unit.lower()}_in_place_rent", u.in_place_rent, "usd", _cite(u.where),
             rr.method, conf)
+        if u.market_rent is not None:
+            add(f"unit_{u.unit.lower()}_market_rent", u.market_rent, "usd", _cite(u.where),
+                rr.method, conf)
     occupied = [u for u in rr.units if u.occupied]
     ids = [f"unit_{u.unit.lower()}_in_place_rent" for u in rr.units]
     add("unit_count", len(rr.units), "count", computed("count(rent roll rows)", ids), rr.method)

@@ -52,7 +52,7 @@ Flagged for review, never silently changed (`tieout/cre/checks.py`):
 
 - Cap rate outside 2% to 12%
 - Expense ratio outside 25% to 65%
-- DSCR below 1.20
+- DSCR below 1.25 (one floor in code: `MIN_DSCR` in tieout/cre/checks.py)
 - Rent roll unit count differs from the public building record (blocks the deck until resolved)
 
 Ranges are starting points for NYC multifamily and will be reviewed with practicing analysts.

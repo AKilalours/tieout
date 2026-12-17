@@ -97,6 +97,9 @@ input[type=range]{width:100%;accent-color:#C8A24A;margin:6px 0 16px}
 @keyframes land{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes pulse{50%{opacity:.35;transform:translateX(6px)}}@keyframes flow{to{stroke-dashoffset:-28}}
 @media(max-width:900px){.intake,.trace,.move{grid-template-columns:1fr}.kpis,.big{grid-template-columns:repeat(2,1fr)}.addr{font-size:40px}h2{font-size:32px}.wall{grid-template-columns:repeat(10,1fr)}.thumbs{grid-template-columns:repeat(4,1fr)}nav.dots{display:none}}
+.scroll{max-height:320px;overflow:auto}.whatif{color:var(--blue)}.mail.whatif{outline:2px dashed var(--blue)}
+.held{margin-top:10px;padding:8px 10px;border-radius:10px;background:#F7DED4;color:var(--rust);font-weight:600;font-size:13px}
+.th{position:relative}.th .stale{position:absolute;left:6px;bottom:6px;font-size:10px;font-style:normal;background:var(--ink);color:#fff;padding:1px 6px;border-radius:6px}.th .stale:empty{display:none}
 </style></head><body>
 <header><div class="bar"><div class="logo">Tie<b>Out</b></div><div class="deals" id="deals"></div></div></header>
 <nav class="dots" id="dots"></nav>
@@ -107,6 +110,10 @@ let D = Array.isArray(ALL) ? ALL[0] : ALL;
 const $ = (s, el=document) => el.querySelector(s), $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt = {usd: v => "$" + Math.round(v).toLocaleString(), pct: v => (v*100).toFixed(1) + "%", pct2: v => (v*100).toFixed(2) + "%", mult: v => v.toFixed(2) + "x"};
+let CUR = null;  // values of the what-if position, or null at the base case
+const vals = () => Object.assign({}, D.values || {}, CUR || {});
+const FMT = {usd: fmt.usd, pct: fmt.pct, pct2: fmt.pct2, mult: fmt.mult, count: v => Math.round(v).toLocaleString(), year: v => String(Math.round(v))};
+const fill = t => String(t||"").replace(/\{([a-z0-9_]+)\|([a-z0-9]+)\}/g, (m,k,f) => k in vals() && FMT[f] ? FMT[f](vals()[k]) : m);
 function countUp(el, to, ms=900, f=v=>Math.round(v).toLocaleString()){ const t0=performance.now(); const go=t=>{const p=Math.min(1,(t-t0)/ms); el.textContent=f(to*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(go)}; requestAnimationFrame(go) }
 const SCENES = [["s-in","Deal in","Documents in. Facts out."],["s-relay","Agents","Seven agents, one relay"],["s-trace","Trace","Click a number. See its source."],
   ["s-move","Move it","Change a term. Watch what moves."],["s-catch","Catch","What needs a person"],["s-buyers","Buyers","Drafts. You approve."],["s-proof","Proof","Measured, not claimed"]];
@@ -124,7 +131,7 @@ function sIn(i){
     <div class="arrow">→</div>
     <div class="ledger"><div class="n" data-to="${d.facts}">0</div><div class="l">facts, each with its source</div></div>
   </div>
-  <div class="strip">${[["Asking","asking_price"],["NOI","noi"],["Cap rate","cap_rate"],["Per home","price_per_unit"],["Occupied","occupancy"],["DSCR","dscr"]].map(([l,k])=>`<div><b>${esc(D.headline[k])}</b><span>${l}</span></div>`).join("")}</div>${next(i)}`;
+  <div class="strip">${[["Asking","asking_price"],["NOI","noi"],["Cap rate","cap_rate"],["Per home","price_per_unit"],["Occupied","occupancy"],["DSCR","dscr"]].map(([l,k])=>`<div><b id="h-${k}">${esc(D.headline[k])}</b><span>${l}</span></div>`).join("")}</div><div class="hint" id="h-whatif" style="display:none">What-if from Move it. The documents and the deck are unchanged.</div>${next(i)}`;
 }
 function sRelay(i){
   const s = D.steps, W = 1100, gap = W/s.length;
@@ -155,9 +162,9 @@ function wireTrace(){
 function pick(k){
   curNum = k; const n = D.numbers[k];
   $$("#s-trace .chip").forEach(c => c.classList.toggle("on", +c.dataset.i === k));
-  $("#cellbox").innerHTML = !n.cell ? `<div class="hint">City building record</div>` : `<div style="font-weight:700">${esc(n.label)}</div><div class="mono" style="margin:8px 0">${esc(n.cell.cell)}<br>${esc(n.cell.formula || ("typed: " + n.cell.typed))}</div>${n.cell.reads.map(r=>`<div class="read"><code>${esc(r.cell)}</code><span>${esc(r.label || r.source)}</span></div>`).join("")}`;
+  $("#cellbox").innerHTML = !n.cell ? `<div class="hint">City building record</div>` : `<div style="font-weight:700">${esc(n.label)}</div><div class="mono" style="margin:8px 0">${esc(n.cell.cell)}<br>${esc(n.cell.formula || ("typed: " + n.cell.typed))}</div><div class="scroll">${n.cell.reads.map(r=>`<div class="read"><code>${esc(r.cell)}</code><span>${esc(r.label || r.source)}${r.value!==null&&r.value!==undefined?` · <b>${esc(r.value)}</b>`:""}</span></div>`).join("")}</div>`;
   const s = n.source;
-  $("#srcbox").innerHTML = s.kind === "public_record" ? `<div class="src"><span class="by">city</span>${esc(s.text)}</div>` : (s.rows.length ? s.rows.slice(0,6).map(r=>`<div class="src"><span class="by ${r.by==='model'?'model':''}">${esc(r.by||"·")}</span><b>${esc(r.fact)}</b><br><span class="hint">${esc(r.where)}</span></div>`).join("") : `<div class="hint">Broker input</div>`);
+  $("#srcbox").innerHTML = s.kind === "public_record" ? `<div class="src"><span class="by">city</span>${esc(s.text)}</div>` : s.kind === "assumption" ? `<div class="src"><span class="by model">assumption</span>${esc(s.text)}</div>` : (s.rows.length ? `<div class="scroll">` + s.rows.map(r=>`<div class="src"><span class="by ${r.by==='model'?'model':''}">${esc(r.by||"·")}</span><b>${esc(r.fact)}</b><br><span class="hint">${esc(r.where)}</span></div>`).join("") + `</div>` : `<div class="hint">Broker input</div>`);
   requestAnimationFrame(lines);
 }
 function lines(){
@@ -192,30 +199,46 @@ function wireMove(){
     [["cap_rate","pct"],["price_per_unit","usd"],["dscr","mult"],["debt_yield","pct"]].forEach(([k,f])=>{
       const el = $("#k-"+k), d = v[k]-base[k]; $(".n",el).textContent = fmt[f](v[k]);
       el.classList.toggle("moved", Math.abs(d) > 1e-9);
-      $(".d",el).innerHTML = Math.abs(d) > 1e-9 ? `<span class="${d>0?'up':'down'}">${d>0?'▲':'▼'} ${fmt[f](Math.abs(d))}</span>` : "&nbsp;"; });
+      const shown = f === "pct" ? Math.round(Math.abs(d)*10000) + " bp" : fmt[f](Math.abs(d));
+      $(".d",el).innerHTML = Math.abs(d) > 1e-9 ? `<span class="${d>0?'up':'down'}">${d>0?'▲':'▼'} ${shown}</span>` : "&nbsp;"; });
+    const moved = key !== g.base.join("_");
+    CUR = moved ? v : null; sync();
     affected.clear();
     if (+A.value !== g.base[0]) (D.impacts.asking_price?.slides||[]).forEach(s=>affected.add(s));
     if (+L.value !== g.base[1]) (D.impacts.ltv?.slides||[]).forEach(s=>affected.add(s));
     if (+Rt.value !== g.base[2]) (D.impacts.rate?.slides||[]).forEach(s=>affected.add(s));
     $$("#s-move .th").forEach(t => t.classList.toggle("hit", affected.has(+t.dataset.s)));
-    const x = Math.max(0, Math.min(1, v.dscr/2)) * 560 + 20;
-    $("#gauge").innerHTML = `<rect x="20" y="28" width="560" height="14" rx="7" fill="#EEEAE0"/><rect x="20" y="28" width="280" height="14" rx="7" fill="#F7DED4"/><rect x="300" y="28" width="${0.25*280}" height="14" fill="#FBEFCB"/><rect x="${300+.25*280}" y="28" width="${280-.25*280}" height="14" rx="7" fill="#DCEFE5"/>
-      <line x1="300" x2="300" y1="20" y2="50" stroke="#14202B" stroke-dasharray="3 3"/><text x="300" y="66" text-anchor="middle" font-size="11" fill="#6B7480">1.00x</text><text x="370" y="66" text-anchor="middle" font-size="11" fill="#6B7480">1.25x lender floor</text>
+    const x = Math.max(0, Math.min(1, v.dscr/2)) * 560 + 20, fl = D.floor || 1.25, fx = 20 + fl/2*560;
+    $("#gauge").innerHTML = `<rect x="20" y="28" width="560" height="14" rx="7" fill="#EEEAE0"/><rect x="20" y="28" width="280" height="14" rx="7" fill="#F7DED4"/><rect x="300" y="28" width="${fx-300}" height="14" fill="#FBEFCB"/><rect x="${fx}" y="28" width="${580-fx}" height="14" rx="7" fill="#DCEFE5"/>
+      <line x1="300" x2="300" y1="20" y2="50" stroke="#14202B" stroke-dasharray="3 3"/><text x="300" y="66" text-anchor="middle" font-size="11" fill="#6B7480">1.00x</text><text x="${fx+20}" y="66" text-anchor="middle" font-size="11" fill="#6B7480">${fl.toFixed(2)}x lender floor</text>
       <circle cx="${x}" cy="35" r="11" fill="#14202B" style="transition:cx .4s"/><text x="${x}" y="18" text-anchor="middle" font-weight="700" font-size="13">DSCR ${fmt.mult(v.dscr)}</text>`;
   };
   [A,L,Rt].forEach(r => r.oninput = upd); upd();
+}
+// Everything on the page that shows a moved number follows the what-if, and says so.
+function sync(){
+  const v = vals();
+  [["asking_price","usd"],["cap_rate","pct"],["price_per_unit","usd"],["dscr","mult"]].forEach(([k,f]) => {
+    const el = $("#h-"+k); if (el) { el.textContent = CUR ? FMT[f](v[k]) : D.headline[k]; el.classList.toggle("whatif", !!CUR); } });
+  const h = $("#h-whatif"); if (h) h.style.display = CUR ? "" : "none";
+  const w = $("#whatif"); if (w) w.innerHTML = !CUR ? "" : (v.dscr < (D.floor||1.25)
+      ? `<div class="flag warn"><div class="k">What-if</div><div class="m">At ${FMT.usd(v.asking_price)}, DSCR ${FMT.mult(v.dscr)} is below the ${FMT.mult(D.floor||1.25)} lender floor</div></div>`
+      : `<div class="flag info"><div class="k">What-if</div><div class="m">At ${FMT.usd(v.asking_price)}, DSCR ${FMT.mult(v.dscr)} clears the ${FMT.mult(D.floor||1.25)} floor</div></div>`);
+  $$(".mail").forEach(m => { const e = D.emails[+m.id.slice(1)]; if (!e || !e.template) return;
+    $(".s",m).textContent = fill(e.template.subject); $(".b",m).textContent = fill(e.template.body); m.classList.toggle("whatif", !!CUR); });
+  $$("#s-move .th").forEach(t => { let s = $(".stale", t); if (!s) { s = document.createElement("em"); s.className = "stale"; t.appendChild(s); } s.textContent = t.classList.contains("hit") ? "rebuilds on save" : ""; });
 }
 function sCatch(i){
   const order = {block:0,warn:1,info:2}, items = [...D.review].sort((a,b)=>order[a.severity]-order[b.severity]);
   const word = {tie_out:"Deck number", consistency:"Documents disagree", review:"Unreadable", market:"Worth a look"};
   const wall = (G && G.deals) ? `<div class="lbl" style="margin-top:30px">All ${G.deals.length} deals</div><div class="wall">${G.deals.map((d,k)=>`<div class="tile ${d.status==='ready'?'ready':d.status==='blocked'?'blocked':'needs'} ${d.address===D.deal.address?'cur':''}" style="animation-delay:${k*.015}s" data-t="${esc(d.address)} · ${esc(d.layout)}${d.planted.length?' · planted: '+esc(d.planted.join(', '))+(d.caught?' ✓ caught':''):''}">${d.planted.length?(d.caught?'✓':'!'):''}</div>`).join("")}</div>
      <div class="legend"><span><i style="background:#2E6B4F"></i>ready</span><span><i style="background:#D9A400"></i>needs a look</span><span><i style="background:#B4532A"></i>blocked</span><span>✓ planted error caught</span></div>` : "";
-  return `<div class="flags">${items.map((x,k)=>`<div class="flag ${x.severity}" style="animation-delay:${k*.06}s"><div class="k">${word[x.category]||x.category}</div><div class="m">${esc(x.message)}</div></div>`).join("") || `<div class="card">Every check passed.</div>`}</div>${wall}${next(i)}`;
+  return `<div id="whatif"></div><div class="flags">${items.map((x,k)=>`<div class="flag ${x.severity}" style="animation-delay:${k*.06}s"><div class="k">${word[x.category]||x.category}</div><div class="m">${esc(x.message)}</div></div>`).join("") || `<div class="card">Every check passed.</div>`}</div>${wall}${next(i)}`;
 }
 function sBuyers(i){
   if (!D.emails.length) return `<div class="hint">No buyer on this firm's list fits this deal.</div>${next(i)}`;
   return `<div class="mails">${D.emails.slice(0,6).map((m,k)=>`<div class="mail" id="m${k}"><span class="stamp by ${m.by==='model'?'model':''}">${m.by==='model'?'written for them':'template'}</span><div class="who">${esc(m.buyer)}</div><div class="co">${esc(m.company)}</div><div class="s">${esc(m.subject)}</div><div class="b">${esc(m.body)}</div>
-    <div class="acts"><button class="a" data-k="${k}">Approve</button><button data-k="${k}" data-no="1">Reject</button></div></div>`).join("")}</div><div class="hint" style="margin-top:10px">Nothing is sent from here.</div>${next(i)}`;
+    ${m.status === "awaiting approval" ? `<div class="acts"><button class="a" data-k="${k}">Approve</button><button data-k="${k}" data-no="1">Reject</button></div>` : `<div class="held">Held: ${esc(m.hold_reason || m.status)}. Fix what Catch found first.</div>`}</div>`).join("")}</div><div class="hint" style="margin-top:10px">Nothing is sent from here.</div>${next(i)}`;
 }
 function wireBuyers(){ $$("#s-buyers .acts button").forEach(b => b.onclick = () => { const m = $("#m"+b.dataset.k); m.classList.remove("ok","no"); m.classList.add(b.dataset.no?"no":"ok"); }); }
 function sProof(i){
@@ -236,7 +259,7 @@ const WIRE = {"s-trace":wireTrace,"s-move":wireMove,"s-buyers":wireBuyers,"s-pro
 function renderScene(id){ const k = SCENES.findIndex(s=>s[0]===id), el = document.getElementById(id);
   el.innerHTML = `<div class="kicker">${String(k+1).padStart(2,"0")} · ${SCENES[k][1]}</div><h2>${SCENES[k][2]}</h2>` + BUILD[id](k); (WIRE[id]||(()=>{}))(); }
 function render(){
-  curSlide = null; curNum = null;
+  curSlide = null; curNum = null; CUR = null;
   $("#main").innerHTML = SCENES.filter(s=>show(s[0])).map(s=>`<section class="scene" id="${s[0]}"></section>`).join("");
   SCENES.filter(s=>show(s[0])).forEach(s=>renderScene(s[0]));
   $("#dots").innerHTML = SCENES.filter(s=>show(s[0])).map(s=>`<a href="#${s[0]}" data-id="${s[0]}"><span>${s[1]}</span></a>`).join("");

@@ -1,0 +1,23 @@
+{
+  "agent": "outreach",
+  "messages": [
+    {
+      "role": "system",
+      "content": "(prompt v2) You draft a short first-touch email from a commercial real estate broker to\none buyer. This is the first contact about this deal: do not claim past conversations.\nTo mention a figure, copy a token from \"tokens\" exactly, braces included. Never write other\ndigits or number words. Facts about the buyer you may repeat as given.\nPersonalize with the buyer's style and history. One clear ask: a call or the full package.\nUnder 120 words, no pressure. Both keys are required and the body must not be empty.\nReply with JSON only: {\"subject\": \"...\", \"body\": \"...\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\"buyer\": {\"name\": \"Priya Hale\", \"company\": \"Atlas Capital\", \"style\": \"value-add, renovates units as they turn\", \"last_deal_note\": \"bought a 24-unit walk-up last spring\"}, \"deal\": {\"address\": \"632 Sterling Place\", \"borough\": \"Brooklyn\"}, \"signature\": \"Firm\", \"tokens\": {\"homes\": \"{units|count}\", \"occupancy\": \"{occupancy|pct}\", \"vacant homes\": \"{vacant|count}\", \"net operating income\": \"{noi|usd}\", \"asking price\": \"{asking_price|usd}\", \"price per home\": \"{price_per_unit|usd}\", \"cap rate\": \"{cap_rate|pct}\", \"expense ratio\": \"{expense_ratio|pct}\", \"year built\": \"{year_built|year}\", \"median price per home of recorded nearby sales\": \"{comps_median_ppu|usd}\", \"debt service coverage\": \"{dscr|mult}\"}, \"how it looks\": {\"occupancy\": \"full\", \"expenses\": \"typical\", \"price vs recorded sales\": \"above the median\", \"age\": \"prewar\", \"financing\": \"tight at the assumed loan\"}}"
+    }
+  ],
+  "content": "{\n  \"subject\": \"632 Sterling Place: Brooklyn Value-Add Opportunity\",\n  \"body\": \"Priya,\\n\\nGiven Atlas Capital's focus on value-add properties, I wanted to introduce 632 Sterling Place in Brooklyn. This prewar building presents a compelling opportunity for renovation and repositioning.\\n\\nIt is currently listed at {asking_price|usd}, and the financials show a {cap_rate|pct}.\\n\\nI understand you are selective, so I am not pushing for a quick decision. Would you prefer to review the full package, or would you be open to a brief call next week to discuss the potential here?\"\n}",
+  "usage": {
+    "prompt_tokens": 411,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens": 794,
+    "total_tokens": 1205
+  },
+  "seconds": 45.318
+}

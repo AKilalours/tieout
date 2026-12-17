@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"units\": 54, \"occupied\": 53, \"vacant\": 1, \"in_place_monthly\": 145847, \"occupancy\": 0.981481481481482, \"market_monthly\": 195507, \"gpr\": 1777183, \"egi\": 1740463, \"opex\": 558247, \"noi\": 1182216, \"asking_price\": 20800000, \"units_pf\": 54, \"noi_pf\": 1182216, \"cap_rate\": 0.0568373076923077, \"price_per_unit\": 385185.185185185, \"expense_ratio\": 0.320746261196015, \"grm\": 11.7039156912935, \"ltv\": 0.65, \"loan\": 13520000, \"rate\": 0.065, \"amort_years\": 30, \"annual_debt_service\": 1025467.16131498, \"dscr\": 1.15285602952318, \"debt_yield\": 0.0874420118343195, \"value_at_450bp\": 26271466.6666667, \"cap_450bp\": 0.045, \"value_at_475bp\": 24888757.8947368, \"cap_475bp\": 0.0475, \"value_at_500bp\": 23644320, \"cap_500bp\": 0.05, \"value_at_525bp\": 22518400, \"cap_525bp\": 0.0525, \"value_at_550bp\": 21494836.3636364, \"cap_550bp\": 0.055, \"value_at_575bp\": 20560278.2608696, \"cap_575bp\": 0.0575, \"value_at_600bp\": 19703600, \"cap_600bp\": 0.06, \"value_at_625bp\": 18915456, \"cap_625bp\": 0.0625, \"value_at_650bp\": 18187938.4615385, \"cap_650bp\": 0.065, \"comp_1_units\": 51, \"comp_1_price\": 30000000, \"comp_1_ppu\": 588235.294117647, \"comp_2_units\": 49, \"comp_2_price\": 13500000, \"comp_2_ppu\": 275510.204081633, \"comp_3_units\": 48, \"comp_3_price\": 15850000, \"comp_3_ppu\": 330208.333333333, \"comp_4_units\": 56, \"comp_4_price\": 6704958, \"comp_4_ppu\": 119731.392857143, \"comp_5_units\": 52, \"comp_5_price\": 39000000, \"comp_5_ppu\": 750000, \"comp_6_units\": 40, \"comp_6_price\": 5500000, \"comp_6_ppu\": 137500, \"comps_median_ppu\": 302859.268707483, \"comps_implied_value\": 16354400.5102041, \"ask_vs_comps\": 0.271828948240699, \"year_built\": 1923, \"res_area_sqft\": 86040, \"floors\": 6}, \"context\": {\"address\": \"295 St Johns Place\", \"borough\": \"Brooklyn\"}, \"text\": \"295 St Johns Place, Brooklyn - Prewar gem\\nVery high occupancy, lean expenses\\nAbove median price per home, prewar construction\\nTight financing, strong NOI and DSCR\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"supported\": 4, \"clarity\": 5, \"specific\": 3, \"tone\": 5}, \"reasons\": {\"supported\": \"Claims about prewar construction and above median price per home are not backed by data.\", \"clarity\": \"The text is clear and concise, allowing a busy broker to understand quickly.\", \"specific\": \"The text mentions prewar construction and above median price per home, but these are not specific to the building's strengths.\", \"tone\": \"The tone is professional and avoids hype.\"}}",
+  "usage": {
+    "prompt_tokens": 1342,
+    "prompt_tokens_details": {
+      "cached_tokens": 1296
+    },
+    "completion_tokens": 115,
+    "total_tokens": 1457
+  },
+  "seconds": 8.65
+}

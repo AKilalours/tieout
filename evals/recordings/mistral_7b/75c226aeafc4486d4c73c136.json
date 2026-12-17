@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"asking_price\": 4450000, \"units\": 12, \"occupancy\": 1, \"noi\": 289332, \"cap_rate\": 0.0650184269662921, \"price_per_unit\": 370833.333333333, \"expense_ratio\": 0.367580327868853, \"dscr\": 1.318797258378, \"comps_median_ppu\": 447500, \"ask_vs_comps\": -0.171322160148976, \"year_built\": 2013}, \"context\": {\"address\": \"527 Linwood Street\", \"borough\": \"Brooklyn\"}, \"text\": \"Newer construction in desirable Brooklyn.\\nAchieving full occupancy today.\\nPriced below the median sales.\\nComfortable financing is supported.\"}"
+    }
+  ],
+  "content": "{\"scores\": {\n    \"supported\": 4,\n    \"clarity\": 4,\n    \"specific\": 4,\n    \"tone\": 4\n},\n\"reasons\": {\n    \"supported\": \"While the claim of achieving full occupancy today is made, there's no evidence provided to support it.\",\n    \"clarity\": \"The text is clear and easy to understand, but could benefit from more concise phrasing.\",\n    \"specific\": \"While the property is identified as newer construction in Brooklyn, it does not highlight specific features or advantages that set it apart from others.\",\n    \"tone\": \"The text is professional, but leans slightly towards being promotional rather than completely devoid of hype.\"\n}}",
+  "usage": {
+    "prompt_tokens": 429,
+    "prompt_tokens_details": {
+      "cached_tokens": 65
+    },
+    "completion_tokens": 164,
+    "total_tokens": 593
+  },
+  "seconds": 16.066
+}
