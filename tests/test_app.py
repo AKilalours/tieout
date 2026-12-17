@@ -58,7 +58,9 @@ def test_labelling_page_scores_and_saves(tmp_path, monkeypatch):
          "values": {"asking_price": 8000000}, "context": {}}]))
     monkeypatch.chdir(tmp_path)
     monkeypatch.syspath_prepend(str(root))
-    at = AppTest.from_file(str(root / "pages" / "2_Label_the_copy.py"), default_timeout=60).run()
+    at = AppTest.from_file(str(root / "streamlit_app.py"), default_timeout=60)
+    at.query_params["page"] = "label"
+    at.run()
     at.text_input[0].input("Johnny").run()
     assert at.button[0].disabled
     for r in at.radio:
@@ -68,3 +70,25 @@ def test_labelling_page_scores_and_saves(tmp_path, monkeypatch):
     assert not at.exception
     saved = json.loads((tmp_path / "evals" / "labels" / "human-johnny.json").read_text())
     assert len(saved) == 4 and {r["human"] for r in saved} == {4}
+
+
+def test_staff_visits_are_not_counted_as_users(tmp_path, monkeypatch):
+    """The owner and reviewers open the app with ?staff=1; their clicks must not become sessions."""
+    import os
+    from pathlib import Path
+
+    from streamlit.testing.v1 import AppTest
+
+    from tests.test_data_build import FIXTURE
+    from tieout.data.build import build_all
+
+    build_all(FIXTURE[:1], tmp_path / "deals", n_errors=0)
+    monkeypatch.setenv("TIEOUT_DEALS", str(tmp_path / "deals"))
+    monkeypatch.setenv("TIEOUT_WORK", str(tmp_path / "work"))
+    monkeypatch.setenv("TIEOUT_LLM_MODE", "off")
+    monkeypatch.chdir(Path(__file__).parent.parent)
+    at = AppTest.from_file(str(Path("streamlit_app.py").resolve()), default_timeout=240)
+    at.query_params["staff"] = "1"
+    at.run()
+    assert not at.exception, at.exception
+    assert not Path(os.environ["TIEOUT_EVENTS_LOG"]).exists()

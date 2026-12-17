@@ -31,6 +31,22 @@ except Exception:
     pass
 S = st.session_state
 S.setdefault("session", events.new_session())
+# The owner and reviewers open the app with ?staff=1 so their visits are not counted as real
+# users. Kept for the whole visit, so following a link inside the app does not drop it.
+S.staff = S.get("staff") or "staff" in st.query_params
+
+
+def track(*args, **kw) -> None:
+    if not S.staff:
+        events.log(*args, **kw)
+
+
+# One app, one link for testers: <app link>?page=label opens the labelling page. (A multipage
+# link worked locally but crashed on the hosted app's newer Streamlit, so pages are routed here.)
+if st.query_params.get("page") == "label":
+    from evals.label_app import main as label_page
+    label_page()
+    st.stop()
 
 
 def model() -> LLM:
@@ -73,7 +89,7 @@ deal_dir = S.get("upload") or (str(DEALS / names[choice]["deal_id"]) if choice e
 if not deal_dir:
     st.stop()
 if S.get("opened") != deal_dir:
-    events.log(S.session, "open_deal", target=Path(deal_dir).name)
+    track(S.session, "open_deal", target=Path(deal_dir).name)
     S.opened = deal_dir
 
 with st.spinner("Agents at work"):
@@ -94,17 +110,17 @@ with a:
         if d["status"] == "awaiting approval":
             if cols[1].button("Approve", key=f"a{i}", disabled=not who.strip()):
                 drafts[i] = outreach.approve(d, who)
-                events.log(S.session, "approve_email", "outreach", d["buyer_id"])
+                track(S.session, "approve_email", "outreach", d["buyer_id"])
                 st.rerun()
             if cols[2].button("Reject", key=f"r{i}"):
                 drafts[i] = outreach.reject(d, who or "unknown", "not a fit")
-                events.log(S.session, "reject_email", "outreach", d["buyer_id"])
+                track(S.session, "reject_email", "outreach", d["buyer_id"])
                 st.rerun()
     st.caption("Nothing is sent from here.")
 with b:
     q = st.chat_input("“drop the ask to 11.5m”, “where does NOI come from”")
     if q:
-        events.log(S.session, "ask", "orchestrator", text=q)
+        track(S.session, "ask", "orchestrator", text=q)
         act = orchestrator.route(q, model())
         st.write(f"**{act['tool'].replace('_', ' ')}** {act['args']} · decided by {act['by']}")
         if act["tool"] == "explain" and act["args"].get("metric") in r["cells"]:
@@ -115,4 +131,4 @@ with b:
 with c:
     st.markdown("Score short model-written texts, blind to which model wrote them. "
                 "Your scores check whether the automatic grader can be trusted.")
-    st.page_link("pages/2_Label_the_copy.py", label="Open the labelling page", icon="✍️")
+    st.markdown("[Open the labelling page ✍️](?page=label" + ("&staff=1" if S.staff else "") + ")")
