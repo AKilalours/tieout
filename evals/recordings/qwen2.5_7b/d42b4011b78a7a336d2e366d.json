@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"asking_price\": 14550000, \"units\": 48, \"occupancy\": 0.9375, \"noi\": 851576, \"cap_rate\": 0.058527560137457, \"price_per_unit\": 303125, \"expense_ratio\": 0.383348491782576, \"dscr\": 1.18714016087852, \"comps_median_ppu\": 302859.268707483, \"ask_vs_comps\": 0.000877408486295028, \"year_built\": 1932}, \"context\": {\"address\": \"3031 Brighton 14 Street\", \"borough\": \"Brooklyn\"}, \"text\": \"Prewar walk-up with {units|count} homes\\nHealthy occupancy today\\nOffered at a {cap_rate|pct} cap rate\\nNear the median price vs recorded sales\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"supported\": 1, \"clarity\": 2, \"specific\": 1, \"tone\": 2}, \"reasons\": {\"supported\": \"Uses a cap rate not backed by the provided financials.\", \"clarity\": \"Confusing, uses placeholders without context.\", \"specific\": \"Generic claims about units and occupancy without specific details.\", \"tone\": \"Salesy, uses vague language like 'healthy occupancy'.\"}}",
+  "usage": {
+    "prompt_tokens": 432,
+    "prompt_tokens_details": {
+      "cached_tokens": 175
+    },
+    "completion_tokens": 93,
+    "total_tokens": 525
+  },
+  "seconds": 8.928
+}

@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"units\": 12, \"occupied\": 12, \"vacant\": 0, \"in_place_monthly\": 38530, \"occupancy\": 1, \"market_monthly\": 40834, \"gpr\": 458269, \"egi\": 457500, \"opex\": 168168, \"noi\": 289332, \"asking_price\": 4450000, \"units_pf\": 12, \"noi_pf\": 289332, \"cap_rate\": 0.0650184269662921, \"price_per_unit\": 370833.333333333, \"expense_ratio\": 0.367580327868853, \"grm\": 9.71045390371158, \"ltv\": 0.65, \"loan\": 2892500, \"rate\": 0.065, \"amort_years\": 30, \"annual_debt_service\": 219390.810954408, \"dscr\": 1.318797258378, \"debt_yield\": 0.100028349178911, \"value_at_450bp\": 6429600, \"cap_450bp\": 0.045, \"value_at_475bp\": 6091200, \"cap_475bp\": 0.0475, \"value_at_500bp\": 5786640, \"cap_500bp\": 0.05, \"value_at_525bp\": 5511085.71428572, \"cap_525bp\": 0.0525, \"value_at_550bp\": 5260581.81818182, \"cap_550bp\": 0.055, \"value_at_575bp\": 5031860.86956522, \"cap_575bp\": 0.0575, \"value_at_600bp\": 4822200, \"cap_600bp\": 0.06, \"value_at_625bp\": 4629312, \"cap_625bp\": 0.0625, \"value_at_650bp\": 4451261.53846154, \"cap_650bp\": 0.065, \"comp_1_units\": 13, \"comp_1_price\": 3623105, \"comp_1_ppu\": 278700.384615385, \"comp_2_units\": 10, \"comp_2_price\": 4200000, \"comp_2_ppu\": 420000, \"comp_3_units\": 14, \"comp_3_price\": 6650000, \"comp_3_ppu\": 475000, \"comp_4_units\": 8, \"comp_4_price\": 4650000, \"comp_4_ppu\": 581250, \"comp_5_units\": 8, \"comp_5_price\": 5500000, \"comp_5_ppu\": 687500, \"comp_6_units\": 12, \"comp_6_price\": 1400000, \"comp_6_ppu\": 116666.666666667, \"comps_median_ppu\": 447500, \"comps_implied_value\": 5370000, \"ask_vs_comps\": -0.171322160148976, \"year_built\": 2013, \"res_area_sqft\": 13764, \"floors\": 3}, \"context\": {\"address\": \"527 Linwood Street\", \"borough\": \"Brooklyn\"}, \"text\": \"Newer construction in desirable Brooklyn.\\nAchieving full occupancy today.\\nPriced below the median sales.\\nComfortable financing is supported.\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"supported\": 3, \"clarity\": 4, \"specific\": 2, \"tone\": 4}, \"reasons\": {\"supported\": \"Some claims lack supporting data, e.g., full occupancy.\", \"clarity\": \"Readers can understand the text, but the context is not fully utilized.\", \"specific\": \"The text is generic and does not highlight specific strengths of the building.\", \"tone\": \"The tone is professional but could be more confident.\"}}",
+  "usage": {
+    "prompt_tokens": 1246,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens": 102,
+    "total_tokens": 1348
+  },
+  "seconds": 20.211
+}

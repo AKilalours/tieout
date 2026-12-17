@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"units\": 89, \"occupied\": 85, \"vacant\": 4, \"in_place_monthly\": 224814, \"occupancy\": 0.955056179775281, \"market_monthly\": 306995, \"gpr\": 2864665, \"egi\": 2696825, \"opex\": 1060281, \"noi\": 1636544, \"asking_price\": 34950000, \"units_pf\": 89, \"noi_pf\": 1636544, \"cap_rate\": 0.0468252932761087, \"price_per_unit\": 392696.629213483, \"expense_ratio\": 0.393158992518981, \"grm\": 12.2003794510004, \"ltv\": 0.65, \"loan\": 22717500, \"rate\": 0.065, \"amort_years\": 30, \"annual_debt_service\": 1723080.63884417, \"dscr\": 0.949777951830382, \"debt_yield\": 0.072038912732475, \"value_at_450bp\": 36367644.4444445, \"cap_450bp\": 0.045, \"value_at_475bp\": 34453557.8947368, \"cap_475bp\": 0.0475, \"value_at_500bp\": 32730880, \"cap_500bp\": 0.05, \"value_at_525bp\": 31172266.6666667, \"cap_525bp\": 0.0525, \"value_at_550bp\": 29755345.4545455, \"cap_550bp\": 0.055, \"value_at_575bp\": 28461634.7826087, \"cap_575bp\": 0.0575, \"value_at_600bp\": 27275733.3333333, \"cap_600bp\": 0.06, \"value_at_625bp\": 26184704, \"cap_625bp\": 0.0625, \"value_at_650bp\": 25177600, \"cap_650bp\": 0.065, \"comp_1_units\": 119, \"comp_1_price\": 23500000, \"comp_1_ppu\": 197478.991596639, \"comp_2_units\": 56, \"comp_2_price\": 6704958, \"comp_2_ppu\": 119731.392857143, \"comp_3_units\": 69, \"comp_3_price\": 26851500, \"comp_3_ppu\": 389152.173913043, \"comp_4_units\": 105, \"comp_4_price\": 85000000, \"comp_4_ppu\": 809523.80952381, \"comp_5_units\": 70, \"comp_5_price\": 40000000, \"comp_5_ppu\": 571428.571428572, \"comp_6_units\": 51, \"comp_6_price\": 30000000, \"comp_6_ppu\": 588235.294117647, \"comps_median_ppu\": 480290.372670807, \"comps_implied_value\": 42745843.1677019, \"ask_vs_comps\": -0.182376638053833, \"year_built\": 1963, \"res_area_sqft\": 86000, \"floors\": 6}, \"context\": {\"buyer\": \"value-add, renovates units as they turn\"}, \"text\": \"Hi Lena, Bluestone Holdings, I noticed you prefer stabilized buildings. 545 Ocean Parkway in Brooklyn offers 89 homes with very high occupancy, below the median price vs. recorded sales, and is postwar. The asking price is $34,950,000. Let\\u2019s discuss further. Kindly, Firm\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"personal\": 3, \"supported\": 4, \"ask\": 2, \"respectful\": 5}, \"reasons\": {\"personal\": \"Doesn't clearly show the building fits the buyer's preference for value-add opportunities.\", \"supported\": \"Occupancy and price are supported, but no mention of renovation potential.\", \"ask\": \"No clear next step provided.\", \"respectful\": \"The tone is polite and non-pressuring.\"}}",
+  "usage": {
+    "prompt_tokens": 1399,
+    "prompt_tokens_details": {
+      "cached_tokens": 3
+    },
+    "completion_tokens": 98,
+    "total_tokens": 1497
+  },
+  "seconds": 15.254
+}

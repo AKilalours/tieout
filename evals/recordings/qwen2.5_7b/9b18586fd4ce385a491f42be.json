@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"asking_price\": 34950000, \"units\": 89, \"occupancy\": 0.955056179775281, \"noi\": 1636544, \"cap_rate\": 0.0468252932761087, \"price_per_unit\": 392696.629213483, \"expense_ratio\": 0.393158992518981, \"dscr\": 0.949777951830382, \"comps_median_ppu\": 480290.372670807, \"ask_vs_comps\": -0.182376638053833, \"year_built\": 1963}, \"context\": {\"buyer\": \"value-add, renovates units as they turn\"}, \"text\": \"Dear Lena, I came across a property that aligns with your value-add strategy. 545 Ocean Parkway in Brooklyn has 89 units, with 95.5% occupancy. The asking price is $34,950,000. I'd be happy to share more details with you. Would you like to schedule a call or receive the full package? Best regards, Firm\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"personal\": 3, \"supported\": 4, \"ask\": 5, \"respectful\": 5}, \"reasons\": {\"personal\": \"Doesn't tailor to the specific buyer's strategy.\", \"supported\": \"Lacks specific financial backing for claims.\", \"ask\": \"Clear next steps provided.\", \"respectful\": \"Respects the reader without pressure.\"}}",
+  "usage": {
+    "prompt_tokens": 485,
+    "prompt_tokens_details": {
+      "cached_tokens": 169
+    },
+    "completion_tokens": 82,
+    "total_tokens": 567
+  },
+  "seconds": 8.396
+}

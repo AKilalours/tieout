@@ -13,3 +13,4 @@ out/
 .DS_Store
 data/events/
 .streamlit/secrets.toml
+evals/_discarded/

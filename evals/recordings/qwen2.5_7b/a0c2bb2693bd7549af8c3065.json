@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"asking_price\": 20800000, \"units\": 54, \"occupancy\": 0.981481481481482, \"noi\": 1182216, \"cap_rate\": 0.0568373076923077, \"price_per_unit\": 385185.185185185, \"expense_ratio\": 0.320746261196015, \"dscr\": 1.15285602952318, \"comps_median_ppu\": 302859.268707483, \"ask_vs_comps\": 0.271828948240699, \"year_built\": 1923}, \"context\": {\"address\": \"295 St Johns Place\", \"borough\": \"Brooklyn\"}, \"text\": \"Prewar walk-up with {units|count} homes\\nVery high occupancy today\\nLean expenses\\nOffered at a {cap_rate|pct} cap rate\\nAbove the median price vs recorded sales\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"supported\": 2, \"clarity\": 3, \"specific\": 2, \"tone\": 3}, \"reasons\": {\"supported\": \"Claims about cap rate and price comparison lack supporting details.\", \"clarity\": \"Sentence structure could be clearer, especially with the use of placeholders.\", \"specific\": \"Uses generic terms like 'homes' and 'above the median price' without specifics.\", \"tone\": \"Tends towards a salesy tone with phrases like 'Offered at a cap rate'.\"}}",
+  "usage": {
+    "prompt_tokens": 453,
+    "prompt_tokens_details": {
+      "cached_tokens": 408
+    },
+    "completion_tokens": 111,
+    "total_tokens": 564
+  },
+  "seconds": 9.498
+}

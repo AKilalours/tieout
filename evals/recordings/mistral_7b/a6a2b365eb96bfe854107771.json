@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"asking_price\": 3250000, \"units\": 10, \"occupancy\": 1, \"noi\": 188681, \"cap_rate\": 0.0580556923076923, \"price_per_unit\": 325000, \"expense_ratio\": 0.374872443908451, \"dscr\": 1.17756905881951, \"comps_median_ppu\": 254745.5, \"ask_vs_comps\": 0.275783085471579, \"year_built\": 1906}, \"context\": {\"buyer\": \"value-add, renovates units as they turn\"}, \"text\": \"Priya,\\n\\nGiven Atlas Capital's focus on value-add properties, I wanted to introduce 632 Sterling Place in Brooklyn. This prewar building presents a compelling opportunity for renovation and repositioning.\\n\\nIt is currently listed at $3,250,000, and the financials show a 5.8%.\\n\\nI understand you are selective, so I am not pushing for a quick decision. Would you prefer to review the full package, or would you be open to a brief call next week to discuss the potential here?\"}"
+    }
+  ],
+  "content": "{\"scores\": {\n\"personal\": 4,\n\"supported\": 4,\n\"ask\": 4,\n\"respectful\": 5\n},\n\"reasons\": {\n\"personal\": \"While the text mentions the buyer's focus on value-add properties, it does not provide specific details about how this property aligns with their preferences or needs.\",\n\"supported\": \"The text provides the asking price and cap rate, but it does not back up other claims such as the potential for renovation and repositioning.\",\n\"ask\": \"While the text offers a brief call as a next step, it does not provide a clear, easy next step that would be obvious to the recipient.\",\n\"respectful\": \"The text is respectful and does not apply any pressure or false urgency.\"\n}}",
+  "usage": {
+    "prompt_tokens": 506,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens": 175,
+    "total_tokens": 681
+  },
+  "seconds": 20.659
+}

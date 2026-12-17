@@ -17,7 +17,9 @@ Severity = Literal["info", "warn", "block"]
 # Plausible ranges for NYC multifamily. Outside them is not wrong, only worth a look.
 CAP_RATE_RANGE = (Decimal("0.02"), Decimal("0.12"))
 EXPENSE_RATIO_RANGE = (Decimal("0.25"), Decimal("0.65"))
-MIN_DSCR = Decimal("1.20")
+# One floor for the checker, the wording and the chart. Agency multifamily loans commonly
+# size to 1.25x; some lenders go to 1.20x. We use the stricter one.
+MIN_DSCR = Decimal("1.25")
 
 
 class Finding(BaseModel):

@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"asking_price\": 20800000, \"units\": 54, \"occupancy\": 0.981481481481482, \"noi\": 1182216, \"cap_rate\": 0.0568373076923077, \"price_per_unit\": 385185.185185185, \"expense_ratio\": 0.320746261196015, \"dscr\": 1.15285602952318, \"comps_median_ppu\": 302859.268707483, \"ask_vs_comps\": 0.271828948240699, \"year_built\": 1923}, \"context\": {\"buyer\": \"value-add, renovates units as they turn\"}, \"text\": \"Dear Lena,\\n\\nKnowing Bluestone Holdings focuses on value-add renovations, I wanted to introduce 295 St Johns Place. This prewar asset in Brooklyn features very high occupancy and lean expenses, offering a strong foundation for your strategy.\\n\\nWhile the asking price is $20,800,000 and it is above the median, the potential for NOI growth is clear. We have the full package ready, which includes details on the 5.7% and 32.1%.\\n\\nWould you prefer a quick call to discuss the unit count, or should I send the complete offering memorandum?\\n\\nFirm\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"personal\": 4, \"supported\": 5, \"ask\": 4, \"respectful\": 5}, \"reasons\": {\"personal\": \"Could better tailor to the specific focus on value-add renovations.\", \"supported\": \"All claims are backed by the values given.\", \"ask\": \"Asks for a call or document, but could be more specific.\", \"respectful\": \"Respects the reader without pressure.\"}}",
+  "usage": {
+    "prompt_tokens": 535,
+    "prompt_tokens_details": {
+      "cached_tokens": 394
+    },
+    "completion_tokens": 93,
+    "total_tokens": 628
+  },
+  "seconds": 8.08
+}

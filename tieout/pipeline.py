@@ -15,6 +15,7 @@ from pathlib import Path
 from tieout.agents import comps as comps_agent
 from tieout.agents import crm, narrative, outreach
 from tieout.checker import tieout as chk
+from tieout.data import regulation
 from tieout.data.firms import FIRMS
 from tieout.deck import writer
 from tieout.intake.agent import run as intake
@@ -50,6 +51,7 @@ def run_deal(deal_dir: Path, out: Path, firm: str | None = None, llm: LLM | None
     firm = firm or firm_for(deal_dir)
     steps = Steps()
     prop = json.loads((deal_dir / "property.json").read_text())
+    prop["regulation"] = regulation.status(prop.get("bbl"))
     as_of = date(2026, 11, 30)
 
     facts, report = steps.run("intake", lambda: intake(deal_dir),
@@ -91,12 +93,20 @@ def run_deal(deal_dir: Path, out: Path, firm: str | None = None, llm: LLM | None
                            lambda r: f"{len(r)} drafts awaiting approval")
         (out / "emails.json").write_text(json.dumps(emails, indent=2))
 
-    exclude = [prop["address"]] + [c.address for c in comps]
+    exclude = ([prop["address"]] + [c.address for c in comps]
+               + [f"sold {comps_agent.sold_label(c.sale_date)}" for c in comps])
     items = steps.run("checker", lambda: chk.check_deck(deck, values, manifest, exclude=exclude)
+                      + chk.check_typed(wb, cells, manifest, facts)
                       + chk.check_documents(facts, prop, report) + chk.check_market(values),
                       lambda r: f"{len(r)} findings")
     sheet = chk.review_sheet(items)
     chk.save(sheet, out / "review_sheet.json")
+    if sheet["status"] == "blocked":
+        writer.stamp_blocked(deck)
+    if sheet["status"] == "blocked" and emails:
+        # A blocked deal must not reach a buyer: drafts are held until the checker passes.
+        emails = [outreach.hold(e, "deal is blocked by the checker") for e in emails]
+        (out / "emails.json").write_text(json.dumps(emails, indent=2))
     run = {"deal": deal_dir.name, "firm": firm, "steps": steps.items, "llm": llm.usage(),
            "status": sheet["status"], "narrative": narr}
     (out / "run.json").write_text(json.dumps(run, indent=2, default=str))

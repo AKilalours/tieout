@@ -7,14 +7,17 @@ its workbook cell and formula, the facts that cell reads, and where each fact ca
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import openpyxl
 
 from tieout.agents import orchestrator
 from tieout.app.helpers import evidence
+from tieout.cre.checks import MIN_DSCR
 from tieout.data.firms import FIRMS
 from tieout.deck.fmt import FORMATS
+from tieout.underwrite.recalc import recalculated_workbook
 
 PCT = {"cap_rate", "occupancy", "expense_ratio", "debt_yield", "ltv", "rate", "ask_vs_comps"}
 MULT = {"dscr", "grm"}
@@ -30,6 +33,13 @@ LABEL = {"noi": "Net operating income", "egi": "Effective gross income", "opex":
 BORO = {"MN": "Manhattan", "BK": "Brooklyn", "QN": "Queens", "BX": "The Bronx", "SI": "Staten Island"}
 
 
+def cell_order(ref: str) -> tuple:
+    """'Sheet'!B9 before 'Sheet'!B10: sort by sheet, column, then row as a number."""
+    sheet, cell = ref.rsplit("!", 1)
+    m = re.match(r"([A-Z]+)(\d+)", cell)
+    return (sheet, m[1], int(m[2])) if m else (sheet, cell, 0)
+
+
 def fmt(k: str, v) -> str:
     if v is None:
         return "–"
@@ -40,6 +50,7 @@ def fmt(k: str, v) -> str:
 def build(r: dict, deal_dir: Path, out_dir: Path) -> dict:
     wb_path = out_dir / "underwriting.xlsx"
     wb = openpyxl.load_workbook(wb_path)
+    calc = recalculated_workbook(wb_path)
     graph = orchestrator.dependency_graph(wb_path)
     by_cell = {orchestrator.norm_ref(v): k for k, v in r["cells"].items()}
 
@@ -47,12 +58,18 @@ def build(r: dict, deal_dir: Path, out_dir: Path) -> dict:
         ref = orchestrator.norm_ref(r["cells"][metric])
         sheet, cell = ref.split("!")
         val = wb[sheet][cell].value
-        reads = sorted(graph.get(ref, set()))
+        reads = sorted(graph.get(ref, set()), key=cell_order)
+
+        def value(c: str):
+            s, a = c.rsplit("!", 1)
+            v = calc[s.strip("'")][a].value
+            return f"{v:,.0f}" if isinstance(v, (int, float)) and abs(v) >= 100 else v
+
         named = [{"cell": c, "metric": by_cell.get(c), "label": LABEL.get(by_cell.get(c, ""), ""),
-                  "source": _cell_source(wb, c)} for c in reads[:6]]
+                  "source": _cell_source(wb, c), "value": value(c)} for c in reads[:60]]
         return {"cell": ref, "formula": val if isinstance(val, str) and val.startswith("=") else None,
                 "typed": None if isinstance(val, str) and str(val).startswith("=") else val,
-                "reads": named, "more": max(0, len(reads) - 6)}
+                "reads": named, "more": max(0, len(reads) - 60)}
 
     facts = {x.key: x for x in r["facts"]}
     numbers = []
@@ -65,7 +82,7 @@ def build(r: dict, deal_dir: Path, out_dir: Path) -> dict:
             entry["source"] = {"kind": "public_record", "text": "NYC building record (PLUTO)"}
         else:
             entry["cell"] = cell_view(k)
-            entry["source"] = _deep_source(k, facts, deal_dir)
+            entry["source"] = _deep_source(k, facts, deal_dir, r["comps"])
         numbers.append(entry)
 
     impacts = {k: orchestrator.impact(graph, r["cells"], r["manifest"], k)
@@ -90,8 +107,11 @@ def build(r: dict, deal_dir: Path, out_dir: Path) -> dict:
         "impacts": {k: {**x, "label": LABEL.get(k, k)} for k, x in impacts.items()},
         "comps": [{"address": c.address, "units": c.units, "ppu": fmt("price_per_unit", c.price_per_unit),
                    "date": c.sale_date, "why": c.why} for c in r["comps"]],
-        "emails": [{k: e[k] for k in ("buyer", "company", "subject", "body", "status", "by")}
+        "emails": [{**{k: e[k] for k in ("buyer", "company", "subject", "body", "status", "by")},
+                    "template": e.get("template"), "hold_reason": e.get("hold_reason")}
                    for e in r["emails"]],
+        "values": {k: float(x) for k, x in v.items() if isinstance(x, (int, float))},
+        "floor": float(MIN_DSCR),
         "docs": _docs(r, deal_dir),
         "narrative": r["run"]["narrative"],
     }
@@ -100,7 +120,7 @@ def build(r: dict, deal_dir: Path, out_dir: Path) -> dict:
 def _docs(r: dict, deal_dir: Path) -> dict:
     """A glimpse of each document as it arrived, for the opening scene."""
     facts = r["facts"]
-    units = [x for x in facts if x.key.startswith("unit_")][:4]
+    units = [x for x in facts if x.key.startswith("unit_") and x.key.endswith("_in_place_rent")][:4]
     rr = units[0].citation if units else None
     ask = next((x for x in facts if x.key == "asking_price"), None)
     layout = r["report"]["rent_roll_method"].split(":")[-1].replace("_", " ")
@@ -135,15 +155,26 @@ DERIVED = {"cap_rate": ["noi", "asking_price"], "price_per_unit": ["asking_price
            "loan": ["asking_price"]}
 
 
-def _deep_source(metric: str, facts: dict, deal_dir: Path) -> dict:
+def _deep_source(metric: str, facts: dict, deal_dir: Path, comps: list | tuple = ()) -> dict:
     """Follow a metric down to the documents: which facts, and where each was read."""
     keys = []
     for m in DERIVED.get(metric, [metric]):
         keys += METRIC_FACTS.get(m, [])
-    if metric.startswith("value_at") or metric.startswith("cap_"):
+    if metric.startswith("cap_"):
+        return {"kind": "assumption", "text": "Underwriting assumption: a cap rate the analyst sets "
+                                              "to value the building, not read from a document"}
+    if metric.startswith("value_at"):
         keys = METRIC_FACTS["noi"]
+    m = re.match(r"comp_(\d+)_", metric)
+    if m and int(m[1]) <= len(comps):
+        c = comps[int(m[1]) - 1]
+        return {"kind": "public_record",
+                "text": f"NYC Dept. of Finance rolling sales: {c.address}, {c.neighborhood}, sold "
+                        f"{c.sale_date} for ${c.sale_price:,} ({c.units} homes). Picked because: "
+                        + ", ".join(c.why)}
     if metric.startswith("comp") or metric == "ask_vs_comps":
-        return {"kind": "public_record", "text": "NYC Dept. of Finance recorded sales"}
+        return {"kind": "public_record", "text": "NYC Dept. of Finance rolling sales: the median of "
+                + ", ".join(f"{c.address} ({c.sale_date})" for c in comps)}
     rows = []
     for k in dict.fromkeys(keys):
         f = facts.get(k)
@@ -151,12 +182,12 @@ def _deep_source(metric: str, facts: dict, deal_dir: Path) -> dict:
             continue
         c = f.citation.model_dump()
         if c["kind"] == "computed":
-            for sub in c["inputs"][:3]:
+            for sub in c["inputs"][:60]:
                 if sub in facts:
                     rows.append({"fact": sub, "by": facts[sub].extracted_by.split(":")[0],
                                  "where": evidence(deal_dir, facts[sub].citation.model_dump())})
-            if len(c["inputs"]) > 3:
-                rows.append({"fact": f"+{len(c['inputs']) - 3} more", "by": "", "where": c["formula"]})
+            if len(c["inputs"]) > 60:
+                rows.append({"fact": f"+{len(c['inputs']) - 60} more", "by": "", "where": c["formula"]})
         else:
             rows.append({"fact": k, "by": f.extracted_by.split(":")[0], "where": evidence(deal_dir, c)})
     return {"kind": "documents", "rows": rows}

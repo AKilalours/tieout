@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"asking_price\": 14550000, \"units\": 48, \"occupancy\": 0.9375, \"noi\": 851576, \"cap_rate\": 0.058527560137457, \"price_per_unit\": 303125, \"expense_ratio\": 0.383348491782576, \"dscr\": 1.18714016087852, \"comps_median_ppu\": 302859.268707483, \"ask_vs_comps\": 0.000877408486295028, \"year_built\": 1932}, \"context\": {\"address\": \"3031 Brighton 14 Street\", \"borough\": \"Brooklyn\"}, \"text\": \"Prewar walk-up with {units|count} homes\\nHealthy occupancy today\\nOffered at a {cap_rate|pct} cap rate\\nNear the median price vs recorded sales\"}"
+    }
+  ],
+  "content": "{\"scores\": {\n    \"supported\": 4,\n    \"clarity\": 4,\n    \"specific\": 4,\n    \"tone\": 4\n},\n\"reasons\": {\n    \"supported\": \"While the text provides some values, it does not back every claim. For instance, the occupancy rate is given, but there's no mention of how the cap rate is calculated or what specific features make it a prewar walk-up.\",\n    \"clarity\": \"The text is generally clear, but the lack of specific details about the property might make it less instantly understandable for a busy broker.\",\n    \"specific\": \"Though the text mentions the number of units and the occupancy rate, it does not highlight any unique selling points or specific strengths of the property.\",\n    \"tone\": \"The text is somewhat confident and professional, but it could be more convincing and tailored to an institutional buyer by providing more detailed information.\"\n}}",
+  "usage": {
+    "prompt_tokens": 455,
+    "prompt_tokens_details": {
+      "cached_tokens": 454
+    },
+    "completion_tokens": 211,
+    "total_tokens": 666
+  },
+  "seconds": 26.945
+}

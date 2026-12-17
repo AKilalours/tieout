@@ -9,9 +9,9 @@
       "drafts": 16,
       "first_try_valid": 1.0,
       "fell_back_to_template": 0,
-      "judge_quality_mean": 3.56,
-      "seconds_per_call": 14.08,
-      "tokens": 7997,
+      "judge_quality_mean": 3.53,
+      "seconds_per_call": 16.21,
+      "tokens": 7951,
       "usd": 0.0
     },
     {
@@ -20,9 +20,20 @@
       "drafts": 16,
       "first_try_valid": 0.688,
       "fell_back_to_template": 5,
-      "judge_quality_mean": 3.86,
-      "seconds_per_call": 8.11,
-      "tokens": 9851,
+      "judge_quality_mean": 3.89,
+      "seconds_per_call": 7.51,
+      "tokens": 9897,
+      "usd": 0.0
+    },
+    {
+      "model": "local-gemma4",
+      "model_id": "gemma4:e4b",
+      "drafts": 16,
+      "first_try_valid": 0.812,
+      "fell_back_to_template": 3,
+      "judge_quality_mean": 3.94,
+      "seconds_per_call": 38.25,
+      "tokens": 24444,
       "usd": 0.0
     },
     {

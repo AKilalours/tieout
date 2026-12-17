@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"asking_price\": 4450000, \"units\": 12, \"occupancy\": 1, \"noi\": 289332, \"cap_rate\": 0.0650184269662921, \"price_per_unit\": 370833.333333333, \"expense_ratio\": 0.367580327868853, \"dscr\": 1.318797258378, \"comps_median_ppu\": 447500, \"ask_vs_comps\": -0.171322160148976, \"year_built\": 2013}, \"context\": {\"buyer\": \"first-time multifamily buyer, needs hand-holding\"}, \"text\": \"Rafael,\\n\\nGiven your focus on stabilized assets, I wanted to introduce 527 Linwood Street in Brooklyn. This newer construction property is currently at full occupancy and priced below the median comparable sales.\\n\\nIt offers a strong profile, with an asking price of $4,450,000 and a 6.5%.\\n\\nI understand you are new to multifamily, so I am happy to provide detailed analysis. Would you prefer I send the full package, or would you be open to a quick introductory call next week?\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"personal\": 3, \"supported\": 4, \"ask\": 5, \"respectful\": 5}, \"reasons\": {\"personal\": \"Doesn't fully leverage the buyer's need for hand-holding.\", \"supported\": \"Lacks specific financial backing for the cap rate.\", \"ask\": \"Clear and direct next step.\", \"respectful\": \"Respects the buyer's experience level without pressuring.\"}}",
+  "usage": {
+    "prompt_tokens": 488,
+    "prompt_tokens_details": {
+      "cached_tokens": 365
+    },
+    "completion_tokens": 92,
+    "total_tokens": 580
+  },
+  "seconds": 7.767
+}

@@ -1,9 +1,48 @@
 {
-  "judge": {"label": "judge", "base_url_env": "JUDGE_BASE_URL", "model_env": "JUDGE_MODEL", "key_env": "JUDGE_API_KEY"},
+  "judge": {
+    "label": "judge",
+    "base_url_env": "JUDGE_BASE_URL",
+    "model_env": "JUDGE_MODEL",
+    "key_env": "JUDGE_API_KEY"
+  },
   "candidates": [
-    {"label": "local-small", "base_url": "http://localhost:11434/v1", "model": "llama3.1:8b"},
-    {"label": "local-qwen", "base_url": "http://localhost:11434/v1", "model": "qwen2.5:7b"},
-    {"label": "hosted", "base_url_env": "HOSTED_BASE_URL", "model_env": "HOSTED_MODEL", "key_env": "HOSTED_API_KEY",
-     "usd_per_m_input_env": "HOSTED_USD_PER_M_INPUT", "usd_per_m_output_env": "HOSTED_USD_PER_M_OUTPUT"}
+    {
+      "label": "local-small",
+      "base_url": "http://localhost:11434/v1",
+      "model": "llama3.1:8b"
+    },
+    {
+      "label": "local-qwen",
+      "base_url": "http://localhost:11434/v1",
+      "model": "qwen2.5:7b"
+    },
+    {
+      "label": "local-gemma4",
+      "base_url": "http://localhost:11434/v1",
+      "model": "gemma4:e4b",
+      "optional": true
+    },
+    {
+      "label": "hosted",
+      "base_url_env": "HOSTED_BASE_URL",
+      "model_env": "HOSTED_MODEL",
+      "key_env": "HOSTED_API_KEY",
+      "usd_per_m_input_env": "HOSTED_USD_PER_M_INPUT",
+      "usd_per_m_output_env": "HOSTED_USD_PER_M_OUTPUT"
+    }
+  ],
+  "judges": [
+    {
+      "label": "judge-qwen",
+      "base_url": "http://localhost:11434/v1",
+      "model": "qwen2.5:7b",
+      "note": "same family as a candidate: may favor its own writing"
+    },
+    {
+      "label": "judge-independent",
+      "base_url": "http://localhost:11434/v1",
+      "model": "mistral:7b",
+      "note": "a family none of the candidates come from"
+    }
   ]
 }

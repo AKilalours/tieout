@@ -89,3 +89,21 @@ def test_answer_key_records_what_the_email_says(built):
         body = (root / d["deal_id"] / "thread.eml").read_text()
         occ = Decimal(k["stated_occupancy"])
         assert ("fully occupied" in body) if occ == 1 else (f"{occ * 100:.0f}%" in body)
+
+
+def test_rent_stabilized_list_is_read_by_block_and_lot(tmp_path):
+    """Tester report (Dec 16 2026): nothing said whether a prewar Brooklyn walk-up is rent
+    stabilized. The state's building list is parsed by block and lot, and a building missing
+    from it is "not on the list", never "free market"."""
+    from tieout.data import regulation as R
+
+    text = ("List of Bronx Buildings Containing Stabilized Units\n"
+            "10451 342 E 146TH ST    BRONX 60 MULTIPLE DWELLING A   2326 26\n"
+            "10451 345 E 146TH ST    BRONX 60 MULTIPLE DWELLING A 421-A (1-15)  2329 93\n")
+    rows = R.parse_lines(text, "2")
+    assert [r["bbl"] for r in rows] == ["2023260026", "2023290093"]
+    p = tmp_path / "rs.csv"
+    p.write_text("bbl,zip,line\n2023260026,10451,x\n")
+    assert R.status("2023260026", p) == "stabilized"
+    assert R.status("2099990001", p) == "not on the list"
+    assert R.status("2023260026", tmp_path / "missing.csv") == "unknown"

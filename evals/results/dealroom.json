@@ -1,0 +1,16 @@
+{
+  "deals": 40,
+  "messages_per_thread": 53,
+  "facts_checked": 160,
+  "agent_current_value_right": 1.0,
+  "baseline_current_value_right": 0.4813,
+  "context_tokens_kept": 3797,
+  "thread_tokens": 71093,
+  "context_share_kept": 0.0534,
+  "dropped_because": {
+    "no deal facts": 1600,
+    "names a number, but not on behalf of ownership": 240,
+    "superseded by a later message from ownership": 120
+  },
+  "misses": []
+}

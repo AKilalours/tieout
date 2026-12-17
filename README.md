@@ -72,10 +72,31 @@ Prompt v1 showed the model the figures and told it not to type them; both local 
 
 | Model | Drafts valid on first try, v1 | v2 | Judge quality, v2 (1 to 5) | Seconds per answer |
 |---|---|---|---|---|
-| llama 3.1 8B (local) | <!--claim:models_v1.rows.0.first_try_valid-->0.0%<!--/claim--> | <!--claim:models.rows.0.first_try_valid-->100.0%<!--/claim--> | <!--claim:models.rows.0.judge_quality_mean-->3.56<!--/claim--> | <!--claim:models.rows.0.seconds_per_call-->14.08<!--/claim--> |
-| qwen 2.5 7B (local) | <!--claim:models_v1.rows.1.first_try_valid-->0.0%<!--/claim--> | <!--claim:models.rows.1.first_try_valid-->68.8%<!--/claim--> | <!--claim:models.rows.1.judge_quality_mean-->3.86<!--/claim--> | <!--claim:models.rows.1.seconds_per_call-->8.11<!--/claim--> |
+| llama 3.1 8B (local) | <!--claim:models_v1.rows.0.first_try_valid-->0.0%<!--/claim--> | <!--claim:models.rows.0.first_try_valid-->100.0%<!--/claim--> | <!--claim:models.rows.0.judge_quality_mean-->3.53<!--/claim--> | <!--claim:models.rows.0.seconds_per_call-->16.21<!--/claim--> |
+| qwen 2.5 7B (local) | <!--claim:models_v1.rows.1.first_try_valid-->0.0%<!--/claim--> | <!--claim:models.rows.1.first_try_valid-->68.8%<!--/claim--> | <!--claim:models.rows.1.judge_quality_mean-->3.89<!--/claim--> | <!--claim:models.rows.1.seconds_per_call-->7.51<!--/claim--> |
+| gemma 4 E4B (local, newest) | not run | <!--claim:models.rows.2.first_try_valid-->81.2%<!--/claim--> | <!--claim:models.rows.2.judge_quality_mean-->3.94<!--/claim--> | <!--claim:models.rows.2.seconds_per_call-->38.25<!--/claim--> |
 
 Every answer is recorded in `evals/recordings/`, so CI replays exactly what each model said. The judge here is qwen itself, which favors its own writing; quality is only compared across models once an independent judge and the human labels are in.
+
+### Can the judge be trusted? Checked against a person, blind
+
+A person scores the same texts first, without seeing the model or any judge's score (`streamlit run evals/label_app.py`). Each judge is then scored against those labels. A judge is trusted for a criterion only when it is within one point on 80% of texts and its weighted kappa is at least 0.4.
+
+| Judge | Labels | Within one point | Weighted kappa | Leans (judge minus person) |
+|---|---|---|---|---|
+| qwen 2.5 7B (same family as a candidate) | <!--claim:calibration.labels-->not yet measured<!--/claim--> | <!--claim:calibration.judges.0.overall.within_one-->not yet measured<!--/claim--> | <!--claim:calibration.judges.0.overall.kappa-->not yet measured<!--/claim--> | <!--claim:calibration.judges.0.overall.judge_minus_human-->not yet measured<!--/claim--> |
+| mistral 7B (independent family) | <!--claim:calibration.labels-->not yet measured<!--/claim--> | <!--claim:calibration.judges.1.overall.within_one-->not yet measured<!--/claim--> | <!--claim:calibration.judges.1.overall.kappa-->not yet measured<!--/claim--> | <!--claim:calibration.judges.1.overall.judge_minus_human-->not yet measured<!--/claim--> |
+
+### Context at scale: the deal room
+
+A real deal lives in a long thread: the seller lowers the ask, the offer date moves, buyers float their own numbers, replies quote the first email, and most messages are tours and NDAs. The deal-room agent keeps only what ownership said in its own words, lets a later statement replace an earlier one, and hands a model only the messages that set a current term, each kept fact pointing at its message and each dropped message saying why.
+
+Measured by `python -m evals.dealroom` on a thread of about <!--claim:dealroom.messages_per_thread-->53<!--/claim--> messages for each of the <!--claim:dealroom.deals-->40<!--/claim--> deals:
+
+| Measure | Deal-room agent | Same patterns over the whole thread |
+|---|---|---|
+| Current terms right (ask, offer date, occupancy, taxes) | <!--claim:dealroom.agent_current_value_right-->100.0%<!--/claim--> | <!--claim:dealroom.baseline_current_value_right-->48.1%<!--/claim--> |
+| Share of the thread a model has to read | <!--claim:dealroom.context_share_kept-->5.3%<!--/claim--> | 100% |
 
 Every number above is filled from `evals/results/` by `python -m evals.claims --write`, and CI fails if they ever disagree.
 
@@ -111,7 +132,8 @@ Reports appear here exactly as written. None yet.
 - Scanned rent rolls are the weak spot. OCR reads each page three ways and votes; what it still cannot read is checked against the document's own TOTAL row and sent to review, never guessed.
 - Rent rolls, operating statements and seller emails are generated on real buildings, because real ones are private. Each has an answer key, which is what makes the scores exact.
 - The friction detector is measured on simulated sessions. Real tester sessions are kept privately and reported on their own by `python -m tieout.friction`, never mixed in.
-- The judge is only trusted once it agrees with human labels; until then the app says so.
+- The judge is only trusted once it agrees with human labels; until then the table says "not yet measured".
+- The deal-room threads are built from patterns seen in real threads, and the same person wrote the agent, so a perfect score there means "handles these patterns", not "handles every inbox". Real threads are next, with the owner's permission.
 - With prompt v2, llama's copy is valid but leans on the prompt's worked example ("Prewar walk-up with … homes"). Next: rotate examples and score the judge's "specific" criterion against human labels.
 
 Design choices and why: [docs/decisions.md](docs/decisions.md) · Real estate rules: [docs/cre-rules.md](docs/cre-rules.md)

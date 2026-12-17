@@ -91,3 +91,82 @@ def test_long_kpi_values_shrink_to_fit(tmp_path):
              for sh in sl.shapes if sh.has_text_frame for p in sh.text_frame.paragraphs
              if p.font.size and p.text in ("$1,143,741", "60", "$24,800,000")}
     assert sizes["60"] == 28 and sizes["$1,143,741"] == 24 and sizes["$24,800,000"] == 24
+
+
+@needs_office
+def test_slide_totals_are_formulas_and_typed_ones_are_blocked(tmp_path):
+    """R11 (Dec 16 2026, tester report): market rent on the rent roll slide was a typed number
+    in the workbook, so the trace showed rows that nothing tied to it. Totals are now formulas,
+    and the checker blocks any slide number typed into a cell that no document states."""
+    import openpyxl
+
+    from tests.test_data_build import FIXTURE
+    from tieout.checker.tieout import check_typed
+    from tieout.data.build import build_all
+    from tieout.pipeline import run_deal
+
+    build_all(FIXTURE[:1], tmp_path / "deals", n_errors=0)
+    r = run_deal(tmp_path / "deals" / "deal_01", tmp_path / "out")
+    wb_path = tmp_path / "out" / "underwriting.xlsx"
+    assert not check_typed(wb_path, r["cells"], r["manifest"], r["facts"])
+    sheet, cell = r["cells"]["market_monthly"].rsplit("!", 1)
+    wb = openpyxl.load_workbook(wb_path)
+    assert str(wb[sheet.strip("'")][cell].value).startswith("=SUM(")
+    wb[sheet.strip("'")][cell].value = 123456
+    wb.save(wb_path)
+    items = check_typed(wb_path, r["cells"], r["manifest"], r["facts"])
+    assert [i.rule for i in items] == ["typed_number"] and items[0].severity == "block"
+
+
+def test_market_findings_change_the_status():
+    """R12 (Dec 16 2026, tester report): a deal showed "Ready to send" while the same page said
+    its DSCR was below the lender floor. Market findings were forced to info severity."""
+    from tieout.checker.tieout import check_market, review_sheet
+
+    items = check_market({"cap_rate": 0.05, "expense_ratio": 0.4, "dscr": 0.94})
+    assert review_sheet(items)["status"] == "needs review"
+    fine = check_market({"cap_rate": 0.05, "expense_ratio": 0.4, "dscr": 1.4})
+    assert review_sheet(fine)["status"] == "ready"
+
+
+@needs_office
+def test_blocked_deck_is_stamped_and_its_drafts_held(tmp_path):
+    """R13 (Dec 16 2026, tester report): a blocked deal's deck looked finished and its buyer
+    drafts could be approved."""
+    from pptx import Presentation
+
+    from tests.test_data_build import FIXTURE
+    from tieout.data.build import build_all
+    from tieout.data.errors import ERROR_TYPES
+    from tieout.deck.writer import DO_NOT_SEND
+    from tieout.pipeline import run_deal
+
+    idx = build_all(FIXTURE, tmp_path / "deals", n_errors=len(ERROR_TYPES))
+    d = next(x for x in idx if "duplicate_unit" in x["planted_errors"])
+    r = run_deal(tmp_path / "deals" / d["deal_id"], tmp_path / "out")
+    assert r["review"]["status"] == "blocked"
+    slides = Presentation(tmp_path / "out" / "offering_memo.pptx").slides
+    texts = [sh.text_frame.text for s in slides for sh in s.shapes if sh.has_text_frame]
+    assert sum(DO_NOT_SEND in t for t in texts) == len(slides)
+    assert all(e["status"] == "held" for e in r["emails"])
+
+
+def test_repaired_values_are_named_once_per_row():
+    """R14 (Dec 16 2026, tester report): "6 values were repaired; spot-check them" did not say
+    which. The flag now names each value and its page, one entry per document row."""
+    from tieout.checker.tieout import check_documents
+    from tieout.ledger import Citation, Fact
+
+    pdf = Citation(kind="pdf", file="rent_roll.pdf", page=1)
+    facts = [Fact(key="unit_1a_in_place_rent", value=2620, unit="usd", citation=pdf, extracted_by="ocr",
+                  confidence=0.8),
+             Fact(key="unit_1a_market_rent", value=2900, unit="usd", citation=pdf, extracted_by="ocr",
+                  confidence=0.8),
+             Fact(key="unit_count", value=1, unit="count", citation=pdf, extracted_by="ocr",
+                  confidence=1.0),
+             Fact(key="occupied_count", value=1, unit="count", citation=pdf, extracted_by="ocr",
+                  confidence=1.0)]
+    items = [i for i in check_documents(facts, {}, {"t12_months": [f"2025-{m:02d}-01" for m in range(1, 13)]})
+             if i.rule == "low_confidence_reads"]
+    assert len(items) == 1 and items[0].severity == "warn"
+    assert items[0].message.startswith("1 values") and "unit 1A rent (rent_roll.pdf p.1)" in items[0].message

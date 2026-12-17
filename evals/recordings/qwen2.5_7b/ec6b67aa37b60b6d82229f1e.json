@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"asking_price\": 7600000, \"units\": 18, \"occupancy\": 0.944444444444444, \"noi\": 452223, \"cap_rate\": 0.0595030263157895, \"price_per_unit\": 422222.222222222, \"expense_ratio\": 0.339539862919868, \"dscr\": 1.20692596902014, \"comps_median_ppu\": 341981.771255061, \"ask_vs_comps\": 0.234633707734427, \"year_built\": 2025}, \"context\": {\"address\": \"69 Hope Street\", \"borough\": \"Brooklyn\"}, \"text\": \"Newer construction building at 69 Hope Street in Brooklyn\\nHealthy occupancy rate today\\nOffered at a {cap_rate|pct} cap rate\\nLean expenses support strong net operating income\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"supported\": 3, \"clarity\": 4, \"specific\": 2, \"tone\": 4}, \"reasons\": {\"supported\": \"Cap rate is not a claim but a fact, no supporting values are given.\", \"clarity\": \"Readers can understand the message, but the context is not fully utilized.\", \"specific\": \"Lacks specific strengths of the building, focusing on generic financial metrics.\", \"tone\": \"Professional but slightly salesy, as it emphasizes financial metrics over the building's unique features.\"}}",
+  "usage": {
+    "prompt_tokens": 446,
+    "prompt_tokens_details": {
+      "cached_tokens": 404
+    },
+    "completion_tokens": 114,
+    "total_tokens": 560
+  },
+  "seconds": 9.414
+}

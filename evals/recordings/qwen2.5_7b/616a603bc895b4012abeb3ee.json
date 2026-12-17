@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"asking_price\": 4450000, \"units\": 12, \"occupancy\": 1, \"noi\": 289332, \"cap_rate\": 0.0650184269662921, \"price_per_unit\": 370833.333333333, \"expense_ratio\": 0.367580327868853, \"dscr\": 1.318797258378, \"comps_median_ppu\": 447500, \"ask_vs_comps\": -0.171322160148976, \"year_built\": 2013}, \"context\": {\"address\": \"527 Linwood Street\", \"borough\": \"Brooklyn\"}, \"text\": \"Newer construction in desirable Brooklyn.\\nAchieving full occupancy today.\\nPriced below the median sales.\\nComfortable financing is supported.\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"supported\": 4, \"clarity\": 5, \"specific\": 2, \"tone\": 4}, \"reasons\": {\"supported\": \"The text does not provide specific evidence or data to back claims.\", \"clarity\": \"The text is clear and can be understood in one read.\", \"specific\": \"The text uses generic phrases like 'desirable Brooklyn' and 'comfortable financing', lacking specific details.\", \"tone\": \"The tone is somewhat professional but includes a hint of salesmanship with 'comfortable financing is supported'.\"}}",
+  "usage": {
+    "prompt_tokens": 410,
+    "prompt_tokens_details": {
+      "cached_tokens": 65
+    },
+    "completion_tokens": 118,
+    "total_tokens": 528
+  },
+  "seconds": 9.767
+}

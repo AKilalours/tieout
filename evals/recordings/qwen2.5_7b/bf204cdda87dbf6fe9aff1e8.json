@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"asking_price\": 3250000, \"units\": 10, \"occupancy\": 1, \"noi\": 188681, \"cap_rate\": 0.0580556923076923, \"price_per_unit\": 325000, \"expense_ratio\": 0.374872443908451, \"dscr\": 1.17756905881951, \"comps_median_ppu\": 254745.5, \"ask_vs_comps\": 0.275783085471579, \"year_built\": 1906}, \"context\": {\"address\": \"632 Sterling Place\", \"borough\": \"Brooklyn\"}, \"text\": \"Tight financing, strong {dscr|mult} coverage\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"supported\": 1, \"clarity\": 5, \"specific\": 1, \"tone\": 5}, \"reasons\": {\"supported\": \"Does not provide evidence or values to back the claim.\", \"specific\": \"Lacks specific details about the building's strengths.\", \"tone\": \"Appropriate for a professional tone.\"}}",
+  "usage": {
+    "prompt_tokens": 386,
+    "prompt_tokens_details": {
+      "cached_tokens": 176
+    },
+    "completion_tokens": 74,
+    "total_tokens": 460
+  },
+  "seconds": 7.253
+}

@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"asking_price\": 8000000, \"units\": 23, \"occupancy\": 0.956521739130435, \"noi\": 403195, \"cap_rate\": 0.050399375, \"price_per_unit\": 347826.086956522, \"expense_ratio\": 0.356839092927695, \"dscr\": 1.02227261832132, \"comps_median_ppu\": 171343.201754386, \"ask_vs_comps\": 1.02999642469106, \"year_built\": 1926}, \"context\": {\"address\": \"2026 Pacific Street\", \"borough\": \"Brooklyn\"}, \"text\": \"2026 Pacific Street, Brooklyn - Prewar gem\\nVery high occupancy, typical expenses\\nAbove median price per home, prewar construction\\nTight financing, strong NOI and DSCR\"}"
+    }
+  ],
+  "content": "{\"scores\": {\"supported\": 4, \"clarity\": 5, \"specific\": 3, \"tone\": 5}, \"reasons\": {\"supported\": \"The text does not provide specific financial backing for the claims.\", \"clarity\": \"The text is clear and concise, allowing a busy broker to understand the key points quickly.\", \"specific\": \"The text uses generic terms like 'high occupancy' and 'tight financing' without specific details.\", \"tone\": \"The tone is professional and avoids hype, suitable for an institutional buyer.\"}}",
+  "usage": {
+    "prompt_tokens": 441,
+    "prompt_tokens_details": {
+      "cached_tokens": 175
+    },
+    "completion_tokens": 114,
+    "total_tokens": 555
+  },
+  "seconds": 9.202
+}

@@ -1,0 +1,23 @@
+{
+  "agent": "outreach",
+  "messages": [
+    {
+      "role": "system",
+      "content": "(prompt v2) You draft a short first-touch email from a commercial real estate broker to\none buyer. This is the first contact about this deal: do not claim past conversations.\nTo mention a figure, copy a token from \"tokens\" exactly, braces included. Never write other\ndigits or number words. Facts about the buyer you may repeat as given.\nPersonalize with the buyer's style and history. One clear ask: a call or the full package.\nUnder 120 words, no pressure. Both keys are required and the body must not be empty.\nReply with JSON only: {\"subject\": \"...\", \"body\": \"...\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\"buyer\": {\"name\": \"Lena Rowe\", \"company\": \"Bluestone Holdings\", \"style\": \"value-add, renovates units as they turn\", \"last_deal_note\": \"asked to see more stabilized buildings\"}, \"deal\": {\"address\": \"545 Ocean Parkway\", \"borough\": \"Brooklyn\"}, \"signature\": \"Firm\", \"tokens\": {\"homes\": \"{units|count}\", \"occupancy\": \"{occupancy|pct}\", \"vacant homes\": \"{vacant|count}\", \"net operating income\": \"{noi|usd}\", \"asking price\": \"{asking_price|usd}\", \"price per home\": \"{price_per_unit|usd}\", \"cap rate\": \"{cap_rate|pct}\", \"expense ratio\": \"{expense_ratio|pct}\", \"year built\": \"{year_built|year}\", \"median price per home of recorded nearby sales\": \"{comps_median_ppu|usd}\", \"debt service coverage\": \"{dscr|mult}\"}, \"how it looks\": {\"occupancy\": \"very high\", \"expenses\": \"typical\", \"price vs recorded sales\": \"below the median\", \"age\": \"postwar\", \"financing\": \"tight at the assumed loan\"}}"
+    }
+  ],
+  "content": "{\"subject\": \"Unique Opportunity for Value-Add in Brooklyn - 545 Ocean Parkway\", \"body\": \"Hi Lena, Bluestone Holdings, I noticed you prefer stabilized buildings. 545 Ocean Parkway in Brooklyn offers {units|count} homes with very high occupancy, below the median price vs. recorded sales, and is postwar. The asking price is {asking_price|usd}. Let\u2019s discuss further. Kindly, Firm\"}",
+  "usage": {
+    "prompt_tokens": 404,
+    "prompt_tokens_details": {
+      "cached_tokens": 146
+    },
+    "completion_tokens": 95,
+    "total_tokens": 499
+  },
+  "seconds": 7.559
+}

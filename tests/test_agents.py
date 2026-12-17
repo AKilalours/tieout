@@ -90,7 +90,7 @@ def test_comps_prefer_closer_buildings():
               "sale_date": "2026-06-01", "year_built": 1930, "zip_code": z, "address": f"{u} A ST",
               "neighborhood": "PARK SLOPE"} for u, z in [(48, "11215"), (30, "11201"), (90, "11215"),
                                                           (47, "11201")]]
-    sales.append({**sales[0], "borough": "QN"})
+    sales.append({**sales[0], "borough": "QN", "sale_date": "2026-05-01"})
     got = comps.pick({"units": 48, "borough": "BK", "year_built": 1931, "zipcode": "11215"}, sales,
                      date(2026, 11, 30))
     assert [c.units for c in got][0] == 48 and all(c.units != 90 for c in got)
@@ -197,3 +197,33 @@ def test_recorded_model_answers_replay_exactly(tmp_path):
     lines = r["run"]["narrative"]["highlights"]
     assert lines and all("{" in x or not any(c.isdigit() for c in x) for x in lines)
     assert llm.usage()["calls"] >= 1 and all(c.replayed for c in llm.trace)
+
+
+def test_comps_leave_out_non_market_and_portfolio_sales():
+    """Testers saw a comps median no broker would quote: $81K a home in Brooklyn. Causes were
+    sales far from market (transfers) and one portfolio price recorded on several lots."""
+    def s(u, price, d="2026-06-01", addr="1 A ST"):
+        return {"borough": "BK", "residential_units": u, "sale_price": price, "sale_date": d,
+                "year_built": 1930, "zip_code": "11215", "address": addr, "neighborhood": "PARK SLOPE",
+                "price_per_unit": price / u}
+    sales = [s(40, 40 * 300000, addr=f"{i} B ST", d=f"2026-0{i}-02") for i in range(1, 8)]
+    sales += [s(40, 40 * 20000, addr="9 LOW ST"),                     # far below market
+              s(40, 40 * 2000000, addr="9 HIGH ST"),                  # far above
+              s(40, 9999999, addr="7 P ST", d="2026-07-07"), s(41, 9999999, addr="8 P ST", d="2026-07-07")]
+    got = {c.address for c in comps.pick({"units": 40, "borough": "BK", "zipcode": "11215"}, sales,
+                                          date(2026, 11, 30), k=20)}
+    assert not got & {"9 Low St", "9 High St", "7 P St", "8 P St"}
+
+
+def test_comp_addresses_read_like_addresses():
+    assert comps.clean_address("1201 OCEAN PARKWAY, 56") == "1201 Ocean Parkway"
+    assert comps.clean_address("529 EAST 22ND STREET") == "529 East 22nd Street"
+
+
+def test_blocked_deal_drafts_cannot_be_approved():
+    """A tester approved a buyer email for a deal the checker had blocked."""
+    d = {"status": "awaiting approval", "buyer": "x"}
+    held = outreach.hold(d, "deal is blocked by the checker")
+    with pytest.raises(ValueError, match="blocked"):
+        outreach.approve(held, "Akila")
+    assert outreach.approve(d, "Akila")["status"] == "approved"

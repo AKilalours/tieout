@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"asking_price\": 8000000, \"units\": 23, \"occupancy\": 0.956521739130435, \"noi\": 403195, \"cap_rate\": 0.050399375, \"price_per_unit\": 347826.086956522, \"expense_ratio\": 0.356839092927695, \"dscr\": 1.02227261832132, \"comps_median_ppu\": 171343.201754386, \"ask_vs_comps\": 1.02999642469106, \"year_built\": 1926}, \"context\": {\"buyer\": \"value-add, renovates units as they turn\"}, \"text\": \"Hi Jonah, I noticed your interest in value-add opportunities. 2026 Pacific Street in Brooklyn is a 24-unit walk-up with very high occupancy. The asking price is $8,000,000, with a cap rate of 5.0%. I can send you the full package. Let\\u2019s discuss if this aligns with your strategy. Firm\"}"
+    }
+  ],
+  "content": "{\"scores\": {\n  \"personal\": 4,\n  \"supported\": 4,\n  \"ask\": 3,\n  \"respectful\": 5\n},\n\"reasons\": {\n  \"personal\": \"While the text mentions the buyer's interest in value-add opportunities, it does not specifically address how this property aligns with Jonah's specific needs or preferences.\",\n  \"supported\": \"Although the text provides some information about the property, it does not back up every claim with the given values. For example, the cap rate of 5.0% is not calculated from the provided values.\",\n  \"ask\": \"The text suggests sending a full package but does not provide a clear, easy next step for Jonah to take, such as setting up a call or visiting the property.\",\n  \"respectful\": \"The text is respectful and does not use pressure or false urgency.\"\n}}",
+  "usage": {
+    "prompt_tokens": 495,
+    "prompt_tokens_details": {
+      "cached_tokens": 494
+    },
+    "completion_tokens": 201,
+    "total_tokens": 696
+  },
+  "seconds": 24.451
+}
