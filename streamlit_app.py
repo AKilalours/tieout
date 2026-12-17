@@ -9,7 +9,6 @@ from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 
-from evals.judge import RUBRICS, calibration
 from tieout import events
 from tieout.agents import orchestrator, outreach
 from tieout.app import helpers, view
@@ -114,19 +113,6 @@ with b:
         elif act["tool"] == "set_input":
             st.info("Use the sliders in “Move it” above: every position there is a recalculated workbook.")
 with c:
-    cal = calibration()
-    st.caption(cal.get("status", f"{cal.get('labels')} labels"))
-    lines = r["narrative"].get("highlights")
-    if lines:
-        st.write("\n".join(f"- {x}" for x in lines))
-        scores = {k: st.select_slider(k, [1, 2, 3, 4, 5], 3, key=f"l{k}") for k in RUBRICS["deck_copy"]}
-        if st.button("Save my labels"):
-            p = Path("evals/labels") / f"{S.session}.json"
-            p.parent.mkdir(parents=True, exist_ok=True)
-            rows = json.loads(p.read_text()) if p.exists() else []
-            rows += [{"kind": "deck_copy", "criterion": k, "human": v, "judge": None, "deal": Path(deal_dir).name,
-                      "text": lines} for k, v in scores.items()]
-            p.write_text(json.dumps(rows, indent=2))
-            st.success("Saved")
-    else:
-        st.caption("This deal's copy came from the template; pick a deal with model-written copy to label.")
+    st.markdown("Score short model-written texts, blind to which model wrote them. "
+                "Your scores check whether the automatic grader can be trusted.")
+    st.page_link("pages/2_Label_the_copy.py", label="Open the labelling page", icon="✍️")
