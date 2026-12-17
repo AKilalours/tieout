@@ -58,9 +58,10 @@ st.caption("Deck highlights" if t["kind"] == "deck_copy" else
            f"Email to a buyer who prefers: {t['context'].get('buyer', '')}")
 st.markdown("\n".join(f"> {line}" for line in t["text"].splitlines()))
 with st.expander("What the documents say (check each claim against this)", expanded=True):
-    cols = st.columns(5)
-    for i, (k, label, f) in enumerate(FACTS):
-        cols[i % 5].metric(label, show(t["values"].get(k), f))
+    # A table, not metric tiles: tiles cut long figures ("$8,00..."), and a labeller has to read
+    # every figure in full to judge whether a claim is supported.
+    st.markdown("| | |\n|---|---|\n" + "\n".join(
+        f"| {label} | **{show(t['values'].get(k), f)}** |" for k, label, f in FACTS))
 # No score is preselected: a label only counts when the person chose it. (A first version
 # started every slider at 3, and a click-through run saved 155 of 160 labels as 3.)
 scores = {}
