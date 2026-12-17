@@ -28,3 +28,17 @@ def test_every_step_renders(tmp_path, monkeypatch):
     assert not at.exception, at.exception
     assert json.loads((tmp_path / "work" / "deal_01" / "review_sheet.json").read_text())["status"]
     assert at.tabs and len(at.tabs) == 3
+
+
+def test_tests_never_write_to_the_real_events_log():
+    """The app's log path must be the test's own file; the real log is for real people only."""
+    import os
+    from pathlib import Path
+
+    from tieout import events
+
+    assert events.log_path() != events.LOG
+    before = events.LOG.read_text() if events.LOG.exists() else None
+    events.log("abc123def456", "open_deal", target="deal_01")
+    assert Path(os.environ["TIEOUT_EVENTS_LOG"]).exists()
+    assert (events.LOG.read_text() if events.LOG.exists() else None) == before

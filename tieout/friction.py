@@ -186,7 +186,7 @@ def main(argv: list[str] | None = None) -> int:
     import json
     from pathlib import Path
 
-    from tieout.events import LOG, GitHubStore, read
+    from tieout.events import GitHubStore, log_path, read
 
     ap = argparse.ArgumentParser(prog="python -m tieout.friction",
                                  description="Weekly friction report from real app sessions only.")
@@ -208,7 +208,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Could not read the private events repository: {err}")
             return 1
     else:
-        src = a.src or LOG
+        src = a.src or log_path()
         events, source = read(src), str(src)
     rep = weekly(events, days=days)
     print(json.dumps(rep, indent=2) if a.json else render(rep, source))

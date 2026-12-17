@@ -1,0 +1,23 @@
+{
+  "agent": "judge:buyer_email",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"personal\": \"Uses what we know about this buyer. 5 = clearly for them, 1 = mass mail.\", \"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"ask\": \"One clear, easy next step. 5 = obvious, 1 = none or several.\", \"respectful\": \"No pressure or false urgency. 5 = respectful, 1 = pushy.\"}, \"values\": {\"asking_price\": 14550000, \"units\": 48, \"occupancy\": 0.9375, \"noi\": 851576, \"cap_rate\": 0.058527560137457, \"price_per_unit\": 303125, \"expense_ratio\": 0.383348491782576, \"dscr\": 1.18714016087852, \"comps_median_ppu\": 302859.268707483, \"ask_vs_comps\": 0.000877408486295028, \"year_built\": 1932}, \"context\": {\"buyer\": \"first-time multifamily buyer, needs hand-holding\"}, \"text\": \"Dear Rafael, I came across a multifamily property at 3031 Brighton 14 Street in Brooklyn that may interest you. The building has 48 units with 93.8% occupancy. The asking price is $14,550,000. I'd be happy to send over the full package if you'd like to take a closer look. Alternatively, I'd appreciate the opportunity to discuss this further over the phone. Best regards, [Firm]\"}"
+    }
+  ],
+  "content": "{\"scores\": {\n\"personal\": 4,\n\"supported\": 4,\n\"ask\": 3,\n\"respectful\": 5\n},\n\"reasons\": {\n\"personal\": \"While the property is mentioned, it's not clear how it aligns with Rafael's needs as a first-time multifamily buyer who needs hand-holding.\",\n\"supported\": \"The text lacks specific details about the property such as the NOI, cap rate, price per unit, and other key metrics.\",\n\"ask\": \"Although there is an offer to send over the full package, there is no clear, easy next step provided for Rafael.\",\n\"respectful\": \"The text is respectful and does not exhibit any signs of pressure or false urgency.\"\n}}",
+  "usage": {
+    "prompt_tokens": 508,
+    "prompt_tokens_details": {
+      "cached_tokens": 507
+    },
+    "completion_tokens": 173,
+    "total_tokens": 681
+  },
+  "seconds": 22.76
+}

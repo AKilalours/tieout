@@ -1,0 +1,23 @@
+{
+  "agent": "judge:deck_copy",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You grade commercial real estate marketing text against a rubric. Be strict; a 5 is\nrare. Reply as JSON: {\"scores\": {criterion: 1-5}, \"reasons\": {criterion: \"one short reason\"}}"
+    },
+    {
+      "role": "user",
+      "content": "{\"rubric\": {\"supported\": \"Every claim is backed by the values given. 5 = all, 1 = invents facts.\", \"clarity\": \"A busy broker gets the point in one read. 5 = instantly, 1 = confusing.\", \"specific\": \"Names this building's real strengths, not boilerplate. 5 = specific, 1 = generic.\", \"tone\": \"Confident, professional, no hype. 5 = right for an institutional buyer, 1 = salesy.\"}, \"values\": {\"asking_price\": 14550000, \"units\": 48, \"occupancy\": 0.9375, \"noi\": 851576, \"cap_rate\": 0.058527560137457, \"price_per_unit\": 303125, \"expense_ratio\": 0.383348491782576, \"dscr\": 1.18714016087852, \"comps_median_ppu\": 302859.268707483, \"ask_vs_comps\": 0.000877408486295028, \"year_built\": 1932}, \"context\": {\"address\": \"3031 Brighton 14 Street\", \"borough\": \"Brooklyn\"}, \"text\": \"{dscr|mult} debt service coverage\"}"
+    }
+  ],
+  "content": "{\"scores\": {\n  \"supported\": 4,\n  \"clarity\": 4,\n  \"specific\": 3,\n  \"tone\": 4\n},\n\"reasons\": {\n  \"supported\": \"While the text mentions the debt service coverage, it does not provide any specific values or explanations to back the claim.\",\n  \"clarity\": \"The text is clear but could be more concise and direct in presenting the information.\",\n  \"specific\": \"The text does not provide specific details about the property, such as the asking price, units, occupancy, NOI, cap rate, price per unit, expense ratio, or DSCR. These details would make the text more informative and specific.\",\n  \"tone\": \"The text is professional but could be more confident and assertive in showcasing the property's strengths.\"\n}}",
+  "usage": {
+    "prompt_tokens": 417,
+    "prompt_tokens_details": {
+      "cached_tokens": 416
+    },
+    "completion_tokens": 191,
+    "total_tokens": 608
+  },
+  "seconds": 24.285
+}
