@@ -132,6 +132,9 @@ def main(deals_dir: Path = Path("data/deals"), out_dir: Path = Path("out")) -> d
             lines.append(f"| {m['deal']} | {what} | {m.get('got', '')} | "
                          f"{m.get('want', m.get('not_found', ''))} |")
     (OUT / "latest.md").write_text("\n".join(lines) + "\n")
+    # The portfolio wall for the hosted app, which has no out/ folder to read.
+    from tieout.app.view import global_view
+    (OUT / "deals.json").write_text(json.dumps(global_view(deals_dir, out_dir)["deals"], indent=1) + "\n")
     print("\n".join(lines[:7]))
     return res
 

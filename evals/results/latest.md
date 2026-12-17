@@ -6,7 +6,7 @@
 - Planted errors caught: **8/8**, false alarms: **0**
 - Deals where intake reported an unreadable line: **4** (+2 disagreements that follow from it)
 - Deals with a wrong value and nothing flagged: **0**
-- Median seconds per deal: **0.68**
+- Median seconds per deal: **0.72**
 
 | Layout | Field accuracy |
 |---|---|

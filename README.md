@@ -119,6 +119,22 @@ python -m evals.compare --deals 8  # same deals, several models: quality, rule-b
 
 ## Tested by real users
 
+Three people who work in commercial real estate tested the live demo on Dec 16, 2026, each on a building they picked, and wrote up what was wrong. Every finding below became a fix with a regression test the same day, and the fixes were re-checked on the live app on Dec 17.
+
+| What testers found | What changed | Where |
+|---|---|---|
+| A blocked deal's buyer emails could still be approved | Drafts are held with the reason; no Approve button; approval refuses them in code | D16 |
+| "Ready to send" next to "DSCR below the lender floor"; floor 1.20 in one place, 1.25 in another | Status reflects every finding; one floor (1.25x) everywhere | D17 |
+| Market rent on the deck was a typed number nothing tied to the rent roll | Totals are formulas; the checker blocks any typed slide number no document states | D18 |
+| Comps median of $81K a home in Brooklyn; addresses like "1201 Ocean Parkway, 56" | Non-market and portfolio sales left out; sale price and month shown (Park Place: $332K vs $413K asked) | D19 |
+| Nothing said whether a prewar Brooklyn walk-up is rent stabilized | Checked against the state's building list; the deck and the checker say so | D22 |
+| "6 values repaired, spot-check them" did not say which | Each value is named with its page | D17 |
+| Moving the asking price left the header, emails and Catch unchanged | They follow the what-if and say it is a what-if | view.html |
+
+**Found in the Dec 17 re-test, open:** a rent roll with a unit listed twice still counts it in the (blocked, stamped) draft deck; the scanned rent roll can read differently on the hosted app than in the measured runs, because the OCR engine version differs; a misread unit (8E in a 6-floor building) is flagged as repaired but not as impossible; buyer emails are still one template per deal. The hosted app was also serving results cached from before the fixes; the cache now keys on the code version.
+
+**Not yet measured on real users:** the judge's agreement with testers' blind labels (the [labelling page](https://tieout-ai.streamlit.app/?page=label) is live, scores are being collected) and the friction report on real app sessions (sessions are recorded privately; none are counted yet). Both appear in the tables above as "not yet measured" until they are real.
+
 Brokers, analysts and engineers are invited to [test it in 15 minutes](TESTING.md) on the live demo and
 [file a report](https://github.com/AKilalours/tieout/issues/new?template=user-test-report.yml).
 Each report is labeled by task and by the agent that owns it, and the [ranked fix list](docs/feedback.md)

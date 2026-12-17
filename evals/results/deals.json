@@ -1,0 +1,298 @@
+[
+ {
+  "address": "632 Sterling Place",
+  "layout": "clean",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "545 Ocean Parkway",
+  "layout": "renamed columns",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "2026 Pacific Street",
+  "layout": "merged headers subtotals",
+  "status": "needs review",
+  "planted": [
+   "email_occupancy_mismatch"
+  ],
+  "caught": true
+ },
+ {
+  "address": "527 Linwood Street",
+  "layout": "extra tabs offset",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "69 Hope Street",
+  "layout": "text pdf",
+  "status": "needs review",
+  "planted": [
+   "email_rent_mismatch"
+  ],
+  "caught": true
+ },
+ {
+  "address": "3031 Brighton 14 Street",
+  "layout": "scanned pdf",
+  "status": "blocked",
+  "planted": [
+   "duplicate_unit"
+  ],
+  "caught": true
+ },
+ {
+  "address": "225 Park Place",
+  "layout": "clean",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "295 St Johns Place",
+  "layout": "renamed columns",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "151 Kent Avenue",
+  "layout": "merged headers subtotals",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "305 Prospect Place",
+  "layout": "extra tabs offset",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "6201 Bay Parkway",
+  "layout": "text pdf",
+  "status": "blocked",
+  "planted": [
+   "missing_units"
+  ],
+  "caught": true
+ },
+ {
+  "address": "148 Henry Street",
+  "layout": "scanned pdf",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "85 Bowery",
+  "layout": "clean",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "116 West 139 Street",
+  "layout": "renamed columns",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "237 East 20 Street",
+  "layout": "merged headers subtotals",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "33 West 75 Street",
+  "layout": "extra tabs offset",
+  "status": "blocked",
+  "planted": [
+   "duplicate_unit"
+  ],
+  "caught": true
+ },
+ {
+  "address": "46 West 65 Street",
+  "layout": "text pdf",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "271 West 150 Street",
+  "layout": "scanned pdf",
+  "status": "blocked",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "27 Audubon Avenue",
+  "layout": "clean",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "306 East 90 Street",
+  "layout": "renamed columns",
+  "status": "blocked",
+  "planted": [
+   "missing_units"
+  ],
+  "caught": true
+ },
+ {
+  "address": "68-07 Fresh Pond Road",
+  "layout": "merged headers subtotals",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "76-10 34 Avenue",
+  "layout": "extra tabs offset",
+  "status": "blocked",
+  "planted": [
+   "stale_month"
+  ],
+  "caught": true
+ },
+ {
+  "address": "125-30 Sutphin Boulevard",
+  "layout": "text pdf",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "77-30 Main Street",
+  "layout": "scanned pdf",
+  "status": "blocked",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "118-35 Metropolitan Avenue",
+  "layout": "clean",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "41-34 Crescent Street",
+  "layout": "renamed columns",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "25-16 33 Street",
+  "layout": "merged headers subtotals",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "88-20 Woodhaven Boulevard",
+  "layout": "extra tabs offset",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "2505 Hoffman Street",
+  "layout": "text pdf",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "269 East 175 Street",
+  "layout": "scanned pdf",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "788 Fox Street",
+  "layout": "clean",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "462 East 144 Street",
+  "layout": "renamed columns",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "2280 Andrews Avenue North",
+  "layout": "merged headers subtotals",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "2840 Sedgwick Avenue",
+  "layout": "extra tabs offset",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "2110 Honeywell Avenue",
+  "layout": "text pdf",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "823 Home Street",
+  "layout": "scanned pdf",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "45 Avon Place",
+  "layout": "clean",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "1279 Richmond Avenue",
+  "layout": "renamed columns",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "385 Oak Avenue",
+  "layout": "merged headers subtotals",
+  "status": "needs review",
+  "planted": [],
+  "caught": true
+ },
+ {
+  "address": "1220 Richmond Road",
+  "layout": "extra tabs offset",
+  "status": "blocked",
+  "planted": [
+   "stale_month"
+  ],
+  "caught": true
+ }
+]

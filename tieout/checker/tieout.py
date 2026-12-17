@@ -127,7 +127,7 @@ def check_documents(facts: list[Fact], prop: dict, intake: dict) -> list[Item]:
                                   "before pricing any rent upside"))
     low = [x for x in facts if x.confidence < 1 and not x.key.endswith("_market_rent")]
     if low:
-        named = [_where(x) for x in low]
+        named = list(dict.fromkeys(_where(x) for x in low))  # a duplicated row is named once
         items.append(Item(category="review", severity="warn", rule="low_confidence_reads",
                           message=f"{len(low)} values were repaired or partly read; spot-check "
                                   + "; ".join(named[:6]) + (" and more" if len(named) > 6 else ""),
